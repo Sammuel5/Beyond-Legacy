@@ -9,8 +9,7 @@ import CashAppPayment from './CashAppPayment'
 export default function ProductPurchase({ product, onBack, initialArtistId = '' }) {
   const { data: session } = useSession()
   const [message, setMessage] = useState('')
-  const [provider, setProvider] = useState('paymongo') // paymongo | cashapp
-  const [loading, setLoading] = useState(false)
+  const [paymentMethod, setPaymentMethod] = useState('instapay') // instapay | cashapp
   const [artists, setArtists] = useState([])
   const [artistsLoading, setArtistsLoading] = useState(true)
   const [artistId, setArtistId] = useState(initialArtistId || '')
@@ -60,32 +59,6 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
     return true
   }
 
-  const handleCheckout = async () => {
-    if (!requireLogin()) return
-    if (!artistId) {
-      toast.error('Choose the artist or group this gift is for first.')
-      return
-    }
-    setLoading(true)
-    try {
-      const res = await fetch('/api/donations/create-session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId: product._id, artistId, message, paymentMethod: 'card' }),
-      })
-      const data = await res.json()
-      if (!res.ok || data.error) {
-        toast.error(data.error || 'Could not start checkout')
-        setLoading(false)
-        return
-      }
-      window.location.href = data.url
-    } catch (e) {
-      toast.error('Payment failed: ' + e.message)
-      setLoading(false)
-    }
-  }
-
   return (
     <div className="bg-dark-card p-4 sm:p-6">
       {onBack && (
@@ -118,8 +91,7 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
             <button
               type="button"
               onClick={() => setRecipientChangeEnabled(true)}
-              disabled={loading}
-              className="mt-3 inline-flex items-center justify-center border border-gold/50 px-3 py-2 text-[10px] uppercase tracking-widest font-semibold text-gold hover:bg-gold hover:text-dark disabled:opacity-50"
+              className="mt-3 inline-flex items-center justify-center border border-gold/50 px-3 py-2 text-[10px] uppercase tracking-widest font-semibold text-gold hover:bg-gold hover:text-dark"
             >
               Change artist or group
             </button>
@@ -141,7 +113,7 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
               id="support-recipient"
               value={artistId}
               onChange={event => setArtistId(event.target.value)}
-              disabled={artistsLoading || loading}
+              disabled={artistsLoading}
               required
               className="form-input w-full uppercase tracking-wider text-xs transition-shadow focus:shadow-[0_0_0_3px_rgba(255,215,0,0.22),0_0_20px_rgba(255,255,0,0.18)]"
               style={{
@@ -196,41 +168,36 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={() => setProvider('paymongo')}
-            disabled={loading}
-            className={`p-3 text-center transition-all border-2 disabled:opacity-50 ${provider === 'paymongo' ? 'border-gold bg-gold/10 text-gold' : 'border-white/10 hover:border-gold/50 text-white/70'}`}
+            onClick={() => setPaymentMethod('instapay')}
+            className={`p-3 text-center transition-all border-2 ${paymentMethod === 'instapay' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
           >
-            <div className="text-lg mb-0.5">🇵🇭</div>
-            <div className="text-[10px] sm:text-xs font-semibold tracking-wide">PH Wallets / Banks</div>
-            <div className="text-[9px] mt-0.5 opacity-70">GCash · Maya · Cards</div>
+            <div className="text-lg mb-0.5">📱</div>
+            <div className="text-[10px] sm:text-xs font-semibold tracking-wide">GCash / InstaPay QR</div>
+            <div className="text-[9px] mt-0.5 opacity-70">GCash · Banks · Scan QR</div>
           </button>
           <button
             type="button"
-            onClick={() => { if (requireLogin()) setProvider('cashapp') }}
-            disabled={loading}
-            className={`p-3 text-center transition-all border-2 disabled:opacity-50 ${provider === 'cashapp' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
+            onClick={() => setPaymentMethod('cashapp')}
+            className={`p-3 text-center transition-all border-2 ${paymentMethod === 'cashapp' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
           >
             <div className="text-lg mb-0.5">💵</div>
             <div className="text-[10px] sm:text-xs font-semibold tracking-wide">Cash App</div>
             <div className="text-[9px] mt-0.5 opacity-70">Scan QR · Open link</div>
           </button>
         </div>
+        <p className="text-white/40 text-[11px] mt-2 leading-relaxed">Both options use a manual payment screenshot. PayMongo is temporarily unavailable.</p>
       </div>
 
-      {provider === 'paymongo' ? (
-        <button type="button" onClick={handleCheckout} disabled={loading || !session || !artistId || artistsLoading} className="btn-gold w-full flex items-center justify-center gap-2 py-3.5 disabled:opacity-60 text-base">
-          {loading ? 'Redirecting…' : <><Lock size={17} /> Buy {formattedAmount} Securely</>}
-        </button>
-      ) : (
-        <CashAppPayment
-          amountUsd={amountUsd}
-          amountLabel={formattedAmount}
-          context="product"
-          productId={product._id}
-          artistId={artistId || null}
-          message={message}
-        />
-      )}
+      <CashAppPayment
+        key={paymentMethod}
+        amountUsd={amountUsd}
+        amountLabel={formattedAmount}
+        context="product"
+        productId={product._id}
+        artistId={artistId || null}
+        message={message}
+        paymentMode={paymentMethod}
+      />
 
       <div className="flex items-center justify-center gap-3 text-white/30 text-[10px] sm:text-xs flex-wrap pt-4">
         <span className="flex items-center gap-1"><Lock size={11} /> 256-bit SSL</span>

@@ -20,7 +20,7 @@ const faqs = [
     category: 'Getting started',
     icon: HelpCircle,
     q: 'How do I support an artist or buy a gift?',
-    a: 'Open the Support page, choose a gift or virtual product, sign in with Google, and select your payment method. PayMongo takes you through secure checkout. Cash App shows an order code and payment instructions before you submit your screenshot.',
+    a: 'Open the Support page, choose a gift or virtual product, sign in with Google, and choose either GCash / InstaPay QR or Cash App. The selected manual-payment option shows the exact amount and a unique order code before you submit your payment screenshot.',
   },
   {
     category: 'Account',
@@ -32,31 +32,31 @@ const faqs = [
     category: 'Payments',
     icon: CreditCard,
     q: 'What payment methods are available?',
-    a: 'PayMongo supports available Philippine payment methods such as GCash, Maya, GrabPay, cards, QR Ph, online banking, and other methods shown at checkout. Cash App is handled as a manual screenshot-based payment option.',
+    a: 'Two manual options are available temporarily: GCash / InstaPay QR for GCash and participating bank apps, or Cash App. After sending the exact amount through the selected option, submit a clear payment screenshot so the order can be completed.',
   },
   {
     category: 'Payments',
     icon: BadgeCheck,
     q: 'When is my payment considered received?',
-    a: 'PayMongo payments are considered received only after the provider confirms the payment. A pending, failed, rejected, refunded, or merely attempted payment is not treated as received money.',
+    a: 'A manual payment is considered received only after the buyer submits the required screenshot and the order is automatically completed. Creating an order, opening the QR or Cash App, or merely attempting a transfer is not treated as received money.',
   },
   {
-    category: 'Cash App',
+    category: 'Manual payments',
     icon: Smartphone,
-    q: 'How does Cash App payment work?',
-    a: 'Create a Cash App order to receive your unique order code, then pay the displayed amount to the Cash App recipient. Creating the order or opening Cash App does not send an email and does not complete the payment. When you are finished, submit the required payment screenshot.',
+    q: 'How do the GCash / InstaPay QR and Cash App payments work?',
+    a: 'Create a payment order to receive your unique order code and the exact amount. For GCash / InstaPay, open GCash or a participating bank app and scan the displayed QR. For Cash App, open the Cash App payment panel. Send the amount, then return to submit the required payment screenshot. Creating the order or opening the payment panel does not complete the payment.',
   },
   {
-    category: 'Cash App',
+    category: 'Manual payments',
     icon: ReceiptText,
-    q: 'What do I need to submit for Cash App proof?',
-    a: 'Only the payment screenshot is required. No transaction ID or payer-name form is needed. Upload a clear JPG, PNG, or WebP screenshot no larger than 8 MB.',
+    q: 'What do I need to submit for manual payment proof?',
+    a: 'Only the payment screenshot is required for GCash / InstaPay or Cash App. No transaction ID or payer-name form is needed. Upload a clear JPG, PNG, or WebP screenshot no larger than 8 MB.',
   },
   {
-    category: 'Cash App',
+    category: 'Manual payments',
     icon: BadgeCheck,
-    q: 'What happens after I submit my Cash App screenshot?',
-    a: 'The order is automatically approved and marked completed immediately after the screenshot is stored. The official receipt email is sent after submission. If email delivery is temporarily unavailable, you can still open the receipt from your private order history.',
+    q: 'What happens after I submit my payment screenshot?',
+    a: 'The GCash / InstaPay or Cash App order is automatically approved and marked completed immediately after the screenshot is stored. The official receipt email is sent after submission. If email delivery is temporarily unavailable, you can still open the receipt from your private order history.',
   },
   {
     category: 'Orders & receipts',
@@ -133,13 +133,13 @@ export default function FAQClient() {
             <span className="gold-text">Answered.</span>
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto mt-6 text-sm sm:text-base lg:text-lg leading-relaxed">
-            Clear answers for gifts, payments, Cash App screenshots, receipts, music, and everything in between.
+            Clear answers for gifts, GCash / InstaPay and Cash App screenshots, receipts, music, and everything in between.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-7">
             {[
               ['Secure checkout', CreditCard],
               ['Private receipts', ReceiptText],
-              ['Screenshot-only Cash App proof', Smartphone],
+              ['Screenshot-only manual payment proof', Smartphone],
             ].map(([label, Icon]) => (
               <span key={label} className="inline-flex max-w-full items-center justify-center gap-2 border border-white/10 bg-white/[0.045] px-3 py-2 text-center text-[10px] sm:text-xs uppercase tracking-wider text-white/65 break-words">
                 <Icon size={14} className="text-gold" /> {label}

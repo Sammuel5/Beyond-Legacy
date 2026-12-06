@@ -14,6 +14,8 @@ export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 const CASH_APP_RECIPIENT = '$goaskalice2000'
+const INSTAPAY_RECIPIENT = 'GABRIELLE AGUIRRE'
+const INSTAPAY_QR_IMAGE = '/gcash-instapay-qr.jpg'
 
 function cleanMessage(value) {
   return String(value || '').replace(/<[^>]*>/g, '').slice(0, 500)
@@ -22,9 +24,10 @@ function cleanMessage(value) {
 /**
  * POST /api/donations/cashapp
  *
- * Creates a pending Cash App order before the user leaves the site. This is
- * not a completed payment; it gives the buyer a unique order code to put in
- * the Cash App note and gives the admin dashboard a record to track.
+ * Creates a pending manual-payment order before the user leaves the site.
+ * The legacy route also accepts paymentMethod=instapay for the temporary
+ * GCash/InstaPay QR flow. Neither option is a completed payment yet; the
+ * order code and screenshot keep the payment traceable in Admin → Gifts.
  */
 export async function POST(req) {
   try {
@@ -44,7 +47,15 @@ export async function POST(req) {
       giftType: requestedGiftType = null,
       amountUsd,
       message = '',
+      paymentMethod: requestedPaymentMethod = 'cashapp',
     } = body
+    const paymentMethod = String(requestedPaymentMethod || 'cashapp').trim().toLowerCase()
+    if (!['cashapp', 'instapay'].includes(paymentMethod)) {
+      return NextResponse.json({ error: 'Unsupported manual payment method.' }, { status: 400 })
+    }
+    const isInstaPay = paymentMethod === 'instapay'
+    const paymentLabel = isInstaPay ? 'GCash / InstaPay QR' : 'Cash App'
+    const recipient = isInstaPay ? INSTAPAY_RECIPIENT : CASH_APP_RECIPIENT
 
     let product = null
     let fx = null
@@ -67,7 +78,7 @@ export async function POST(req) {
     } else {
       const giftInfo = GIFT_TYPES[giftType]
       if (!giftInfo || giftInfo.currency !== 'usd') {
-        return NextResponse.json({ error: 'Invalid Cash App support option.' }, { status: 400 })
+        return NextResponse.json({ error: `Invalid ${paymentLabel} support option.` }, { status: 400 })
       }
       if (typeof amountUsd !== 'number' || !Number.isFinite(amountUsd)) {
         return NextResponse.json({ error: 'Invalid USD amount.' }, { status: 400 })
@@ -123,26 +134,32 @@ export async function POST(req) {
       giftType,
       amount: Math.round(amountPhp * 100),
       currency: 'php',
+      // Keep the legacy manual provider value so existing proof/review routes
+      // and historical Cash App records continue to work. The actual manual
+      // method is stored separately and is shown as GCash/InstaPay when used.
       provider: 'cashapp',
-      paymentMethod: 'cashapp',
+      paymentMethod,
       message: cleanMessage(message),
       status: 'pending',
       cashAppReviewStatus: 'awaiting_proof',
       metadata: {
-        provider: 'cashapp',
-        cash_app_recipient: CASH_APP_RECIPIENT,
+        provider: paymentMethod,
+        payment_method: paymentMethod,
+        ...(isInstaPay
+          ? { instapay_recipient: INSTAPAY_RECIPIENT, instapay_qr_image: INSTAPAY_QR_IMAGE }
+          : { cash_app_recipient: CASH_APP_RECIPIENT }),
         amount_requested_usd: amountUsdValue,
         amount_requested_pesos: amountPhp,
         exchange_rate_usd_php: fx.rate,
-        cash_app_order_created_at: Date.now(),
+        manual_order_created_at: Date.now(),
       },
     })
 
     await assignUniqueShortCode(donation)
 
-    // Cash App creation is intentionally silent. The owner/super-admin alert
-    // is sent only after the buyer submits the required screenshot and this
-    // order is automatically completed in the proof route. The buyer's
+    // Manual-payment creation is intentionally silent. The owner/super-admin
+    // alert is sent only after the buyer submits the required screenshot and
+    // this order is automatically completed in the proof route. The buyer's
     // official receipt is also sent only after that completion event.
 
     return NextResponse.json({
@@ -151,7 +168,10 @@ export async function POST(req) {
       amountUsd: amountUsdValue,
       amountPhp,
       exchangeRate: fx.rate,
-      recipient: CASH_APP_RECIPIENT,
+      recipient,
+      paymentMethod,
+      paymentLabel,
+      qrImageUrl: isInstaPay ? INSTAPAY_QR_IMAGE : null,
       status: donation.cashAppReviewStatus,
     }, { status: 201 })
   } catch (error) {

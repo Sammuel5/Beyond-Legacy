@@ -154,7 +154,7 @@ export async function GET(req) {
         || ''
       // Human-readable payment method (PayPal / PayMongo - card/gcash/etc)
       const method = d.provider === 'cashapp'
-        ? 'Cash App - Manual Verification'
+        ? (String(d.paymentMethod || '').toLowerCase() === 'instapay' ? 'GCash / InstaPay QR - Manual Verification' : 'Cash App - Manual Verification')
         : d.provider === 'paypal'
           ? `PayPal${d.paymentMethod ? ' - ' + d.paymentMethod : ''}`
           : (d.paymentMethod || d.provider || 'PayMongo')

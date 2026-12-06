@@ -703,11 +703,13 @@ function formatReceiptUSD(usd) {
 function paymentMethodLabel(receipt) {
   const provider = (receipt?.provider || '').toLowerCase()
   const method = (receipt?.paymentMethod || '').toLowerCase()
-  const providerLabel = provider === 'cashapp' ? 'Cash App · Manual Verification' : provider === 'paypal' ? 'PayPal' : 'PayMongo'
-  if (!method || method === provider) return providerLabel
+  const providerLabel = provider === 'cashapp'
+    ? (method === 'instapay' ? 'GCash / InstaPay QR · Manual Verification' : 'Cash App · Manual Verification')
+    : provider === 'paypal' ? 'PayPal' : 'PayMongo'
+  if (!method || method === provider || method === 'instapay') return providerLabel
   const known = {
     gcash: 'GCash', paymaya: 'Maya', maya: 'Maya', card: 'Credit/Debit Card',
-    grab_pay: 'GrabPay', shopee_pay: 'ShopeePay', qrph: 'QR Ph',
+    grab_pay: 'GrabPay', shopee_pay: 'ShopeePay', qrph: 'QR Ph', instapay: 'GCash / InstaPay QR',
     billease: 'Billease', dob: 'Online Banking', dob_ubp: 'UnionBank Online',
     brankas_bdo: 'BDO Online', brankas_landbank: 'Landbank Online',
     brankas_metrobank: 'Metrobank Online', wallet: 'E-Wallet',
@@ -846,8 +848,8 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
                 <p style={{ margin: '0 0 0.4rem' }}>
                   <strong style={{ color: '#1a1a1a' }}>Terms:</strong> This is a computer-generated official receipt and does not require a
                   physical signature. Keep this receipt as proof of payment. For TikTok live verification, quote your Order Code
-                  (BLS-XXXXXX) in chat so our host can match it to your gift. Gift funds go to Blacklist Studios' secure
-                  PayMongo account and are distributed to artists. Refunds, if any, are handled per platform policy.
+                  (BLS-XXXXXX) in chat so our host can match it to your gift. Gift funds go to Blacklist Studios' designated
+                  payment account and are distributed to artists. Refunds, if any, are handled per platform policy.
                 </p>
                 <p style={{ margin: 0, textAlign: 'center', letterSpacing: '0.08em' }}>
                   Blacklist Studios · Philippines · info@dle-entertainment.com · dle-entertainment.com

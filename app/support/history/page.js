@@ -52,6 +52,7 @@ function recordTitle(record) {
 }
 
 function paymentLabel(record) {
+  if (record.provider === 'cashapp' && String(record.paymentMethod || '').toLowerCase() === 'instapay') return 'GCash / InstaPay QR · manual verification'
   if (record.provider === 'cashapp') return 'Cash App · manual verification'
   if (record.provider === 'paypal') return 'PayPal'
   return record.paymentMethod && record.paymentMethod !== 'paymongo'

@@ -3,31 +3,9 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Banknote, CalendarDays, Gift as GiftIcon, Heart, House, Lock, Shield, ShieldCheck, Wallet } from 'lucide-react'
 import { GIFT_TYPES } from '@/lib/paymongo-config'
-import { slugify, thankYouVideoCandidates } from '@/lib/covers'
 import { useSession, signIn } from 'next-auth/react'
 import toast from 'react-hot-toast'
 import CashAppPayment from './CashAppPayment'
-
-/**
- * Inject a <link rel="preload"> into <head> for one asset, deduplicating by href.
- * Browsers will begin fetching the resource immediately (during the PayMongo
- * redirect) so when the user lands back on the homepage the video/image is
- * already cached and the thank-you modal appears instantly.
- */
-function preloadAsset(href, { as = 'video', type } = {}) {
-  if (typeof document === 'undefined') return
-  // Don't duplicate if already preloaded
-  if (document.querySelector(`link[rel="preload"][href="${href}"]`)) return
-  const link = document.createElement('link')
-  link.rel = 'preload'
-  link.href = href
-  link.as = as
-  if (type) link.type = type
-  // Low priority so it doesn't block PayMongo page itself
-  link.setAttribute('importance', 'low')
-  link.setAttribute('fetchpriority', 'low')
-  document.head.appendChild(link)
-}
 
 // Keep Food/Clothes and the old Cash Tip type available in the backend for
 // older records, but do not present them as public choices. The current artist
@@ -82,8 +60,7 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
   const [amount, setAmount] = useState(null)
   const [customAmount, setCustomAmount] = useState('')
   const [message, setMessage] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [provider, setProvider] = useState('paymongo') // 'paymongo' | 'cashapp'
+  const [paymentMethod, setPaymentMethod] = useState('instapay') // instapay | cashapp
   const [fxRate, setFxRate] = useState(58)
 
   useEffect(() => {
@@ -150,61 +127,6 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
     return Number(a) || 0
   }
 
-  // Thank-you video tiers still use PHP thresholds, so use the current display
-  // rate for the client-side preview. The payment APIs independently use their
-  // own live server-side rate when creating the charge.
-  const getAmountPesos = () => Math.round(getAmountUsd() * Number(fxRate || 58) * 100) / 100
-
-  const handleCheckout = async () => {
-    if (!requireLogin()) return
-    if (!artist?._id) {
-      toast.error('Choose the artist or group this gift is for first.')
-      return
-    }
-    setLoading(true)
-    try {
-      const res = await fetch('/api/donations/create-session', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          // The selected artist/group is required so Admin → Gifts records
-          // exactly who will receive the support.
-          artistId: artist?._id || null,
-          giftType: giftType.id,
-          // New artist-support routes use USD as the source amount. The server
-          // converts it to PHP with a live FX snapshot before charging.
-          amountUsd: getAmountUsd(),
-          message,
-        }),
-      })
-      const data = await res.json()
-      if (data.error) { toast.error(data.error); setLoading(false); return }
-
-      // PRELOAD thank-you assets while the user goes through PayMongo checkout
-      // (by the time they land back from PayMongo, ~20–60s later, video bytes
-      // are cached and the popup plays instantly).
-      try { preloadThankYouAssets() } catch (_) {}
-
-      // Redirect to PayMongo hosted checkout page
-      window.location.href = data.url
-    } catch (e) {
-      toast.error('Payment failed: ' + e.message)
-      setLoading(false)
-    }
-  }
-
-  // Preload helper — preloads the right video(s) based on artist type + amount,
-  // so thank-you clips play instantly after the payment redirect.
-  const preloadThankYouAssets = () => {
-    const artistForPreload = artist ? { name: artist.name, isGroup: !!artist.isGroup } : null
-    const { candidates } = thankYouVideoCandidates(artistForPreload, getAmountPesos())
-    // Preload only the FIRST candidate (most likely to play); others are lazy-loaded
-    // only if the first fails (404), which shouldn't happen once videos are uploaded.
-    if (candidates && candidates.length > 0) {
-      preloadAsset(candidates[0], { as: 'video', type: 'video/mp4' })
-    }
-  }
-
   const formattedAmount = () => formatDualAmount(getAmountUsd(), fxRate)
   const minimumUsd = Number(giftType?.minimumUsd || 1)
   const customAmountValue = Number.parseFloat(customAmount)
@@ -229,7 +151,7 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
         <ShieldCheck size={14} strokeWidth={1.8} />
         <span>Secure checkout</span>
         <span className="text-white/30">•</span>
-        <span className="text-white/55 tracking-[0.08em]">PayMongo · BSP licensed</span>
+        <span className="text-white/55 tracking-[0.08em]">GCash / InstaPay QR · Manual verification</span>
       </div>
 
       <div className="flex items-center gap-3 mb-2">
@@ -438,34 +360,24 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => setProvider('paymongo')}
-                disabled={loading}
-                className={`p-2.5 sm:p-3 text-center transition-all border-2 disabled:opacity-50 ${
-                  provider === 'paymongo' ? 'border-gold bg-gold/10 text-gold' : 'border-white/10 hover:border-gold/50 text-white/70'
-                }`}
+                onClick={() => setPaymentMethod('instapay')}
+                className={`p-3 text-center transition-all border-2 ${paymentMethod === 'instapay' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
               >
-                <div className="text-lg mb-0.5">🇵🇭</div>
-                <div className="text-[10px] sm:text-xs font-semibold tracking-wide">PH Wallets / Banks</div>
-                <div className="text-[9px] sm:text-[10px] mt-0.5 opacity-70">GCash · Maya · QR Ph · BPI · UBP</div>
+                <div className="text-lg mb-0.5">📱</div>
+                <div className="text-[10px] sm:text-xs font-semibold tracking-wide">GCash / InstaPay QR</div>
+                <div className="text-[9px] mt-0.5 opacity-70">GCash · Banks · Scan QR</div>
               </button>
               <button
                 type="button"
-                onClick={() => { if (requireLogin()) setProvider('cashapp') }}
-                disabled={loading}
-                className={`p-2.5 sm:p-3 text-center transition-all border-2 disabled:opacity-50 ${
-                  provider === 'cashapp' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'
-                }`}
+                onClick={() => setPaymentMethod('cashapp')}
+                className={`p-3 text-center transition-all border-2 ${paymentMethod === 'cashapp' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
               >
                 <div className="text-lg mb-0.5">💵</div>
                 <div className="text-[10px] sm:text-xs font-semibold tracking-wide">Cash App</div>
-                <div className="text-[9px] sm:text-[10px] mt-0.5 opacity-70">Scan QR · Open link</div>
+                <div className="text-[9px] mt-0.5 opacity-70">Scan QR · Open link</div>
               </button>
             </div>
-            {provider === 'paymongo' && (
-              <p className="text-[11px] sm:text-xs text-white/40 mt-2 leading-relaxed">
-                You'll be redirected to PayMongo's secure checkout: GCash, Maya, QR Ph, GrabPay, Cards, BPI, UnionBank, 7-Eleven.
-              </p>
-            )}
+            <p className="text-white/40 text-[11px] mt-2 leading-relaxed">Both options use a manual payment screenshot. PayMongo is temporarily unavailable.</p>
           </div>
 
           <div>
@@ -474,21 +386,16 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
               placeholder="Add a personal message..." className="form-input resize-none" />
           </div>
 
-          {provider === 'paymongo' ? (
-            <button onClick={handleCheckout} disabled={loading || !artist?._id}
-              className="btn-gold w-full flex items-center justify-center gap-2 py-3.5 sm:py-4 disabled:opacity-60 text-base sm:text-lg">
-              {loading ? 'Redirecting...' : (<><Lock size={18} /> Pay {formattedAmount()} Securely</>)}
-            </button>
-          ) : (
-            <CashAppPayment
-              amountUsd={getAmountUsd()}
-              amountLabel={formattedAmount()}
-              context="gift"
-              giftType={giftType?.id}
-              artistId={artist?._id || null}
-              message={message}
-            />
-          )}
+          <CashAppPayment
+            key={paymentMethod}
+            amountUsd={getAmountUsd()}
+            amountLabel={formattedAmount()}
+            context="gift"
+            giftType={giftType?.id}
+            artistId={artist?._id || null}
+            message={message}
+            paymentMode={paymentMethod}
+          />
 
           <div className="flex items-center justify-center gap-3 sm:gap-4 text-white/30 text-[10px] sm:text-xs flex-wrap pt-1">
             <span className="flex items-center gap-1"><Lock size={11} /> 256-bit SSL</span>

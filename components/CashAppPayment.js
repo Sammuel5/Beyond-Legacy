@@ -1,11 +1,17 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Check, Copy, ExternalLink, FileImage, Smartphone, Upload } from 'lucide-react'
+import { Check, Copy, Download, ExternalLink, FileImage, Smartphone, Upload } from 'lucide-react'
 import { useSession, signIn } from 'next-auth/react'
 import toast from 'react-hot-toast'
 
 export const CASH_APP_URL = 'https://cash.app/$goaskalice2000?qr=1'
+export const INSTAPAY_QR_IMAGE = '/gcash-instapay-qr.jpg'
+// This is the payload encoded in the supplied static QR. The deep link asks
+// GCash to open its QR payment screen; the buyer still reviews and confirms
+// the amount in GCash. The image remains the fallback for every bank app.
+export const INSTAPAY_QR_PAYLOAD = '00020101021127590012com.p2pqrpay0111GOTYPHM2XXX02089996440304120167404366315204601653036085802PH5917GABRIELLE AGUIRRE6006Bacoor63044C77'
+export const GCASH_DEEP_LINK = `gcash://com.mynt.gcash/app/006300000800?qrCode=${encodeURIComponent(INSTAPAY_QR_PAYLOAD)}&sub=p2mpay`
 
 function formatUSD(value) {
   return '$' + Number(value || 0).toLocaleString('en-US', {
@@ -22,12 +28,9 @@ function formatPHP(value) {
 }
 
 /**
- * Cash App is deliberately a two-stage manual payment flow:
- *   1. Create a pending, authenticated order and receive a unique order code.
- *   2. Pay externally, then submit a screenshot of the Cash App payment.
- *
- * Submitting the screenshot automatically completes the Cash App order and
- * triggers the official receipt email.
+ * Manual payment flow used for Cash App and the temporary GCash/InstaPay QR.
+ * The order is created first, payment happens outside the site, and a
+ * screenshot is required before the order is automatically completed.
  */
 export default function CashAppPayment({
   amountUsd = 0,
@@ -37,6 +40,7 @@ export default function CashAppPayment({
   artistId = null,
   productId = null,
   message = '',
+  paymentMode = 'cashapp',
 }) {
   const { data: session } = useSession()
   const [order, setOrder] = useState(null)
@@ -48,17 +52,28 @@ export default function CashAppPayment({
   const [copied, setCopied] = useState(false)
   const [showProofNotice, setShowProofNotice] = useState(false)
 
+  const isInstaPay = paymentMode === 'instapay'
+  const paymentName = isInstaPay ? 'GCash / InstaPay QR' : 'Cash App'
+  const paymentShortName = isInstaPay ? 'GCash / InstaPay' : 'Cash App'
+  const qrImage = isInstaPay ? INSTAPAY_QR_IMAGE : '/CashApp.png'
+  const qrAlt = isInstaPay ? 'GCash and InstaPay payment QR code' : 'Scan to pay with Cash App'
+  const paymentRecipient = isInstaPay ? 'GABRIELLE AGUIRRE' : '$goaskalice2000'
+  const paymentMethod = isInstaPay ? 'instapay' : 'cashapp'
+  const accentClass = 'text-[#00D64F]'
+
   const isSubmitted = order?.status === 'submitted'
   const isApproved = order?.status === 'approved'
   const isRejected = order?.status === 'rejected'
   const serverAmountLabel = useMemo(() => {
     if (!order) return amountLabel
-    return `${formatUSD(order.amountUsd)} · ${formatPHP(order.amountPhp)}`
-  }, [amountLabel, order])
+    return isInstaPay
+      ? `${formatPHP(order.amountPhp)} · ${formatUSD(order.amountUsd)}`
+      : `${formatUSD(order.amountUsd)} · ${formatPHP(order.amountPhp)}`
+  }, [amountLabel, isInstaPay, order])
 
   const createOrder = async () => {
     if (!session?.user) {
-      toast.error('Please sign in before creating a Cash App order.')
+      toast.error(`Please sign in before creating a ${paymentName} order.`)
       signIn('google', { callbackUrl: window.location.href })
       return
     }
@@ -71,19 +86,19 @@ export default function CashAppPayment({
     setOrderError('')
     try {
       const payload = context === 'product'
-        ? { productId, artistId, message }
-        : { artistId, giftType, amountUsd: Number(amountUsd), message }
+        ? { productId, artistId, message, paymentMethod }
+        : { artistId, giftType, amountUsd: Number(amountUsd), message, paymentMethod }
       const res = await fetch('/api/donations/cashapp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.error) throw new Error(data.error || 'Could not create Cash App order')
+      if (!res.ok || data.error) throw new Error(data.error || `Could not create ${paymentName} order`)
       setOrder(data)
     } catch (error) {
-      setOrderError(error.message || 'Could not create Cash App order')
-      toast.error(error.message || 'Could not create Cash App order')
+      setOrderError(error.message || `Could not create ${paymentName} order`)
+      toast.error(error.message || `Could not create ${paymentName} order`)
     } finally {
       setCreating(false)
     }
@@ -104,7 +119,7 @@ export default function CashAppPayment({
     event.preventDefault()
     if (!order?.donationId || submitting || isApproved) return
     if (!proofFile) {
-      toast.error('Attach the Cash App payment screenshot before submitting proof.')
+      toast.error(`Attach the ${paymentShortName} payment screenshot before submitting proof.`)
       return
     }
 
@@ -121,7 +136,7 @@ export default function CashAppPayment({
       if (!res.ok || data.error) throw new Error(data.error || 'Could not submit payment proof')
       setOrder(previous => ({ ...previous, status: data.status || 'approved', paymentStatus: data.paymentStatus || 'completed', receiptEmailSent: !!data.receiptEmailSent }))
       setSubmittedMessage(data.message || 'Payment screenshot submitted. Your order was automatically approved.')
-      toast.success('Cash App payment approved')
+      toast.success(`${paymentShortName} payment approved`)
     } catch (error) {
       toast.error(error.message || 'Could not submit payment proof')
     } finally {
@@ -132,8 +147,8 @@ export default function CashAppPayment({
   if (!session?.user) {
     return (
       <div className="border border-[#00D64F]/30 bg-[#00D64F]/[0.05] p-4 sm:p-5 text-center">
-        <div className="flex items-center justify-center gap-2 text-[#00D64F] font-semibold uppercase tracking-widest text-xs">
-          <Smartphone size={15} /> Cash App payment
+        <div className={`flex items-center justify-center gap-2 ${accentClass} font-semibold uppercase tracking-widest text-xs`}>
+          <Smartphone size={15} /> {paymentName}
         </div>
         <p className="text-white/60 text-xs sm:text-sm mt-2 leading-relaxed">Sign in first so this payment can be tied to your private order and history.</p>
         <button type="button" onClick={() => signIn('google', { callbackUrl: window.location.href })} className="mt-4 btn-gold text-xs uppercase tracking-wider">
@@ -145,49 +160,69 @@ export default function CashAppPayment({
 
   return (
     <div className="border border-[#00D64F]/40 bg-[#00D64F]/[0.07] p-4 sm:p-5 text-center">
-      <div className="flex items-center justify-center gap-2 text-[#00D64F] font-semibold uppercase tracking-widest text-xs">
-        <Smartphone size={15} /> Cash App payment
+      <div className={`flex items-center justify-center gap-2 ${accentClass} font-semibold uppercase tracking-widest text-xs`}>
+        <Smartphone size={15} /> {paymentName}
       </div>
 
       {!order ? (
         <>
           <p className="text-white/65 text-xs sm:text-sm mt-2 leading-relaxed max-w-md mx-auto">
-            Create your secure order code first. Then the QR/link panel will show the exact amount and instructions for Cash App. After you pay, you must submit a screenshot of the completed payment to finish the order and receive your official receipt.
+            Create your secure order code first. Then {isInstaPay ? 'the QR code will show the exact amount and payment instructions' : 'the Cash App payment panel will show the exact amount and instructions'}. After you pay, submit a screenshot of the completed payment to finish the order and receive your official receipt.
           </p>
           {!artistId && (
             <p className="text-amber-200 text-xs mt-3 border border-amber-300/30 bg-amber-300/[0.08] p-2" role="status">
-              Choose the artist or group this gift is for before creating the Cash App order.
+              Choose the artist or group this gift is for before creating the payment order.
             </p>
           )}
           {orderError && <p className="text-red-200 text-xs mt-3" role="alert">{orderError}</p>}
           <button type="button" onClick={() => setShowProofNotice(true)} disabled={creating || !artistId} className="mt-4 inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 bg-[#00D64F] text-black font-bold uppercase tracking-wider text-xs hover:bg-[#19e866] transition-colors disabled:opacity-60">
-            {creating ? 'Creating order…' : 'Create Cash App order'}
+            {creating ? 'Creating order…' : `Create ${paymentShortName} order`}
           </button>
         </>
       ) : (
         <>
           <div className="mt-4 bg-black/35 border border-[#00D64F]/45 p-3 sm:p-4">
-            <p className="text-[#00D64F]/80 text-[10px] uppercase tracking-[0.2em] font-semibold">Your unique order code</p>
+            <p className={`${accentClass}/80 text-[10px] uppercase tracking-[0.2em] font-semibold`}>Your unique order code</p>
             <div className="flex items-center justify-center gap-2 mt-1">
               <span className="font-mono text-2xl sm:text-3xl font-bold tracking-[0.14em] text-white">{order.orderCode}</span>
               <button type="button" onClick={copyOrderCode} className="p-2 text-white/50 hover:text-[#00D64F]" title="Copy order code" aria-label="Copy order code">
                 {copied ? <Check size={16} /> : <Copy size={16} />}
               </button>
             </div>
-            <p className="text-white/50 text-[10px] mt-1 leading-relaxed">Include this code in the Cash App payment note and keep it for verification.</p>
+            <p className="text-white/50 text-[10px] mt-1 leading-relaxed">Include this code in the payment note/reference if your app allows it, and keep it for verification.</p>
           </div>
 
-          <p className="text-white/80 text-sm sm:text-base font-semibold mt-4">Send {serverAmountLabel} in Cash App</p>
-          <p className="text-white/50 text-[11px] mt-1">Recipient: <strong className="text-white/80">{order.recipient || '$goaskalice2000'}</strong></p>
+          <p className="text-white/80 text-sm sm:text-base font-semibold mt-4">Send {serverAmountLabel} via {paymentShortName}</p>
+          <p className="text-white/50 text-[11px] mt-1">Recipient: <strong className="text-white/80">{order.recipient || paymentRecipient}</strong></p>
 
-          <p className="text-white/60 text-xs sm:text-sm mt-4 leading-relaxed">Scan the QR code with another device, or open Cash App directly below.</p>
-          <a href={CASH_APP_URL} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 bg-white p-2 rounded-md shadow-lg" aria-label="Open Cash App payment QR code">
-            <img src="/CashApp.png" alt="Scan to pay with Cash App" className="w-52 h-auto sm:w-60 object-contain" />
-          </a>
-          <br />
-          <a href={CASH_APP_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 bg-[#00D64F] text-black font-bold uppercase tracking-wider text-xs hover:bg-[#19e866] transition-colors">
-            Open Cash App <ExternalLink size={15} />
-          </a>
+          {isInstaPay ? (
+            <>
+              <p className="text-white/60 text-xs sm:text-sm mt-4 leading-relaxed">Scan this QR with GCash or any participating bank app. Confirm the exact amount before sending.</p>
+              <a href={qrImage} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 bg-white p-2 rounded-md shadow-lg" aria-label="Open GCash and InstaPay QR code">
+                <img src={qrImage} alt={qrAlt} className="w-60 h-auto sm:w-72 object-contain" />
+              </a>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <a href={qrImage} download="gcash-instapay-qr.jpg" className="inline-flex items-center justify-center gap-2 min-h-10 border border-[#00D64F]/50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#00D64F] hover:bg-[#00D64F]/10">
+                  <Download size={14} /> Download QR
+                </a>
+                <a href={GCASH_DEEP_LINK} className="inline-flex items-center justify-center gap-2 min-h-10 border border-white/20 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white/75 hover:border-[#00D64F]/50 hover:text-[#00D64F]">
+                  Open in GCash app <ExternalLink size={14} />
+                </a>
+              </div>
+              <p className="text-white/40 text-[10px] leading-relaxed mt-3 max-w-md mx-auto">On a supported mobile browser, Open in GCash app opens the QR payment screen, but GCash still requires the buyer to review and confirm the transfer. If the link does not open, scan the QR on another device or download it and use the app's scan-from-gallery option if available.</p>
+            </>
+          ) : (
+            <>
+              <p className="text-white/60 text-xs sm:text-sm mt-4 leading-relaxed">Scan the QR code with another device, or open Cash App directly below.</p>
+              <a href={CASH_APP_URL} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 bg-white p-2 rounded-md shadow-lg" aria-label="Open Cash App payment QR code">
+                <img src={qrImage} alt={qrAlt} className="w-52 h-auto sm:w-60 object-contain" />
+              </a>
+              <br />
+              <a href={CASH_APP_URL} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center justify-center gap-2 min-h-11 px-5 py-3 bg-[#00D64F] text-black font-bold uppercase tracking-wider text-xs hover:bg-[#19e866] transition-colors">
+                Open Cash App <ExternalLink size={15} />
+              </a>
+            </>
+          )}
 
           <div className="mt-5 pt-5 border-t border-white/10 text-left">
             {isApproved ? (
@@ -200,7 +235,7 @@ export default function CashAppPayment({
               <form onSubmit={submitProof} className="space-y-3">
                 <div>
                   <p className="text-[#00D64F] text-xs font-semibold uppercase tracking-widest">Submit payment screenshot</p>
-                  <p className="text-white/50 text-[11px] mt-1 leading-relaxed">After paying, submit a screenshot of the Cash App payment. Your order is automatically approved and the official receipt email is sent after submission.</p>
+                  <p className="text-white/50 text-[11px] mt-1 leading-relaxed">After paying, submit a screenshot of the completed {paymentShortName} payment. Your order is automatically approved and the official receipt email is sent after submission.</p>
                 </div>
                 {isSubmitted && <p className="text-amber-200 text-xs border border-amber-400/30 bg-amber-400/10 p-2">Screenshot submitted — completing your order.</p>}
                 {isRejected && <p className="text-red-200 text-xs border border-red-400/30 bg-red-400/10 p-2">This proof was rejected. Check the details and submit a new screenshot.</p>}
@@ -222,7 +257,9 @@ export default function CashAppPayment({
           </div>
 
           <p className="text-white/40 text-[10px] leading-relaxed mt-4 max-w-md mx-auto">
-            Cash App is an external payment option. Opening Cash App or creating the order does not send an email or complete the payment. Submit the screenshot when finished; that submission automatically completes the order and sends the official receipt email.
+            {isInstaPay
+              ? 'GCash/InstaPay is a manual payment option. Opening GCash or creating the order does not send an email or complete the payment. Submit the screenshot when finished; that submission automatically completes the order and sends the official receipt email.'
+              : 'Cash App is an external payment option. Opening Cash App or creating the order does not send an email or complete the payment. Submit the screenshot when finished; that submission automatically completes the order and sends the official receipt email.'}
           </p>
         </>
       )}
@@ -231,7 +268,7 @@ export default function CashAppPayment({
         <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4" role="presentation">
           <button
             type="button"
-            aria-label="Close Cash App screenshot notice"
+            aria-label="Close payment screenshot notice"
             onClick={() => setShowProofNotice(false)}
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
           />
@@ -252,11 +289,11 @@ export default function CashAppPayment({
             </div>
 
             <p className="mt-5 text-white/75 text-sm leading-relaxed">
-              After you pay through Cash App, you must return here and upload a clear screenshot of the completed payment.
+              After you pay through {paymentShortName}, you must return here and upload a clear screenshot of the completed payment.
             </p>
             <div className="mt-4 border border-amber-300/30 bg-amber-300/[0.08] p-3">
               <p className="text-amber-100 text-xs leading-relaxed">
-                Creating the order or opening Cash App does not complete your payment and does not send a receipt. Your order is completed and your official receipt is sent only after you submit the screenshot.
+                Creating the order or opening the payment app does not complete your payment and does not send a receipt. Your order is completed and your official receipt is sent only after you submit the screenshot.
               </p>
             </div>
 

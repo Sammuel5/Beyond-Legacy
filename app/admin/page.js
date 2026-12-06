@@ -2127,6 +2127,9 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
     rejected: 'Rejected',
     failed: 'Failed',
   }[s] || 'Awaiting proof')
+  const manualPaymentLabel = donation => String(donation?.paymentMethod || '').toLowerCase() === 'instapay'
+    ? 'GCash / InstaPay QR · Manual'
+    : 'Cash App · Manual'
   const STATUSES = ['pending', 'completed', 'failed', 'refunded']
 
   const pageNumbers = useMemo(() => {
@@ -2210,12 +2213,12 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
         <Callout tone="gold" icon={Crown}>
           <strong className="font-semibold">Owner access:</strong> tick the checkbox next to any gift to select it — then
           <strong> Export Selected</strong> or <strong>Delete Selected</strong> from the bar that appears.
-          Click a status badge to change a PayMongo record, or use the ✕ to remove one record. Cash App records automatically complete when the buyer submits the required payment screenshot; an unpaid order still awaiting proof can be marked failed. PayMongo statuses auto-update to
+          Click a status badge to change a PayMongo record, or use the ✕ to remove one record. Manual QR records automatically complete when the buyer submits the required payment screenshot; an unpaid order still awaiting proof can be marked failed. PayMongo statuses auto-update to
           <strong> completed</strong> when PayMongo confirms payment.
         </Callout>
       ) : (
         <Callout tone="info" icon={Eye}>
-          You're viewing gifts as an admin. Only the owner can edit or delete gift records; authorized donation admins can view Cash App screenshots. Cash App submissions are automatically approved when the required screenshot is uploaded, while only the owner can mark an unpaid awaiting-proof order failed.
+          You're viewing gifts as an admin. Only the owner can edit or delete gift records; authorized donation admins can view manual payment screenshots. Manual payment submissions are automatically approved when the required screenshot is uploaded, while only the owner can mark an unpaid awaiting-proof order failed.
         </Callout>
       )}
 
@@ -2229,7 +2232,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
               </div>
               <h3 className="font-display text-lg sm:text-xl uppercase mt-1" style={{ color: 'var(--text)' }}>Notify these emails about gift payment activity</h3>
               <p className="text-xs sm:text-sm leading-relaxed mt-1.5 max-w-2xl" style={{ color: 'var(--text-muted)' }}>
-                Add up to 10 recipients for PayMongo order alerts and completed Cash App alerts. Cash App buyers still receive no email at order creation; their official receipt and owner alert are sent only after they submit the required screenshot.
+                Add up to 10 recipients for PayMongo order alerts and completed manual-payment alerts. Manual-payment buyers still receive no email at order creation; their official receipt and owner alert are sent only after they submit the required screenshot.
               </p>
             </div>
             <form onSubmit={saveNotificationEmails} className="flex w-full lg:w-[360px] flex-col gap-2">
@@ -2371,7 +2374,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
             const isSelected = selectedIds.has(donation._id)
             const cashAppStatus = donation.cashAppReviewStatus || (donation.status === 'completed' ? 'approved' : donation.status === 'failed' ? 'failed' : 'awaiting_proof')
             const paymentLabel = donation.provider === 'cashapp'
-              ? 'Cash App · Manual'
+              ? manualPaymentLabel(donation)
               : donation.provider === 'paypal'
                 ? 'PayPal'
                 : 'PayMongo'
@@ -2553,7 +2556,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                     <div className="gold-text font-semibold text-sm">{formatDonationDual(d, fxRate)}</div>
                     <div className="text-[9px] sm:text-[10px] mt-0.5 tracking-wider uppercase"
                          style={{ color: d.provider === 'cashapp' ? '#00D64F' : d.provider === 'paypal' ? '#60a5fa' : '#C9A84C', opacity: 0.8 }}>
-                      {d.provider === 'cashapp' ? 'Cash App · Manual' : d.provider === 'paypal' ? 'PayPal' : 'PayMongo'}
+                      {d.provider === 'cashapp' ? manualPaymentLabel(d) : d.provider === 'paypal' ? 'PayPal' : 'PayMongo'}
                     </div>
                   </td>
                   <td className="p-3 sm:p-4">
@@ -2605,7 +2608,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                         {canReviewCashApp && d.provider === 'cashapp' && (
                           <button onClick={() => openCashAppProof(d)} disabled={proofLoadingId === d._id}
                             className="p-2 inline-flex items-center justify-center rounded-sm transition-colors hover:bg-[#00D64F]/10 text-[#00D64F]/70 hover:text-[#00D64F] disabled:opacity-50"
-                            title="Open Cash App proof/details"><ImageIcon size={14} /></button>
+                            title="Open manual payment proof/details"><ImageIcon size={14} /></button>
                         )}
                         {isSuperAdmin && d.provider !== 'cashapp' && (
                           <button onClick={() => syncOne(d._id)} disabled={syncingId === d._id}
@@ -2638,7 +2641,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
           <div className="max-w-3xl mx-auto surface-card rounded-sm p-4 sm:p-6" onClick={event => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
-                <p className="text-[#00D64F] text-[10px] uppercase tracking-[0.2em] font-semibold">Cash App proof details</p>
+                <p className="text-[#00D64F] text-[10px] uppercase tracking-[0.2em] font-semibold">{cashAppProof.donation?.paymentMethod === 'instapay' ? 'GCash / InstaPay proof details' : 'Cash App proof details'}</p>
                 <h3 className="font-display text-xl sm:text-2xl uppercase mt-1" style={{ color: 'var(--text)' }}>{cashAppProof.orderCode || cashAppProof.donation?.shortCode || 'Order'}</h3>
               </div>
               <button type="button" onClick={() => setCashAppProof(null)} disabled={!!reviewingCashAppId} className="p-2 text-white/50 hover:text-white disabled:opacity-40" title="Close"><X size={18} /></button>
@@ -2697,7 +2700,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
       )}
 
       <p className="text-xs mt-5 text-center" style={{ color: 'var(--text-dim)' }}>
-        💡 PayMongo gifts auto-update from PayMongo. Cash App orders automatically become completed when the buyer submits the required screenshot, and the official receipt email is sent after that submission.
+        💡 PayMongo gifts auto-update from PayMongo. Manual QR orders automatically become completed when the buyer submits the required screenshot, and the official receipt email is sent after that submission.
       </p>
     </div>
   )
