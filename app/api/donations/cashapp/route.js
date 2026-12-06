@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 const CASH_APP_RECIPIENT = '$goaskalice2000'
-const INSTAPAY_RECIPIENT = 'SA****L B.'
+const INSTAPAY_RECIPIENT = 'GA******E A.'
 const INSTAPAY_QR_IMAGE = '/gcash-instapay-qr.jpg'
 
 function cleanMessage(value) {

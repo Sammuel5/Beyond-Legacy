@@ -7,7 +7,11 @@ import toast from 'react-hot-toast'
 
 export const CASH_APP_URL = 'https://cash.app/$goaskalice2000?qr=1'
 export const INSTAPAY_QR_IMAGE = '/gcash-instapay-qr.jpg'
-export const GCASH_QR_HELP_URL = 'https://help.gcash.com/hc/en-us/articles/900005327223-How-to-send-money-via-QR-Code'
+// Best-effort mobile handoff: GCash may open its QR payment screen when the
+// app and browser support this URI. The displayed/downloadable QR remains the
+// reliable fallback, and GCash still requires review and confirmation.
+export const INSTAPAY_QR_PAYLOAD = '00020101021127830012com.p2pqrpay0111GXCHPHM2XXX02089996440303152170200000006560417DWQM4TK3JDO46Z0IW5204601653036085802PH5912GA******E A.6015San Nicolas III6104123463041BBE'
+export const GCASH_DEEP_LINK = `gcash://com.mynt.gcash/app/006300000800?qrCode=${encodeURIComponent(INSTAPAY_QR_PAYLOAD)}&sub=p2mpay`
 
 function formatUSD(value) {
   return '$' + Number(value || 0).toLocaleString('en-US', {
@@ -198,14 +202,14 @@ export default function CashAppPayment({
                 <img src={qrImage} alt={qrAlt} className="w-60 h-auto sm:w-72 object-contain" />
               </a>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                <a href={GCASH_DEEP_LINK} className="inline-flex items-center justify-center gap-2 min-h-10 bg-[#00D64F] px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-black hover:bg-[#19e866]">
+                  Open in GCash app <ExternalLink size={14} />
+                </a>
                 <a href={qrImage} download="gcash-instapay-qr.jpg" className="inline-flex items-center justify-center gap-2 min-h-10 border border-[#00D64F]/50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#00D64F] hover:bg-[#00D64F]/10">
                   <Download size={14} /> Download QR
                 </a>
-                <a href={GCASH_QR_HELP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 min-h-10 border border-white/20 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white/75 hover:border-[#00D64F]/50 hover:text-[#00D64F]">
-                  How to scan with GCash <ExternalLink size={14} />
-                </a>
               </div>
-              <p className="text-white/40 text-[10px] leading-relaxed mt-3 max-w-md mx-auto">This QR is for GCash / InstaPay manual transfer. In GCash, scan or upload the QR, enter the exact amount shown above, review the recipient details, and confirm. The QR does not automatically insert the website amount; always check the amount before sending.</p>
+              <p className="text-white/40 text-[10px] leading-relaxed mt-3 max-w-md mx-auto">Open in GCash app is a best-effort mobile link that may open GCash's QR payment screen when supported. GCash still requires you to review, enter or confirm the exact amount, and authorize the transfer. If the link does not open, use the QR above with GCash's scanner or upload-from-gallery option.</p>
             </>
           ) : (
             <>
