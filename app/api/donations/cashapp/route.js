@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
 
 const CASH_APP_RECIPIENT = '$goaskalice2000'
-const INSTAPAY_RECIPIENT = 'GABRIELLE AGUIRRE'
+const INSTAPAY_RECIPIENT = 'SA****L B.'
 const INSTAPAY_QR_IMAGE = '/gcash-instapay-qr.jpg'
 
 function cleanMessage(value) {
@@ -26,7 +26,7 @@ function cleanMessage(value) {
  *
  * Creates a pending manual-payment order before the user leaves the site.
  * The legacy route also accepts paymentMethod=instapay for the temporary
- * GCash/InstaPay QR flow. Neither option is a completed payment yet; the
+ * GCash / InstaPay QR flow. Neither option is a completed payment yet; the
  * order code and screenshot keep the payment traceable in Admin → Gifts.
  */
 export async function POST(req) {

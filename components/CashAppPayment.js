@@ -7,11 +7,7 @@ import toast from 'react-hot-toast'
 
 export const CASH_APP_URL = 'https://cash.app/$goaskalice2000?qr=1'
 export const INSTAPAY_QR_IMAGE = '/gcash-instapay-qr.jpg'
-// This is the payload encoded in the supplied static QR. The deep link asks
-// GCash to open its QR payment screen; the buyer still reviews and confirms
-// the amount in GCash. The image remains the fallback for every bank app.
-export const INSTAPAY_QR_PAYLOAD = '00020101021127590012com.p2pqrpay0111GOTYPHM2XXX02089996440304120167404366315204601653036085802PH5917GABRIELLE AGUIRRE6006Bacoor63044C77'
-export const GCASH_DEEP_LINK = `gcash://com.mynt.gcash/app/006300000800?qrCode=${encodeURIComponent(INSTAPAY_QR_PAYLOAD)}&sub=p2mpay`
+export const GCASH_QR_HELP_URL = 'https://help.gcash.com/hc/en-us/articles/900005327223-How-to-send-money-via-QR-Code'
 
 function formatUSD(value) {
   return '$' + Number(value || 0).toLocaleString('en-US', {
@@ -28,7 +24,7 @@ function formatPHP(value) {
 }
 
 /**
- * Manual payment flow used for Cash App and the temporary GCash/InstaPay QR.
+ * Manual payment flow used for Cash App and the temporary GCash / InstaPay QR transfer.
  * The order is created first, payment happens outside the site, and a
  * screenshot is required before the order is automatically completed.
  */
@@ -57,7 +53,7 @@ export default function CashAppPayment({
   const paymentShortName = isInstaPay ? 'GCash / InstaPay' : 'Cash App'
   const qrImage = isInstaPay ? INSTAPAY_QR_IMAGE : '/CashApp.png'
   const qrAlt = isInstaPay ? 'GCash and InstaPay payment QR code' : 'Scan to pay with Cash App'
-  const paymentRecipient = isInstaPay ? 'GABRIELLE AGUIRRE' : '$goaskalice2000'
+  const paymentRecipient = isInstaPay ? 'SA****L B.' : '$goaskalice2000'
   const paymentMethod = isInstaPay ? 'instapay' : 'cashapp'
   const accentClass = 'text-[#00D64F]'
 
@@ -197,19 +193,19 @@ export default function CashAppPayment({
 
           {isInstaPay ? (
             <>
-              <p className="text-white/60 text-xs sm:text-sm mt-4 leading-relaxed">Scan this QR with GCash or any participating bank app. Confirm the exact amount before sending.</p>
-              <a href={qrImage} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 bg-white p-2 rounded-md shadow-lg" aria-label="Open GCash and InstaPay QR code">
+              <p className="text-white/60 text-xs sm:text-sm mt-4 leading-relaxed">Open GCash, tap <strong className="text-white/80">QR</strong>, then scan or upload this QR. You can also use the GCash bank-transfer QR option when available. Confirm the exact amount before sending.</p>
+              <a href={qrImage} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 bg-white p-2 rounded-md shadow-lg" aria-label="Open GCash / InstaPay QR code">
                 <img src={qrImage} alt={qrAlt} className="w-60 h-auto sm:w-72 object-contain" />
               </a>
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                 <a href={qrImage} download="gcash-instapay-qr.jpg" className="inline-flex items-center justify-center gap-2 min-h-10 border border-[#00D64F]/50 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#00D64F] hover:bg-[#00D64F]/10">
                   <Download size={14} /> Download QR
                 </a>
-                <a href={GCASH_DEEP_LINK} className="inline-flex items-center justify-center gap-2 min-h-10 border border-white/20 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white/75 hover:border-[#00D64F]/50 hover:text-[#00D64F]">
-                  Open in GCash app <ExternalLink size={14} />
+                <a href={GCASH_QR_HELP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 min-h-10 border border-white/20 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-white/75 hover:border-[#00D64F]/50 hover:text-[#00D64F]">
+                  How to scan with GCash <ExternalLink size={14} />
                 </a>
               </div>
-              <p className="text-white/40 text-[10px] leading-relaxed mt-3 max-w-md mx-auto">On a supported mobile browser, Open in GCash app opens the QR payment screen, but GCash still requires the buyer to review and confirm the transfer. If the link does not open, scan the QR on another device or download it and use the app's scan-from-gallery option if available.</p>
+              <p className="text-white/40 text-[10px] leading-relaxed mt-3 max-w-md mx-auto">This QR is for GCash / InstaPay manual transfer. In GCash, scan or upload the QR, enter the exact amount shown above, review the recipient details, and confirm. The QR does not automatically insert the website amount; always check the amount before sending.</p>
             </>
           ) : (
             <>
@@ -258,7 +254,7 @@ export default function CashAppPayment({
 
           <p className="text-white/40 text-[10px] leading-relaxed mt-4 max-w-md mx-auto">
             {isInstaPay
-              ? 'GCash/InstaPay is a manual payment option. Opening GCash or creating the order does not send an email or complete the payment. Submit the screenshot when finished; that submission automatically completes the order and sends the official receipt email.'
+              ? 'GCash / InstaPay is a manual payment option. Opening GCash or creating the order does not send an email or complete the payment. Submit the screenshot when finished; that submission automatically completes the order and sends the official receipt email.'
               : 'Cash App is an external payment option. Opening Cash App or creating the order does not send an email or complete the payment. Submit the screenshot when finished; that submission automatically completes the order and sends the official receipt email.'}
           </p>
         </>

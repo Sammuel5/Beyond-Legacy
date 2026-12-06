@@ -44,19 +44,19 @@ const faqs = [
     category: 'Manual payments',
     icon: Smartphone,
     q: 'How do the GCash / InstaPay QR and Cash App payments work?',
-    a: 'Create a payment order to receive your unique order code and the exact amount. For GCash / InstaPay, open GCash or a participating bank app and scan the displayed QR. For Cash App, open the Cash App payment panel. Send the amount, then return to submit the required payment screenshot. Creating the order or opening the payment panel does not complete the payment.',
+    a: 'Create a payment order to receive your unique order code and the exact amount. For GCash / InstaPay QR, open GCash or a participating bank app, choose Scan QR, and scan or upload the displayed QR. For Cash App, open the Cash App payment panel. Send the amount, then return to submit the required payment screenshot. Creating the order or opening the payment panel does not complete the payment.',
   },
   {
     category: 'Manual payments',
     icon: ReceiptText,
     q: 'What do I need to submit for manual payment proof?',
-    a: 'Only the payment screenshot is required for GCash / InstaPay or Cash App. No transaction ID or payer-name form is needed. Upload a clear JPG, PNG, or WebP screenshot no larger than 8 MB.',
+    a: 'Only the payment screenshot is required for GCash / InstaPay QR or Cash App. No transaction ID or payer-name form is needed. Upload a clear JPG, PNG, or WebP screenshot no larger than 8 MB.',
   },
   {
     category: 'Manual payments',
     icon: BadgeCheck,
     q: 'What happens after I submit my payment screenshot?',
-    a: 'The GCash / InstaPay or Cash App order is automatically approved and marked completed immediately after the screenshot is stored. The official receipt email is sent after submission. If email delivery is temporarily unavailable, you can still open the receipt from your private order history.',
+    a: 'The GCash / InstaPay QR or Cash App order is automatically approved and marked completed immediately after the screenshot is stored. The official receipt email is sent after submission. If email delivery is temporarily unavailable, you can still open the receipt from your private order history.',
   },
   {
     category: 'Orders & receipts',
@@ -133,7 +133,7 @@ export default function FAQClient() {
             <span className="gold-text">Answered.</span>
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto mt-6 text-sm sm:text-base lg:text-lg leading-relaxed">
-            Clear answers for gifts, GCash / InstaPay and Cash App screenshots, receipts, music, and everything in between.
+            Clear answers for gifts, GCash / InstaPay QR and Cash App screenshots, receipts, music, and everything in between.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-7">
             {[
