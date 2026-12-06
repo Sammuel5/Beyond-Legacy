@@ -7,9 +7,9 @@ import toast from 'react-hot-toast'
 
 export const CASH_APP_URL = 'https://cash.app/$goaskalice2000?qr=1'
 export const INSTAPAY_QR_IMAGE = '/gcash-instapay-qr.jpg'
-// Best-effort mobile handoff: GCash may open its QR payment screen when the
-// app and browser support this URI. The displayed/downloadable QR remains the
-// reliable fallback, and GCash still requires review and confirmation.
+// Best-effort mobile handoff for the static QR: GCash may open its QR payment
+// screen when the app and browser support this URI. The displayed/downloadable
+// QR remains the reliable fallback, and the payer must enter and confirm the amount.
 export const INSTAPAY_QR_PAYLOAD = '00020101021127830012com.p2pqrpay0111GXCHPHM2XXX02089996440303152170200000006560417DWQM4TK3JDO46Z0IW5204601653036085802PH5912GA******E A.6015San Nicolas III6104123463041BBE'
 export const GCASH_DEEP_LINK = `gcash://com.mynt.gcash/app/006300000800?qrCode=${encodeURIComponent(INSTAPAY_QR_PAYLOAD)}&sub=p2mpay`
 
@@ -167,7 +167,7 @@ export default function CashAppPayment({
       {!order ? (
         <>
           <p className="text-white/65 text-xs sm:text-sm mt-2 leading-relaxed max-w-md mx-auto">
-            Create your secure order code first. Then {isInstaPay ? 'the QR code will show the exact amount and payment instructions' : 'the Cash App payment panel will show the exact amount and instructions'}. After you pay, submit a screenshot of the completed payment to finish the order and receive your official receipt.
+            Create your secure order code first. Then {isInstaPay ? 'the QR code will be shown with the exact amount to enter and payment instructions' : 'the Cash App payment panel will show the exact amount and instructions'}. After you pay, submit a screenshot of the completed payment to finish the order and receive your official receipt.
           </p>
           {!artistId && (
             <p className="text-amber-200 text-xs mt-3 border border-amber-300/30 bg-amber-300/[0.08] p-2" role="status">
@@ -197,7 +197,7 @@ export default function CashAppPayment({
 
           {isInstaPay ? (
             <>
-              <p className="text-white/60 text-xs sm:text-sm mt-4 leading-relaxed">Open GCash, tap <strong className="text-white/80">QR</strong>, then scan or upload this QR. You can also use the GCash bank-transfer QR option when available. Confirm the exact amount before sending.</p>
+              <p className="text-white/60 text-xs sm:text-sm mt-4 leading-relaxed">Tap <strong className="text-white/80">Open in GCash app</strong>. When GCash opens, enter <strong className="text-white/80">{formatPHP(order.amountPhp)}</strong> in the amount field, tap <strong className="text-white/80">Next</strong>, review the recipient, and confirm the transfer.</p>
               <a href={qrImage} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 bg-white p-2 rounded-md shadow-lg" aria-label="Open GCash / InstaPay QR code">
                 <img src={qrImage} alt={qrAlt} className="w-60 h-auto sm:w-72 object-contain" />
               </a>
@@ -209,7 +209,7 @@ export default function CashAppPayment({
                   <Download size={14} /> Download QR
                 </a>
               </div>
-              <p className="text-white/40 text-[10px] leading-relaxed mt-3 max-w-md mx-auto">Open in GCash app is a best-effort mobile link that may open GCash's QR payment screen when supported. GCash still requires you to review, enter or confirm the exact amount, and authorize the transfer. If the link does not open, use the QR above with GCash's scanner or upload-from-gallery option.</p>
+              <p className="text-white/40 text-[10px] leading-relaxed mt-3 max-w-md mx-auto">This is a static QR, so the website amount is not inserted into GCash automatically. The button only opens the GCash payment screen; entering the amount and tapping Next is required. If Next is disabled, enter {formatPHP(order.amountPhp)} manually. If the link does not open, use the QR above with GCash's scanner or upload-from-gallery option.</p>
             </>
           ) : (
             <>

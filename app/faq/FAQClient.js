@@ -44,7 +44,7 @@ const faqs = [
     category: 'Manual payments',
     icon: Smartphone,
     q: 'How do the GCash / InstaPay QR and Cash App payments work?',
-    a: 'Create a payment order to receive your unique order code and the exact amount. For GCash / InstaPay QR, open GCash or a participating bank app, choose Scan QR, and scan or upload the displayed QR. For Cash App, open the Cash App payment panel. Send the amount, then return to submit the required payment screenshot. Creating the order or opening the payment panel does not complete the payment.',
+    a: 'Create a payment order to receive your unique order code and the exact amount. For the static GCash / InstaPay QR, open GCash or a participating bank app, choose Scan QR, scan or upload the displayed QR, and enter the exact amount shown on the website. For Cash App, open the Cash App payment panel. Review and confirm the transfer, then return to submit the required payment screenshot. Creating the order or opening the payment panel does not complete the payment.',
   },
   {
     category: 'Manual payments',
