@@ -1,55 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* ========== Theme variables ==========
-   BEYOND LEGACY — "The Legacy Ledger" warm editorial design system.
+   BEYOND LEGACY — "MARQUEE" poster design system.
 
-   Light (default) = warm paper canvas, espresso ink, oxblood accent.
-   Dark            = warm espresso canvas, parchment type, burnished brass accent.
+   Light (default) = cool press-sheet stock, ink type, ultramarine ink.
+   Dark            = stage ink canvas, bone type, ultramarine gel accent.
+   Chrome yellow (--flare) is the structural second color: marquee band,
+   slab panels and print-offset shadows.
 
    Legacy `--gold*` variable names are kept as internal accent aliases so every
    existing utility/component continues to resolve through the live theme. */
 :root {
-  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', 'Archivo Black', Impact, sans-serif;
   --font-sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-script: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-script: 'Schibsted Grotesk', system-ui, sans-serif;
 
-  /* Light (default): warm paper & oxblood */
-  --bg: #F2EBDD;
-  --bg-elev: #E9DFCC;
-  --bg-card: #F9F4E9;
-  --bg-deep: #1E1713;
-  --text: #221A16;
-  --text-muted: rgba(34, 26, 22, 0.68);
-  --text-dim: rgba(34, 26, 22, 0.46);
-  --border: rgba(34, 26, 22, 0.15);
-  --border-strong: rgba(34, 26, 22, 0.32);
-  --accent-rgb: 123 43 38;
-  --on-accent-rgb: 250 243 231;
-  --gold: #7B2B26;
-  --gold-bright: #9A3A33;
-  --gold-dim: rgba(123, 43, 38, 0.12);
-  --on-accent: #FAF3E7;
-  --oxblood: #7B2B26;
-  --oxblood-deep: #5E1F1C;
-  --brass: #A2763C;
-  --input-bg: #FBF6EC;
-  --shadow: 0 1px 2px rgba(34, 26, 22, 0.05), 0 22px 45px -28px rgba(34, 26, 22, 0.35);
-  --scrollbar-track: #E9DFCC;
-  --scrollbar-thumb: #B3A184;
-  --toast-bg: #241C17;
-  --toast-text: #F6EEDF;
-  --toast-border: rgba(246, 238, 223, 0.18);
-  --overlay: rgba(20, 14, 11, 0.78);
-  --card-gradient: linear-gradient(180deg, #FBF6EC 0%, #F3EAD9 100%);
-  --legal-heading: #221A16;
-  --legal-copy: rgba(34, 26, 22, 0.82);
-  --legal-link: #7B2B26;
+  /* Light (default): cool press sheet & ultramarine ink */
+  --bg: #ECEDF1;
+  --bg-elev: #E4E5EB;
+  --bg-card: #F6F6F9;
+  --bg-deep: #101014;
+  --text: #101014;
+  --text-muted: rgba(16, 16, 20, 0.66);
+  --text-dim: rgba(16, 16, 20, 0.45);
+  --border: rgba(16, 16, 20, 0.14);
+  --border-strong: rgba(16, 16, 20, 0.34);
+  --accent-rgb: 61 78 232;
+  --on-accent-rgb: 255 255 255;
+  --gold: #3D4EE8;
+  --gold-bright: #2A38C9;
+  --gold-dim: rgba(61, 78, 232, 0.12);
+  --on-accent: #FFFFFF;
+  --flare: #FFD60A;
+  --offset-color: #101014;
+  --ghost: rgba(16, 16, 20, 0.08);
+  --oxblood: #3D4EE8;
+  --oxblood-deep: #2A38C9;
+  --brass: #FFD60A;
+  --input-bg: #F6F6F9;
+  --shadow: 0 1px 2px rgba(16, 16, 20, 0.06), 0 24px 48px -30px rgba(16, 16, 20, 0.4);
+  --scrollbar-track: #E4E5EB;
+  --scrollbar-thumb: #A9ABB8;
+  --toast-bg: #101014;
+  --toast-text: #F2EFE6;
+  --toast-border: rgba(242, 239, 230, 0.16);
+  --overlay: rgba(6, 6, 8, 0.78);
+  --card-gradient: linear-gradient(180deg, #F6F6F9 0%, #ECEEF3 100%);
+  --legal-heading: #101014;
+  --legal-copy: rgba(16, 16, 20, 0.82);
+  --legal-link: #3D4EE8;
 
-  /* Semantic status text — tuned for the warm paper surface */
+  /* Semantic status text — tuned for the press-sheet surface */
   --semantic-success: #15803D;
   --semantic-warning: #B45309;
   --semantic-info: #1D4ED8;
@@ -58,38 +63,41 @@
 }
 
 html.dark, html[data-theme="dark"] {
-  --bg: #15100D;
-  --bg-elev: #1C1612;
-  --bg-card: #231B16;
-  --bg-deep: #0E0A08;
-  --text: #F4EBDC;
-  --text-muted: rgba(244, 235, 220, 0.68);
-  --text-dim: rgba(244, 235, 220, 0.44);
-  --border: rgba(244, 235, 220, 0.14);
-  --border-strong: rgba(244, 235, 220, 0.30);
-  --accent-rgb: 214 162 96;
-  --on-accent-rgb: 26 18 13;
-  --gold: #D6A260;
-  --gold-bright: #E8B876;
-  --gold-dim: rgba(214, 162, 96, 0.14);
-  --on-accent: #1A120D;
-  --oxblood: #8E332D;
-  --oxblood-deep: #6E2521;
-  --brass: #D6A260;
-  --input-bg: #1E1713;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 24px 48px -26px rgba(0, 0, 0, 0.65);
-  --scrollbar-track: #15100D;
-  --scrollbar-thumb: #7D6547;
-  --toast-bg: #F4EBDC;
-  --toast-text: #1A120D;
-  --toast-border: rgba(26, 18, 13, 0.12);
-  --overlay: rgba(8, 5, 4, 0.82);
-  --card-gradient: linear-gradient(180deg, #261E18 0%, #1A1410 100%);
-  --legal-heading: #F4EBDC;
-  --legal-copy: rgba(244, 235, 220, 0.82);
-  --legal-link: #E1AE6E;
+  --bg: #0B0B0D;
+  --bg-elev: #131317;
+  --bg-card: #17171C;
+  --bg-deep: #060607;
+  --text: #F2EFE6;
+  --text-muted: rgba(242, 239, 230, 0.66);
+  --text-dim: rgba(242, 239, 230, 0.44);
+  --border: rgba(242, 239, 230, 0.13);
+  --border-strong: rgba(242, 239, 230, 0.30);
+  --accent-rgb: 109 123 247;
+  --on-accent-rgb: 11 11 13;
+  --gold: #6D7BF7;
+  --gold-bright: #FFD60A;
+  --gold-dim: rgba(109, 123, 247, 0.16);
+  --on-accent: #0B0B0D;
+  --flare: #FFD60A;
+  --offset-color: #FFD60A;
+  --ghost: rgba(242, 239, 230, 0.10);
+  --oxblood: #6D7BF7;
+  --oxblood-deep: #4C5BF0;
+  --brass: #FFD60A;
+  --input-bg: #131317;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  --scrollbar-track: #0B0B0D;
+  --scrollbar-thumb: #3A3A42;
+  --toast-bg: #F2EFE6;
+  --toast-text: #101014;
+  --toast-border: rgba(16, 16, 20, 0.14);
+  --overlay: rgba(4, 4, 5, 0.84);
+  --card-gradient: linear-gradient(180deg, #1A1A20 0%, #121216 100%);
+  --legal-heading: #F2EFE6;
+  --legal-copy: rgba(242, 239, 230, 0.82);
+  --legal-link: #8B97F9;
 
-  /* Semantic status text — tuned for the espresso surface */
+  /* Semantic status text — tuned for the stage-ink surface */
   --semantic-success: #34D399;
   --semantic-warning: #FBBF24;
   --semantic-info: #60A5FA;
@@ -156,6 +164,80 @@ body {
   to   { transform: translateX(-50%); }
 }
 
+/* ==========================================================================
+   MARQUEE poster devices
+   ========================================================================== */
+
+/* Film-grain overlay — the whole canvas gets a light print texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* One orchestrated page-load rise for the hero composition */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Giant outlined wordmark sitting behind the hero */
+.hero-ghost {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ghost);
+  letter-spacing: -0.01em;
+  line-height: 0.78;
+  user-select: none;
+  pointer-events: none;
+  font-size: clamp(9rem, 26vw, 24rem);
+}
+
+/* Hard print-registration offset behind hero imagery and key cards */
+.print-offset { box-shadow: 10px 10px 0 var(--gold); }
+
+/* Talent card frame — hover flips the border to the accent gel */
+.talent-frame { border: 1.5px solid var(--border); }
+.group:hover > .talent-frame,
+.group:focus-visible > .talent-frame { border-color: var(--gold); }
+
+/* Chrome-yellow marquee band — the tagline ticker */
+.marquee-band {
+  background: #FFD60A;
+  color: #0B0B0D;
+  overflow: hidden;
+  border-top: 2px solid #0B0B0D;
+  border-bottom: 2px solid #0B0B0D;
+  padding: 0.5rem 0;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.marquee-group .star { color: #3D4EE8; }
+
 /* Smooth transitions on surface elements when theme changes */
 .surface-card,
 .surface-elevated,
@@ -166,30 +248,33 @@ body {
 
 /* =========================================================================
    Deep theme scopes
-   .theme-deep    → switches tokens to the warm espresso/dark set WITHOUT
+   .theme-deep    → switches tokens to the stage-ink/dark set WITHOUT
                     touching background (for panels that paint their own).
-   .cinematic-dark→ tokens + solid espresso surface, for overlay cards,
+   .cinematic-dark→ tokens + solid ink surface, for overlay cards,
                     modals and other always-dark chrome.
    ========================================================================= */
 .theme-deep {
   color-scheme: dark;
-  --bg: #17110E;
-  --bg-elev: #1F1813;
-  --bg-card: #261D17;
-  --text: #F4EBDC;
-  --text-muted: rgba(244, 235, 220, 0.68);
-  --text-dim: rgba(244, 235, 220, 0.44);
-  --border: rgba(244, 235, 220, 0.14);
-  --border-strong: rgba(244, 235, 220, 0.30);
-  --accent-rgb: 214 162 96;
-  --on-accent-rgb: 26 18 13;
-  --gold: #D6A260;
-  --gold-bright: #E8B876;
-  --gold-dim: rgba(214, 162, 96, 0.14);
-  --on-accent: #1A120D;
-  --input-bg: #211914;
+  --bg: #0B0B0D;
+  --bg-elev: #131317;
+  --bg-card: #17171C;
+  --text: #F2EFE6;
+  --text-muted: rgba(242, 239, 230, 0.66);
+  --text-dim: rgba(242, 239, 230, 0.44);
+  --border: rgba(242, 239, 230, 0.13);
+  --border-strong: rgba(242, 239, 230, 0.30);
+  --accent-rgb: 109 123 247;
+  --on-accent-rgb: 11 11 13;
+  --gold: #6D7BF7;
+  --gold-bright: #FFD60A;
+  --gold-dim: rgba(109, 123, 247, 0.16);
+  --on-accent: #0B0B0D;
+  --flare: #FFD60A;
+  --offset-color: #FFD60A;
+  --ghost: rgba(242, 239, 230, 0.10);
+  --input-bg: #131317;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
-  --overlay: rgba(8, 5, 4, 0.84);
+  --overlay: rgba(4, 4, 5, 0.84);
   color: var(--text);
 }
 
@@ -198,49 +283,75 @@ body {
   color-scheme: dark !important;
 }
 .cinematic-dark {
-  background-color: #17110E !important;
-  color: #F4EBDC !important;
-  --bg: #17110E !important;
-  --bg-elev: #1F1813 !important;
-  --bg-card: #261D17 !important;
-  --text: #F4EBDC !important;
-  --text-muted: rgba(244, 235, 220, 0.68) !important;
-  --text-dim: rgba(244, 235, 220, 0.44) !important;
-  --border: rgba(244, 235, 220, 0.14) !important;
-  --border-strong: rgba(244, 235, 220, 0.30) !important;
-  --accent-rgb: 214 162 96 !important;
-  --on-accent-rgb: 26 18 13 !important;
-  --gold: #D6A260 !important;
-  --gold-bright: #E8B876 !important;
-  --gold-dim: rgba(214, 162, 96, 0.14) !important;
-  --on-accent: #1A120D !important;
-  --input-bg: #211914 !important;
-  --scrollbar-track: #17110E !important;
-  --scrollbar-thumb: #7D6547 !important;
-  --toast-bg: #F4EBDC !important;
-  --toast-border: rgba(26, 18, 13, 0.12) !important;
-  --overlay: rgba(8, 5, 4, 0.84) !important;
+  background-color: #0B0B0D !important;
+  color: #F2EFE6 !important;
+  --bg: #0B0B0D !important;
+  --bg-elev: #131317 !important;
+  --bg-card: #17171C !important;
+  --text: #F2EFE6 !important;
+  --text-muted: rgba(242, 239, 230, 0.66) !important;
+  --text-dim: rgba(242, 239, 230, 0.44) !important;
+  --border: rgba(242, 239, 230, 0.13) !important;
+  --border-strong: rgba(242, 239, 230, 0.30) !important;
+  --accent-rgb: 109 123 247 !important;
+  --on-accent-rgb: 11 11 13 !important;
+  --gold: #6D7BF7 !important;
+  --gold-bright: #FFD60A !important;
+  --gold-dim: rgba(109, 123, 247, 0.16) !important;
+  --on-accent: #0B0B0D !important;
+  --flare: #FFD60A !important;
+  --offset-color: #FFD60A !important;
+  --input-bg: #131317 !important;
+  --scrollbar-track: #0B0B0D !important;
+  --scrollbar-thumb: #3A3A42 !important;
+  --toast-bg: #F2EFE6 !important;
+  --toast-border: rgba(16, 16, 20, 0.14) !important;
+  --overlay: rgba(4, 4, 5, 0.84) !important;
   --shadow: 0 18px 50px rgba(0, 0, 0, 0.5) !important;
-  --card-gradient: linear-gradient(180deg, #261D18 0%, #1A1410 100%) !important;
+  --card-gradient: linear-gradient(180deg, #1A1A20 0%, #121216 100%) !important;
 }
 
-/* Oxblood editorial slab — fixed deep accent panel usable in either theme */
+/* Ultramarine slab — fixed accent panel usable in either theme
+   (legacy class name kept; FAQ and any other consumer repaint automatically) */
 .slab-oxblood {
-  background-color: #6D2520;
-  color: #F8F0E1;
-  --text: #F8F0E1;
-  --text-muted: rgba(248, 240, 225, 0.76);
-  --text-dim: rgba(248, 240, 225, 0.52);
-  --border: rgba(248, 240, 225, 0.22);
-  --border-strong: rgba(248, 240, 225, 0.42);
-  --accent-rgb: 236 190 126;
-  --on-accent-rgb: 45 15 13;
-  --gold: #E9BC7E;
-  --gold-bright: #F4D3A2;
-  --gold-dim: rgba(233, 188, 126, 0.16);
-  --on-accent: #2D0F0D;
-  --input-bg: rgba(20, 8, 6, 0.35);
+  background-color: #3D4EE8;
+  color: #F2EFE6;
+  --text: #F2EFE6;
+  --text-muted: rgba(242, 239, 230, 0.8);
+  --text-dim: rgba(242, 239, 230, 0.58);
+  --border: rgba(242, 239, 230, 0.28);
+  --border-strong: rgba(242, 239, 230, 0.5);
+  --accent-rgb: 255 214 10;
+  --on-accent-rgb: 11 11 13;
+  --gold: #FFD60A;
+  --gold-bright: #FFF3B0;
+  --gold-dim: rgba(255, 214, 10, 0.18);
+  --on-accent: #0B0B0D;
+  --flare: #FFD60A;
+  --offset-color: #0B0B0D;
+  --input-bg: rgba(6, 6, 20, 0.28);
   color-scheme: dark;
+}
+
+/* Chrome-yellow flare slab — the bold print panel (ink type on yellow) */
+.slab-flare {
+  background-color: #FFD60A;
+  color: #0B0B0D;
+  --text: #0B0B0D;
+  --text-muted: rgba(11, 11, 13, 0.72);
+  --text-dim: rgba(11, 11, 13, 0.5);
+  --border: rgba(11, 11, 13, 0.2);
+  --border-strong: rgba(11, 11, 13, 0.42);
+  --accent-rgb: 61 78 232;
+  --on-accent-rgb: 255 255 255;
+  --gold: #101014;
+  --gold-bright: #3D4EE8;
+  --gold-dim: rgba(16, 16, 20, 0.1);
+  --on-accent: #FFD60A;
+  --flare: #FFD60A;
+  --offset-color: #3D4EE8;
+  --input-bg: rgba(255, 255, 255, 0.6);
+  color-scheme: light;
 }
 
 /* ========== Editorial layout helpers ========== */
@@ -257,27 +368,28 @@ body {
 
 .section-pad { padding-top: clamp(3.75rem, 8vw, 7rem); padding-bottom: clamp(3.75rem, 8vw, 7rem); }
 
-/* Italic serif section kicker — replaces tracked all-caps eyebrows */
+/* Section sticker — a solid stamped chip, not a tracked-out eyebrow label */
 .kicker {
+  display: inline-block;
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 420;
-  font-size: clamp(1rem, 1.6vw, 1.2rem);
-  line-height: 1.3;
-  letter-spacing: 0;
-  color: var(--gold);
-  font-optical-sizing: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(0.84rem, 1.2vw, 0.98rem);
+  line-height: 1.25;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--on-accent);
+  background: var(--gold);
+  padding: 0.34em 0.8em 0.28em;
+  border-radius: 2px;
 }
-.kicker-plain { font-style: normal; font-weight: 600; }
+.kicker-plain { font-weight: 700; }
 
-/* Arched editorial image frame */
+/* Sharp print frame (was arched — the poster system uses hard rectangles) */
 .arch-top {
-  border-top-left-radius: 999px;
-  border-top-right-radius: 999px;
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
+  border-radius: 2px;
 }
-.sleeve { border-radius: 3px; }
+.sleeve { border-radius: 2px; }
 
 /* Hairline rules */
 .rule { border-top: 1px solid var(--border); }
@@ -305,18 +417,19 @@ body {
   color: var(--gold-bright);
 }
 
-/* ========== Typography ========== */
+/* ========== Typography ==========
+   .font-display carries the condensed marquee face. No letter-spacing here
+   on purpose: it is unlayered CSS, so declaring tracking would kill every
+   tracking-* utility on the page. Set tracking per headline instead. */
 .font-display {
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  letter-spacing: -0.02em;
 }
 .font-script {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-style: italic;
-  font-weight: 420;
-  font-optical-sizing: auto;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 /* ========== Custom scrollbar ========== */
@@ -345,7 +458,7 @@ body {
   letter-spacing: 0.01em;
   font-size: 0.92rem;
   line-height: 1.2;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease, box-shadow 0.15s ease;
   min-height: 46px;
   white-space: nowrap;
   display: inline-flex;
@@ -356,17 +469,19 @@ body {
   border-radius: 2px;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 3px 3px 0 var(--offset-color);
 }
 .btn-gold:hover,
 .btn-primary:hover {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
-  transform: translateY(-1px);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--offset-color);
 }
 .btn-gold:active,
-.btn-primary:active { transform: scale(0.98); }
+.btn-primary:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--offset-color); }
 .btn-gold:disabled,
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 
 .btn-outline {
   border: 1px solid var(--border-strong);
@@ -475,7 +590,7 @@ body {
 .artist-card .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(20, 13, 10, 0.92), rgba(20, 13, 10, 0.35), transparent);
+  background: linear-gradient(to top, rgba(6, 6, 8, 0.92), rgba(6, 6, 8, 0.35), transparent);
   opacity: 0.88;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -540,7 +655,7 @@ body {
 textarea.form-input { min-height: auto; line-height: 1.6; }
 /* Select arrow — warm neutral, visible on both themes */
 select.form-input {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238B7A66' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238A8D99' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   padding-right: 2.4rem;
@@ -644,21 +759,25 @@ summary { list-style: none; }
 .btn-hero-gold {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   background: var(--gold);
-  color: var(--on-accent); font-family: var(--font-sans); font-weight: 600;
-  letter-spacing: 0.01em;
+  color: var(--on-accent); font-family: var(--font-sans); font-weight: 700;
+  letter-spacing: 0.02em;
   padding: 0.95rem 1.75rem; min-width: 240px; border-radius: 2px;
-  font-size: 0.95rem; transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.2s ease; white-space: nowrap; border: 1px solid var(--gold);
+  font-size: 0.95rem; transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease, transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; border: 1px solid var(--gold);
+  box-shadow: 5px 5px 0 var(--offset-color);
 }
-.btn-hero-gold:hover { background: var(--gold-bright); border-color: var(--gold-bright); transform: translateY(-1px); }
+.btn-hero-gold:hover { background: var(--gold-bright); border-color: var(--gold-bright); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--offset-color); }
+.btn-hero-gold:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--offset-color); }
 .btn-hero-dark {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   background: transparent;
-  color: var(--text); font-family: var(--font-sans); font-weight: 600;
-  letter-spacing: 0.01em;
+  color: var(--text); font-family: var(--font-sans); font-weight: 700;
+  letter-spacing: 0.02em;
   padding: 0.95rem 1.75rem; min-width: 240px; border-radius: 2px;
-  font-size: 0.95rem; transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease; white-space: nowrap; border: 1px solid var(--border-strong);
+  font-size: 0.95rem; transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.15s ease, box-shadow 0.15s ease; white-space: nowrap; border: 1px solid var(--border-strong);
+  box-shadow: 5px 5px 0 var(--offset-color);
 }
-.btn-hero-dark:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+.btn-hero-dark:hover { background: var(--gold-dim); border-color: var(--gold); color: var(--gold); transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--offset-color); }
+.btn-hero-dark:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--offset-color); }
 @media (max-width: 1023px) {
   .btn-hero-gold, .btn-hero-dark {
     width: 100%; min-width: 0; padding: 0.9rem 1.25rem;

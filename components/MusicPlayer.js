@@ -455,7 +455,7 @@ function TrackArtwork({ track, size = 'md' }) {
   return (
     <div
       className={`${sizes[size]} flex-shrink-0 overflow-hidden sleeve`}
-      style={{ background: isDefault ? '#1E1713' : 'var(--bg-elev)', border: '1px solid var(--border)' }}
+      style={{ background: isDefault ? '#131317' : 'var(--bg-elev)', border: '1px solid var(--border)' }}
     >
       <SmartImage
         src={src}
@@ -596,7 +596,7 @@ export function AlbumCard({ album, onClick }) {
         <SmartImage
           src={cardCover}
           alt=""
-          className={`w-full h-full ${isDefault ? 'object-contain p-6 bg-[#1E1713]' : 'mono-art object-cover group-hover:scale-[1.04] transition-transform duration-500'}`}
+          className={`w-full h-full ${isDefault ? 'object-contain p-6 bg-[#131317]' : 'mono-art object-cover group-hover:scale-[1.04] transition-transform duration-500'}`}
           width={400}
           height={400}
           fallback={DEFAULT_TRACK_COVER}
@@ -628,7 +628,7 @@ export function AlbumHero({ album, onPlay, onShufflePlay, isPlayingThisAlbum }) 
   const heroCover = hasCover ? heroUrl(album.cover) : DEFAULT_TRACK_COVER
   const isDefault = !hasCover
   const coverClass = isDefault
-    ? 'w-full h-full object-contain p-6 sm:p-8 opacity-90 bg-[#1E1713]'
+    ? 'w-full h-full object-contain p-6 sm:p-8 opacity-90 bg-[#131317]'
     : 'w-full h-full mono-art object-cover'
   return (
     <div className="relative w-full overflow-hidden" style={{ background: 'var(--bg-elev)', borderBottom: '1px solid var(--border)' }}>
@@ -771,7 +771,7 @@ export function MiniPlayer() {
           >
             <div
               className="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 overflow-hidden sleeve"
-              style={{ background: '#1E1713', border: '1px solid var(--border)' }}
+              style={{ background: '#131317', border: '1px solid var(--border)' }}
             >
               <img
                 src={coverOf(current, 'thumb')}
@@ -856,7 +856,7 @@ export function FullScreenPlayer({ onClose }) {
           <img
             src={fullCover}
             alt=""
-            className={`w-full h-full ${fullCover === DEFAULT_TRACK_COVER ? 'object-contain p-8 bg-[#1E1713]' : 'mono-art object-cover'}`}
+            className={`w-full h-full ${fullCover === DEFAULT_TRACK_COVER ? 'object-contain p-8 bg-[#131317]' : 'mono-art object-cover'}`}
             decoding="async"
             width={600}
             height={600}

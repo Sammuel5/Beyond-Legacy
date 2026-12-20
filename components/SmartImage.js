@@ -72,7 +72,7 @@ export default function SmartImage({
         ...style,
         // When showing the fallback logo, center it and tone it down so it
         // looks like a deliberate placeholder rather than a missing image.
-        ...(errored ? { objectFit: 'contain', padding: '20%', opacity: 0.85, background: '#1E1713' } : {}),
+        ...(errored ? { objectFit: 'contain', padding: '20%', opacity: 0.85, background: '#131317' } : {}),
       }}
       loading={priority ? 'eager' : 'lazy'}
       // First-page visible images: high fetch priority so they beat carousels/

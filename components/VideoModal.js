@@ -87,7 +87,7 @@ export default function VideoModal({ artist, onClose }) {
             onClick={handleClose}
             className="rounded-full p-2 active:scale-90 transition-colors"
             style={{
-              color: '#F6EEDF',
+              color: '#F2EFE6',
               background: 'rgba(14,10,8,0.72)',
               border: '1px solid rgba(244,235,220,0.28)',
               backdropFilter: 'blur(6px)',

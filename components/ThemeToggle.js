@@ -2,7 +2,7 @@
 import { useTheme } from './ThemeProvider'
 
 /**
- * Theme switch — inherits the warm paper / espresso token system.
+ * Theme switch — inherits the press-sheet / stage-ink token system.
  * Variants: "menu" (account dropdown), "button" (compact bar),
  * "drawer" (mobile drawer), "icon" (standalone button in navbar).
  */
@@ -60,7 +60,7 @@ export default function ThemeToggle({ variant = 'icon' }) {
     return (
       <button
         onClick={(e) => { e.stopPropagation(); toggleTheme() }}
-        aria-label={isDark ? 'Switch to paper (light) theme' : 'Switch to espresso (dark) theme'}
+        aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
         className="w-full flex items-center justify-between px-5 py-3.5 text-[12px] font-sans font-medium tracking-[0.02em] transition-colors text-[var(--text)] hover:text-gold"
       >
         <span className="flex items-center gap-3">
@@ -84,8 +84,8 @@ export default function ThemeToggle({ variant = 'icon' }) {
     return (
       <button
         onClick={toggleTheme}
-        aria-label={isDark ? 'Switch to paper (light) theme' : 'Switch to espresso (dark) theme'}
-        title={isDark ? 'Switch to paper theme' : 'Switch to espresso theme'}
+        aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+        title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
         className="inline-flex items-center gap-2 px-3 py-2 text-[12px] font-medium transition-all hover:text-gold active:scale-95 rounded-[2px] self-start sm:self-auto"
         style={{
           background: 'transparent',
@@ -111,7 +111,7 @@ export default function ThemeToggle({ variant = 'icon' }) {
     return (
       <button
         onClick={toggleTheme}
-        aria-label={isDark ? 'Switch to paper (light) theme' : 'Switch to espresso (dark) theme'}
+        aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
         className="w-full flex items-center justify-between px-2 py-3.5 text-sm font-sans font-medium transition-opacity hover:opacity-70"
         style={{ color: 'var(--text)' }}
       >
@@ -135,8 +135,8 @@ export default function ThemeToggle({ variant = 'icon' }) {
   return (
     <button
       onClick={toggleTheme}
-      aria-label={isDark ? 'Switch to paper (light) theme' : 'Switch to espresso (dark) theme'}
-      title={isDark ? 'Switch to paper theme' : 'Switch to espresso theme'}
+      aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+      title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       className="relative w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 hover:text-gold active:scale-90 overflow-hidden flex-shrink-0"
       style={{
         background: 'transparent',

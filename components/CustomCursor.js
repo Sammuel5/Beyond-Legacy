@@ -210,7 +210,7 @@ export default function CustomCursor() {
           top: 0, left: 0,
           width: 30, height: 30,
           borderRadius: '50%',
-          border: `1.5px solid ${isDark ? '#D6A260' : '#7B2B26'}`,
+          border: `1.5px solid ${isDark ? '#FFD60A' : '#3D4EE8'}`,
           pointerEvents: 'none',
           zIndex: 9999,
           willChange: 'transform',

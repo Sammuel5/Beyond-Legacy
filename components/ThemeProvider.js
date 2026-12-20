@@ -47,7 +47,7 @@ export function ThemeProvider({ children }) {
 
     // Update theme-color meta tags for mobile browser UI
     document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
-      meta.setAttribute('content', theme === 'dark' ? '#15100D' : '#F2EBDD')
+      meta.setAttribute('content', theme === 'dark' ? '#0B0B0D' : '#ECEDF1')
     })
   }, [theme, mounted])
 

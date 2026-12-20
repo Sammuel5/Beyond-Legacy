@@ -277,7 +277,7 @@ export default function ThankYouModal({
       {/* Subtle warm brass vignette glow */}
       <div aria-hidden="true" style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse at 50% 40%, rgba(233,188,126,0.06) 0%, rgba(0,0,0,0) 60%)',
+        background: 'radial-gradient(ellipse at 50% 40%, rgba(255,214,10,0.06) 0%, rgba(0,0,0,0) 60%)',
       }} />
 
       {/* Close button */}
@@ -291,9 +291,9 @@ export default function ThankYouModal({
           zIndex: 5,
           width: 48, height: 48, borderRadius: '50%',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(20,14,11,0.62)',
+          background: 'rgba(6,6,8,0.62)',
           border: '1px solid rgba(244,235,220,0.34)',
-          color: '#F7EEE0', cursor: 'pointer',
+          color: '#F2EFE6', cursor: 'pointer',
           backdropFilter: 'blur(6px)',
           WebkitBackdropFilter: 'blur(6px)',
           opacity: mounted ? 1 : 0, transition: 'opacity 0.4s ease 0.3s',
@@ -314,9 +314,9 @@ export default function ThankYouModal({
             zIndex: 5,
             width: 48, height: 48, borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'rgba(20,14,11,0.62)',
+            background: 'rgba(6,6,8,0.62)',
             border: '1px solid rgba(244,235,220,0.34)',
-            color: '#F7EEE0', cursor: 'pointer',
+            color: '#F2EFE6', cursor: 'pointer',
             backdropFilter: 'blur(6px)',
             WebkitBackdropFilter: 'blur(6px)',
           }}
@@ -336,9 +336,9 @@ export default function ThankYouModal({
             zIndex: 5,
             padding: '0.55rem 1rem',
             borderRadius: 999,
-            background: 'rgba(20,14,11,0.58)',
-            border: '1px solid rgba(233,188,126,0.55)',
-            color: '#F7EEE0',
+            background: 'rgba(6,6,8,0.58)',
+            border: '1px solid rgba(255,214,10,0.55)',
+            color: '#F2EFE6',
             fontFamily: 'var(--font-sans), sans-serif',
             fontSize: 13, fontWeight: 500, letterSpacing: '0.01em', textTransform: 'none',
             cursor: 'pointer',
@@ -366,7 +366,7 @@ export default function ThankYouModal({
           <div style={{
             display: 'inline-block',
             padding: '0.4rem 1.1rem',
-            border: '1px solid rgba(233,188,126,0.5)',
+            border: '1px solid rgba(255,214,10,0.5)',
             background: 'rgba(14,10,8,0.55)',
             borderRadius: 2,
             backdropFilter: 'blur(4px)',
@@ -377,7 +377,7 @@ export default function ThankYouModal({
               fontFamily: 'var(--font-display), serif',
               fontStyle: 'italic',
               fontSize: 'clamp(13px, 2.6vw, 15px)', letterSpacing: '0.01em',
-              color: '#E9BC7E', textTransform: 'none', fontWeight: 500,
+              color: '#FFD60A', textTransform: 'none', fontWeight: 500,
             }}>
               {tierLabel}
             </div>
@@ -386,7 +386,7 @@ export default function ThankYouModal({
 
         <div style={{
           fontFamily: 'var(--font-sans), sans-serif',
-          fontSize: 'clamp(13px, 2.6vw, 16px)', color: 'rgba(247,238,224,0.9)',
+          fontSize: 'clamp(13px, 2.6vw, 16px)', color: 'rgba(242,239,230,0.9)',
           letterSpacing: '0.01em', textTransform: 'none', fontWeight: 500,
           textShadow: '0 2px 12px rgba(0,0,0,0.85)',
         }}>
@@ -396,12 +396,12 @@ export default function ThankYouModal({
           <button
             onClick={e => { e.stopPropagation(); onClose() }}
             style={{
-              background: '#D6A260',
-              color: '#1A120D',
+              background: '#FFD60A',
+              color: '#0B0B0D',
               fontFamily: 'var(--font-sans), sans-serif',
               fontWeight: 600,
               letterSpacing: '0.01em', textTransform: 'none',
-              border: '1px solid #D6A260', cursor: 'pointer',
+              border: '1px solid #FFD60A', cursor: 'pointer',
               padding: '1rem 2.4rem',
               minHeight: 52,
               fontSize: 'clamp(13px, 2.8vw, 15px)',
@@ -416,8 +416,8 @@ export default function ThankYouModal({
               onClick={e => { e.stopPropagation(); openReceipt() }}
               disabled={receiptLoading}
               style={{
-                background: 'rgba(20,14,11,0.6)',
-                color: '#F7EEE0',
+                background: 'rgba(6,6,8,0.6)',
+                color: '#F2EFE6',
                 fontFamily: 'var(--font-sans), sans-serif',
                 fontWeight: 600,
                 letterSpacing: '0.01em', textTransform: 'none',
@@ -439,12 +439,12 @@ export default function ThankYouModal({
         </div>
         {donationId && receipt?.shortCode && (
           <div style={{
-            fontSize: 'clamp(12px, 2.4vw, 14px)', color: 'rgba(247,238,224,0.9)',
+            fontSize: 'clamp(12px, 2.4vw, 14px)', color: 'rgba(242,239,230,0.9)',
             letterSpacing: '0.01em', textTransform: 'none', fontWeight: 600,
             textShadow: '0 2px 12px rgba(0,0,0,0.85)',
           }}>
-            Order Code: <span style={{ color: '#E9BC7E', fontSize: '1.15em', letterSpacing: '0.08em' }}>{receipt.shortCode}</span>
-            <span style={{ display: 'block', fontSize: '0.85em', color: 'rgba(247,238,224,0.58)', letterSpacing: '0', marginTop: '0.3rem', textTransform: 'none', fontWeight: 400 }}>
+            Order Code: <span style={{ color: '#FFD60A', fontSize: '1.15em', letterSpacing: '0.08em' }}>{receipt.shortCode}</span>
+            <span style={{ display: 'block', fontSize: '0.85em', color: 'rgba(242,239,230,0.58)', letterSpacing: '0', marginTop: '0.3rem', textTransform: 'none', fontWeight: 400 }}>
               Screenshot this code &amp; paste it in TikTok live chat for verification
             </span>
           </div>
@@ -543,7 +543,7 @@ function FullBleedVideo({ videoRef, videoUrl, muted, onEnded, onError, onReady, 
  */
 function useSparkles() {
   const [s] = useState(() => {
-    const colors = ['#F4D3A2', '#E9BC7E', '#D6A260', '#8A6A44']
+    const colors = ['#FFD60A', '#6D7BF7', '#F2EFE6', '#8B97F9']
     const out = []
     for (let i = 0; i < 16; i++) {
       out.push({
@@ -578,7 +578,7 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
       <div aria-hidden="true" style={{
         position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
         width: '85%', height: '85%', borderRadius: '50%',
-        background: 'radial-gradient(ellipse at center, rgba(233,188,126,0.14) 0%, rgba(233,188,126,0) 65%)',
+        background: 'radial-gradient(ellipse at center, rgba(255,214,10,0.14) 0%, rgba(255,214,10,0) 65%)',
         animation: 'thankyou-pulse 2.8s ease-in-out infinite',
       }} />
 
@@ -586,14 +586,14 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
       <div aria-hidden="true" style={{
         position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
         width: 'min(70vh, 85vw)', aspectRatio: '1', borderRadius: '50%',
-        border: '1px solid rgba(233,188,126,0.20)',
-        boxShadow: 'inset 0 0 60px rgba(233,188,126,0.04), 0 0 60px rgba(233,188,126,0.06)',
+        border: '1px solid rgba(255,214,10,0.20)',
+        boxShadow: 'inset 0 0 60px rgba(255,214,10,0.04), 0 0 60px rgba(255,214,10,0.06)',
         animation: mounted ? 'thankyou-ring 3s ease-in-out 0.3s both' : 'none',
       }} />
       <div aria-hidden="true" style={{
         position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
         width: 'min(52vh, 66vw)', aspectRatio: '1', borderRadius: '50%',
-        border: '1px solid rgba(233,188,126,0.32)',
+        border: '1px solid rgba(255,214,10,0.32)',
         animation: mounted ? 'thankyou-ring 3s ease-in-out 0.6s both' : 'none',
       }} />
 
@@ -628,7 +628,7 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
           fontFamily: 'var(--font-display), serif',
           fontSize: 'clamp(48px, 12.5vw, 112px)',
           fontWeight: 500, letterSpacing: '-0.025em',
-          color: '#F7EEE0', textTransform: 'none', lineHeight: 0.95,
+          color: '#F2EFE6', textTransform: 'none', lineHeight: 0.95,
           textShadow: '0 14px 50px rgba(0,0,0,0.55)',
         }}>
           Thank You
@@ -637,7 +637,7 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
         <div style={{
           fontFamily: 'var(--font-script), serif',
           fontStyle: 'italic', fontWeight: 420,
-          fontSize: 'clamp(34px, 7.6vw, 72px)', color: '#E9BC7E',
+          fontSize: 'clamp(34px, 7.6vw, 72px)', color: '#FFD60A',
           marginTop: '0.55rem', lineHeight: 1.05,
         }}>
           from {artistName}
@@ -647,8 +647,8 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
           marginTop: '1.75rem',
           display: 'inline-block',
           padding: '0.55rem 1.6rem',
-          border: '1px solid rgba(233,188,126,0.45)',
-          background: 'linear-gradient(135deg, rgba(233,188,126,0.16), rgba(233,188,126,0.04))',
+          border: '1px solid rgba(255,214,10,0.45)',
+          background: 'linear-gradient(135deg, rgba(255,214,10,0.16), rgba(255,214,10,0.04))',
           borderRadius: 2,
           backdropFilter: 'blur(4px)',
           WebkitBackdropFilter: 'blur(4px)',
@@ -657,7 +657,7 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
             fontFamily: 'var(--font-display), serif',
             fontStyle: 'italic', fontWeight: 500,
             fontSize: 'clamp(13px, 2.6vw, 16px)', letterSpacing: '0.01em',
-            color: '#F4D3A2', textTransform: 'none',
+            color: '#FFF3B0', textTransform: 'none',
           }}>
             {tierLabel}
           </div>
@@ -673,11 +673,11 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
           zIndex: 4,
           width: 'clamp(64px, 12vw, 100px)', height: 'clamp(64px, 12vw, 100px)',
           borderRadius: '50%', overflow: 'hidden',
-          border: '2px solid rgba(233,188,126,0.8)',
-          boxShadow: '0 0 28px rgba(233,188,126,0.22)',
+          border: '2px solid rgba(255,214,10,0.8)',
+          boxShadow: '0 0 28px rgba(255,214,10,0.22)',
           opacity: mounted ? 1 : 0,
           animation: mounted ? 'thankyou-portrait-in 0.9s ease 1.4s forwards' : 'none',
-          background: '#1A120D',
+          background: '#0B0B0D',
         }}>
           <img src={artistImage} alt={artistName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>

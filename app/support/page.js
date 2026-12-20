@@ -313,11 +313,11 @@ function ProductCard({ product, priority, onDetails }) {
           />
           <div
             className="absolute inset-0 pointer-events-none"
-            style={{ background: 'linear-gradient(to top, rgba(18,12,9,0.45) 0%, rgba(18,12,9,0) 38%)' }}
+            style={{ background: 'linear-gradient(to top, rgba(8,8,10,0.45) 0%, rgba(8,8,10,0) 38%)' }}
           />
           <span
             className="absolute top-2.5 left-2.5 px-2.5 py-1 text-[10.5px] font-medium rounded-full backdrop-blur-sm"
-            style={{ background: 'rgba(18,12,9,0.62)', color: '#F8F0E1', border: '1px solid rgba(248,240,225,0.22)' }}
+            style={{ background: 'rgba(8,8,10,0.62)', color: '#F2EFE6', border: '1px solid rgba(242,239,230,0.22)' }}
           >
             Virtual gift
           </span>
@@ -372,7 +372,7 @@ function ProductDetailsModal({ product, onClose, onBuy }) {
           type="button"
           onClick={onClose}
           className="absolute right-3 top-3 z-10 w-10 h-10 rounded-full backdrop-blur-sm flex items-center justify-center transition-colors"
-          style={{ background: 'rgba(18,12,9,0.55)', color: '#F8F0E1', border: '1px solid rgba(248,240,225,0.25)' }}
+          style={{ background: 'rgba(8,8,10,0.55)', color: '#F2EFE6', border: '1px solid rgba(242,239,230,0.25)' }}
           aria-label="Close product details"
         >
           <X size={19} />

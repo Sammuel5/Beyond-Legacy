@@ -86,7 +86,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left column — photo plate + direct contact */}
           <div className="lg:col-span-5 space-y-6">
-            <figure className="relative overflow-hidden arch-top" style={{ background: '#1E1713', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}>
+            <figure className="relative overflow-hidden arch-top" style={{ background: '#131317', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}>
               <div className="relative w-full" style={{ aspectRatio: '4 / 5', maxHeight: 520 }}>
                 <img
                   src="/uploads/images/home/contact-hand-bg.webp"
@@ -98,10 +98,10 @@ export default function ContactPage() {
                 <div
                   aria-hidden="true"
                   className="absolute inset-0"
-                  style={{ background: 'linear-gradient(180deg, rgba(20,13,10,0.04) 0%, rgba(20,13,10,0.22) 48%, rgba(20,13,10,0.88) 100%)' }}
+                  style={{ background: 'linear-gradient(180deg, rgba(6,6,8,0.04) 0%, rgba(6,6,8,0.22) 48%, rgba(6,6,8,0.88) 100%)' }}
                 />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <p className="text-[15px]" style={{ color: '#E9BC7E', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+                  <p className="text-[15px]" style={{ color: '#FFD60A', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
                     Write to us
                   </p>
                   <p className="font-display text-white text-2xl sm:text-[1.9rem] leading-tight mt-1 max-w-[16ch]">
@@ -163,7 +163,7 @@ export default function ContactPage() {
                     background: '#FFFFFF',
                     color: '#1F1A17',
                     border: '1px solid var(--border-strong)',
-                    boxShadow: '0 8px 22px -14px rgba(20,14,11,0.45)',
+                    boxShadow: '0 8px 22px -14px rgba(6,6,8,0.45)',
                   }}
                 >
                   <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">

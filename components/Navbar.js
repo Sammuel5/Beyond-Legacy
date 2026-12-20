@@ -6,14 +6,15 @@ import { useEffect, useRef, useState } from 'react'
 import ThemeToggle from './ThemeToggle'
 
 /*
- * BEYOND LEGACY masthead — warm paper, official mark, editorial navigation.
+ * BEYOND LEGACY masthead — MARQUEE poster system: condensed caps navigation,
+ * official mark, ultramarine sliding tab, print-offset action buttons.
  *
  * DESKTOP (lg+, 1024px+):
  *   [ Home  About  Artists  Support ]     [LOGO]     [ Music  FAQ  Contact  ◐  Account ]
  *
  * MOBILE / TABLET (< lg, ≤1023px):
  *   [LOGO]                                   [ ◐ ] [ Menu ]
- *   Full-height drawer from the right with the official logo, serif navigation,
+ *   Full-height drawer from the right with the official logo, poster navigation,
  *   account actions and the theme switch.
  */
 
@@ -210,7 +211,7 @@ export default function Navbar() {
             type="button"
             style={{
               height: '38px',
-              borderRadius: 999,
+              borderRadius: 2, boxShadow: '3px 3px 0 var(--offset-color)',
               background: 'var(--gold)',
               color: 'var(--on-accent)',
             }}
@@ -226,7 +227,7 @@ export default function Navbar() {
           {pillSide === 'left' && (
             <span
               aria-hidden
-              className="absolute rounded-full pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
+              className="absolute rounded-[2px] pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
               style={{
                 ...pillBgStyle,
                 left: pillStyle.left,
@@ -242,7 +243,7 @@ export default function Navbar() {
             return (
               <li key={label} data-href={href} className="flex-shrink-0 relative z-10">
                 <Link href={href}
-                  className={`inline-flex items-center justify-center px-4 xl:px-5 py-2 text-[13px] xl:text-sm font-sans font-medium whitespace-nowrap transition-colors ${active ? '' : 'text-[var(--text-muted)] hover:text-gold'}`}
+                  className={`inline-flex items-center justify-center px-4 xl:px-5 py-2 text-[13px] xl:text-[14.5px] font-display font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-colors ${active ? '' : 'text-[var(--text-muted)] hover:text-gold'}`}
                   style={active ? { color: 'var(--on-accent)' } : undefined}>
                   {label}
                 </Link>
@@ -263,10 +264,10 @@ export default function Navbar() {
         {/* RIGHT LINKS + THEME + SIGN IN / ACCOUNT */}
         <div className="hidden lg:flex items-center gap-2 xl:gap-3 flex-1 justify-end min-w-0">
           <ul ref={rightListRef} className="relative flex items-center gap-1 xl:gap-2">
-            {pillSide === 'right' && (
-              <span
-                aria-hidden
-                className="absolute rounded-full pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
+          {pillSide === 'right' && (
+            <span
+              aria-hidden
+              className="absolute rounded-[2px] pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)]"
                 style={{
                   ...pillBgStyle,
                   left: pillStyle.left,
@@ -282,7 +283,7 @@ export default function Navbar() {
               return (
                 <li key={label} data-href={href} className="flex-shrink-0 relative z-10">
                   <Link href={href}
-                    className={`inline-flex items-center justify-center px-4 xl:px-5 py-2 text-[13px] xl:text-sm font-sans font-medium whitespace-nowrap transition-colors ${active ? '' : 'text-[var(--text-muted)] hover:text-gold'}`}
+                    className={`inline-flex items-center justify-center px-4 xl:px-5 py-2 text-[13px] xl:text-[14.5px] font-display font-bold uppercase tracking-[0.05em] whitespace-nowrap transition-colors ${active ? '' : 'text-[var(--text-muted)] hover:text-gold'}`}
                     style={active ? { color: 'var(--on-accent)' } : undefined}>
                     {label}
                   </Link>
@@ -299,7 +300,7 @@ export default function Navbar() {
                 <button onClick={() => setUserMenuOpen(v => !v)}
                   className="inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-[12px] xl:text-[13px] font-sans font-semibold whitespace-nowrap transition-opacity hover:opacity-90 active:scale-[0.98] max-w-[150px]"
                   style={{
-                    borderRadius: 999,
+                    borderRadius: 2, boxShadow: '3px 3px 0 var(--offset-color)',
                     background: 'var(--gold)',
                     color: 'var(--on-accent)',
                   }}
@@ -337,7 +338,7 @@ export default function Navbar() {
               <button onClick={() => signIn('google')}
                 className="inline-flex items-center justify-center px-4 xl:px-5 py-2.5 text-[12px] xl:text-[13px] font-sans font-semibold whitespace-nowrap transition-opacity hover:opacity-90 active:scale-[0.98]"
                 style={{
-                  borderRadius: 999,
+                  borderRadius: 2, boxShadow: '3px 3px 0 var(--offset-color)',
                   background: 'var(--gold)',
                   color: 'var(--on-accent)',
                 }}>
@@ -355,7 +356,7 @@ export default function Navbar() {
       >
         <div
           className="absolute inset-0"
-          style={{ background: 'rgba(16, 11, 9, 0.6)', backdropFilter: 'blur(3px)' }}
+          style={{ background: 'rgba(6, 6, 8, 0.6)', backdropFilter: 'blur(3px)' }}
           onClick={() => setMobileOpen(false)}
         />
 
@@ -382,7 +383,7 @@ export default function Navbar() {
                   <li key={href}>
                     <Link href={href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between py-3.5 font-display text-[1.45rem] leading-tight transition-colors ${active ? '' : 'hover:text-gold'}`}
+                      className={`flex items-center justify-between py-3.5 font-display font-bold uppercase tracking-[0.04em] text-[1.6rem] leading-tight transition-colors ${active ? '' : 'hover:text-gold'}`}
                       style={{ borderBottom: '1px solid var(--border)', color: active ? 'var(--gold)' : 'var(--text)' }}>
                       <span>{label}</span>
                       {active && <span aria-hidden className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--gold)' }} />}
@@ -436,7 +437,7 @@ export default function Navbar() {
                   style={{
                     background: 'var(--gold)',
                     color: 'var(--on-accent)',
-                    borderRadius: 999,
+                    borderRadius: 2, boxShadow: '3px 3px 0 var(--offset-color)',
                     minHeight: 46,
                   }}>
                   <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white flex-shrink-0">
