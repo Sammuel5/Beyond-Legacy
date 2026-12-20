@@ -30,7 +30,7 @@ const DESKTOP_VIDEO_PRELOAD = heroVideoUrl('home-montage.mp4', { width: 1280, bi
 
 const SITE_URL = process.env.NEXTAUTH_URL || 'https://beyondlegacy.com'
 const SITE_DESCRIPTION =
-  'BEYOND LEGACY is a warm, editorial music house for artists and their fans — stream music, discover the roster, and send digital gifts that support the vision.'
+  'BEYOND LEGACY is the house artists choose to leave their mark on — stream the roster, watch the films, and send digital gifts that move the vision forward.'
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -80,8 +80,8 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F2EBDD' },
-    { media: '(prefers-color-scheme: dark)', color: '#15100D' },
+    { media: '(prefers-color-scheme: light)', color: '#ECEDF1' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B0B0D' },
   ],
 }
 
@@ -93,9 +93,9 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 
         {/* Background painted before CSS loads to prevent a flash; the brand
-            default is warm paper, and the inline theme script switches the
-            pre-paint colour to espresso when the saved theme is dark. */}
-        <style dangerouslySetInnerHTML={{ __html: 'html,body{background-color:#F2EBDD!important}html.dark,html.dark body,html[data-theme="dark"],html[data-theme="dark"] body{background-color:#15100D!important}' }} />
+            default is press-sheet white, and the inline theme script switches
+            the pre-paint colour to stage ink when the saved theme is dark. */}
+        <style dangerouslySetInnerHTML={{ __html: 'html,body{background-color:#ECEDF1!important}html.dark,html.dark body,html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0B0B0D!important}' }} />
 
         {/* Performance hints: start TCP+TLS handshakes early so Google OAuth
             and third-party requests don't pay RTT cost on first click. */}

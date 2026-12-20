@@ -113,7 +113,7 @@ function HeroBackgroundVideo() {
           onClick={togglePlay}
           aria-label={isPlaying ? 'Pause video' : 'Play video'}
           className="w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm transition-colors"
-          style={{ background: 'rgba(18, 12, 9, 0.55)', color: '#F8F0E1', border: '1px solid rgba(248,240,225,0.22)' }}
+          style={{ background: 'rgba(8, 8, 10, 0.55)', color: '#F2EFE6', border: '1px solid rgba(242,239,230,0.22)' }}
         >
           {isPlaying ? <Pause size={15} /> : <Play size={15} />}
         </button>
@@ -121,7 +121,7 @@ function HeroBackgroundVideo() {
           onClick={toggleMute}
           aria-label={isMuted ? 'Unmute' : 'Mute'}
           className="w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-sm transition-colors"
-          style={{ background: 'rgba(18, 12, 9, 0.55)', color: '#F8F0E1', border: '1px solid rgba(248,240,225,0.22)' }}
+          style={{ background: 'rgba(8, 8, 10, 0.55)', color: '#F2EFE6', border: '1px solid rgba(242,239,230,0.22)' }}
         >
           {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
         </button>
@@ -151,24 +151,24 @@ function TalentCard({ artist, onClick, featured }) {
       style={{ minWidth: 0 }}
     >
       <div
-        className="relative overflow-hidden arch-top transition-shadow duration-300"
-        style={{ aspectRatio: '3/4', background: 'var(--bg-elev)', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}
+        className="talent-frame relative overflow-hidden transition-all duration-300"
+        style={{ aspectRatio: '3/4', background: 'var(--bg-card)', borderRadius: 2 }}
       >
         <SmartImage
           src={artist.image}
           alt={artist.name || ''}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
           width={400}
           height={533}
         />
         {/* Soft veil on hover + play chip */}
         <div
           className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          style={{ background: 'linear-gradient(to top, rgba(20,13,10,0.55) 0%, rgba(20,13,10,0) 48%)' }}
+          style={{ background: 'linear-gradient(to top, rgba(6,6,8,0.6) 0%, rgba(6,6,8,0) 48%)' }}
         />
         <span
-          className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
-          style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}
+          className="absolute bottom-3 right-3 w-9 h-9 rounded-[2px] flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+          style={{ background: '#FFD60A', color: '#0B0B0D' }}
           aria-hidden="true"
         >
           <Play size={14} fill="currentColor" />
@@ -176,21 +176,29 @@ function TalentCard({ artist, onClick, featured }) {
       </div>
       <div className="pt-3 px-0.5">
         <h3
-          className="font-display leading-[1.12] break-words"
+          className="font-display font-bold uppercase leading-[1.05] break-words tracking-[0.01em]"
           style={{
             color: 'var(--text)',
-            fontSize: featured ? 'clamp(1.25rem, 2.2vw, 1.65rem)' : 'clamp(1.05rem, 1.6vw, 1.22rem)',
+            fontSize: featured ? 'clamp(1.3rem, 2.2vw, 1.7rem)' : 'clamp(1.1rem, 1.6vw, 1.3rem)',
           }}
         >
           {artist.name}
         </h3>
         {artist.title && (
-          <p className="text-[12.5px] mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
+          <p
+            className="font-display font-semibold uppercase text-[12px] mt-1 truncate"
+            style={{ color: 'var(--text-muted)', letterSpacing: '0.07em' }}
+          >
             {artist.title}
           </p>
         )}
         {artist.isGroup && (
-          <p className="font-script text-[13px] mt-0.5" style={{ color: 'var(--gold)' }}>Group</p>
+          <span
+            className="chip mt-1.5"
+            style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}
+          >
+            Group
+          </span>
         )}
       </div>
     </div>
@@ -373,31 +381,38 @@ function HomeContent() {
   return (
     <div style={{ background: 'var(--bg)' }}>
       {/* ========================================== */}
-      {/* HERO — editorial cover + house film band */}
+      {/* HERO — poster masthead + print-framed portrait */}
       {/* ========================================== */}
       <section className="relative w-full overflow-hidden" style={{ background: 'var(--bg)' }}>
-        {/* Warm atmosphere */}
+        {/* Stage-light atmosphere: ultramarine gel + faint flare wash + beam */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 60% 55% at 88% 18%, rgb(var(--accent-rgb) / 0.10), transparent 65%)',
+              'radial-gradient(ellipse 65% 55% at 88% 12%, rgb(var(--accent-rgb) / 0.16), transparent 62%),' +
+              ' radial-gradient(ellipse 45% 40% at 4% 92%, rgb(255 214 10 / 0.07), transparent 65%),' +
+              ' linear-gradient(118deg, transparent 42%, rgb(var(--accent-rgb) / 0.10) 52%, transparent 63%)',
           }}
         />
+
+        {/* Ghost wordmark behind the composition */}
+        <span aria-hidden="true" className="hero-ghost" style={{ top: '6%', right: '-1.5%' }}>
+          Legacy
+        </span>
 
         <div className="shell relative z-10 pt-10 sm:pt-14 lg:pt-16 pb-12 lg:pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left: masthead copy */}
             <div className="lg:col-span-7">
-              <div className="mb-6 sm:mb-8">
+              <div className="mb-6 sm:mb-8 rise" style={{ animationDelay: '0.02s' }}>
                 <span className="grid place-items-start">
                   <img
                     src="/beyond-legacy/logo-black.webp"
                     alt="Beyond Legacy"
                     width="1370"
                     height="1634"
-                    className="col-start-1 row-start-1 block dark:hidden h-[128px] sm:h-[160px] lg:h-[178px] w-auto object-contain"
+                    className="col-start-1 row-start-1 block dark:hidden h-[118px] sm:h-[150px] lg:h-[168px] w-auto object-contain"
                     fetchPriority="high"
                   />
                   <img
@@ -406,34 +421,36 @@ function HomeContent() {
                     aria-hidden="true"
                     width="1370"
                     height="1634"
-                    className="col-start-1 row-start-1 hidden dark:block h-[128px] sm:h-[160px] lg:h-[178px] w-auto object-contain"
+                    className="col-start-1 row-start-1 hidden dark:block h-[118px] sm:h-[150px] lg:h-[168px] w-auto object-contain"
                     fetchPriority="high"
                   />
                 </span>
               </div>
 
-              <p className="kicker mb-4">Live, create, dominate, inspire.</p>
+              <div className="rise" style={{ animationDelay: '0.1s' }}>
+                <span className="kicker">Live, create, dominate, inspire.</span>
+              </div>
 
               <h1
-                className="font-display font-medium tracking-[-0.035em]"
-                style={{ color: 'var(--text)', lineHeight: 0.95 }}
+                className="font-display font-black uppercase mt-5 rise"
+                style={{ lineHeight: 0.92, letterSpacing: '-0.005em', color: 'var(--text)', animationDelay: '0.18s' }}
               >
-                <span className="block" style={{ fontSize: 'clamp(2.5rem, 6.4vw, 4.9rem)' }}>
+                <span className="block" style={{ fontSize: 'clamp(2.7rem, 7vw, 5.6rem)' }}>
                   Redefining
                 </span>
-                <span className="block" style={{ fontSize: 'clamp(3.1rem, 8.8vw, 7rem)', color: 'var(--gold)' }}>
+                <span className="block" style={{ fontSize: 'clamp(3.5rem, 10vw, 8.2rem)', color: 'var(--gold-bright)' }}>
                   the Vision
                 </span>
               </h1>
 
               <p
-                className="mt-6 max-w-lg leading-relaxed"
-                style={{ color: 'var(--text-muted)', fontSize: 'clamp(1rem, 1.4vw, 1.14rem)' }}
+                className="mt-6 max-w-lg leading-relaxed rise"
+                style={{ color: 'var(--text-muted)', fontSize: 'clamp(1rem, 1.4vw, 1.14rem)', animationDelay: '0.28s' }}
               >
                 Elite infrastructure for artists who choose to leave their mark.
               </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center">
+              <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:items-center rise" style={{ animationDelay: '0.36s' }}>
                 <a href="#talents" className="btn-hero-gold">
                   Explore the roster
                 </a>
@@ -442,53 +459,73 @@ function HomeContent() {
                 </Link>
               </div>
 
-              {/* Quiet ledger line */}
-              <div className="mt-9 pt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px]" style={{ borderTop: '1px solid var(--border)', color: 'var(--text-muted)' }}>
-                <span><strong style={{ color: 'var(--text)', fontWeight: 600 }}>Stream</strong> the roster</span>
-                <span><strong style={{ color: 'var(--text)', fontWeight: 600 }}>Send</strong> a gift directly</span>
-                <span><strong style={{ color: 'var(--text)', fontWeight: 600 }}>Follow</strong> every release</span>
+              {/* Ledger stamps */}
+              <div
+                className="mt-9 pt-5 flex flex-wrap gap-x-6 gap-y-2 rise"
+                style={{ borderTop: '1px solid var(--border)', animationDelay: '0.44s' }}
+              >
+                {[
+                  { verb: 'Stream', rest: 'the roster' },
+                  { verb: 'Send', rest: 'a gift directly' },
+                  { verb: 'Follow', rest: 'every release' },
+                ].map(item => (
+                  <span
+                    key={item.verb}
+                    className="font-display font-semibold uppercase text-[13px]"
+                    style={{ color: 'var(--text-muted)', letterSpacing: '0.07em' }}
+                  >
+                    <span style={{ color: 'var(--gold)', fontWeight: 800 }}>{item.verb}</span> {item.rest}
+                  </span>
+                ))}
               </div>
             </div>
 
-            {/* Right: arched paper plate with the official artist portrait */}
-            <div className="lg:col-span-5 relative">
+            {/* Right: hard-framed portrait with print-registration offset */}
+            <div className="lg:col-span-5 relative rise" style={{ animationDelay: '0.3s' }}>
               <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px]">
-                {/* Offset hairline arch behind the plate */}
+                {/* Offset ink/gel block behind the plate */}
                 <div
                   aria-hidden="true"
-                  className="absolute arch-top"
-                  style={{
-                    inset: '-12px -12px 10px 12px',
-                    border: '1px solid var(--border-strong)',
-                  }}
+                  className="absolute"
+                  style={{ inset: '14px -14px -14px 14px', background: 'var(--gold)' }}
                 />
                 <div
-                  className="relative arch-top overflow-hidden"
+                  className="relative overflow-hidden"
                   style={{
-                    background: '#F2EADB',
-                    border: '1px solid rgba(34,26,22,0.18)',
+                    background: '#17171C',
+                    border: '2px solid var(--text)',
                     aspectRatio: '4 / 5',
-                    boxShadow: '0 30px 60px -34px rgba(24,16,12,0.55)',
+                    boxShadow: '0 30px 60px -34px rgba(0,0,0,0.6)',
                   }}
                 >
                   <img
                     src="/uploads/images/home/hero-artist.webp"
                     alt="Beyond Legacy artist portrait"
                     className="absolute inset-0 w-full h-full object-cover"
-                    style={{ objectPosition: '50% 18%', mixBlendMode: 'multiply' }}
+                    style={{ objectPosition: '50% 18%' }}
                     fetchPriority="high"
                     decoding="async"
                   />
                   <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-2/5 pointer-events-none"
-                    style={{ background: 'linear-gradient(to top, rgba(242,234,219,0.96) 8%, rgba(242,234,219,0) 100%)' }}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                    <p className="text-[15px]" style={{ color: '#7B2B26', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+                    className="absolute inset-x-0 bottom-0 p-4 sm:p-5"
+                    style={{ background: 'rgba(11,11,13,0.92)', borderTop: '1px solid rgba(242,239,230,0.22)' }}
+                  >
+                    <p
+                      style={{
+                        color: '#FFD60A',
+                        fontFamily: 'var(--font-display)',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.12em',
+                        fontSize: 13,
+                      }}
+                    >
                       On the record
                     </p>
-                    <p className="text-[17px] leading-snug mt-0.5" style={{ color: '#221A16', fontFamily: 'var(--font-display)' }}>
+                    <p
+                      className="font-display font-bold uppercase leading-[1.1] mt-1"
+                      style={{ color: '#F2EFE6', fontSize: 'clamp(1.05rem, 2vw, 1.3rem)' }}
+                    >
                       The artists of Beyond Legacy
                     </p>
                   </div>
@@ -498,8 +535,28 @@ function HomeContent() {
           </div>
         </div>
 
-        {/* House film band — full-bleed poster + autoplay montage */}
-        <div className="relative w-full overflow-hidden" style={{ background: '#17110E' }}>
+        {/* ========================================== */}
+        {/* MARQUEE BAND — the tagline ticker */}
+        {/* ========================================== */}
+        <div className="marquee-band" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map(k => (
+              <div className="marquee-group" key={k}>
+                {['Live', 'Create', 'Dominate', 'Inspire', 'Live', 'Create', 'Dominate', 'Inspire'].map((word, i) => (
+                  <span key={`${word}-${i}`} className="inline-flex items-center">
+                    {word}
+                    <span className="star" style={{ margin: '0 1rem', fontSize: '0.8em' }}>✦</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ========================================== */}
+        {/* HOUSE FILM — full-bleed poster + autoplay montage */}
+        {/* ========================================== */}
+        <div className="relative w-full overflow-hidden" style={{ background: '#0B0B0D' }}>
           <div className="relative w-full h-[50vh] min-h-[320px] max-h-[600px] sm:h-[58vh]">
             {/* Instant-paint poster */}
             <img
@@ -520,25 +577,41 @@ function HomeContent() {
               className="absolute inset-0 pointer-events-none z-[5]"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(16,11,8,0.28) 0%, rgba(16,11,8,0) 34%, rgba(16,11,8,0.30) 62%, rgba(16,11,8,0.78) 100%)',
+                  'linear-gradient(180deg, rgba(4,4,5,0.32) 0%, rgba(4,4,5,0) 34%, rgba(4,4,5,0.34) 62%, rgba(4,4,5,0.82) 100%)',
               }}
             />
             {/* Caption */}
             <div className="absolute inset-x-0 bottom-0 z-10 pointer-events-none">
               <div className="shell pb-6 sm:pb-8 flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-[15px] sm:text-base" style={{ color: '#E9BC7E', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+                  <p
+                    className="inline-block mb-2"
+                    style={{
+                      background: '#FFD60A',
+                      color: '#0B0B0D',
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.1em',
+                      fontSize: 13,
+                      padding: '0.3em 0.75em 0.25em',
+                      borderRadius: 2,
+                    }}
+                  >
                     The house in motion
                   </p>
-                  <p className="font-display text-white leading-[1.1] mt-1" style={{ fontSize: 'clamp(1.35rem, 3vw, 2.35rem)' }}>
+                  <p
+                    className="font-display font-bold uppercase text-white leading-[1.02]"
+                    style={{ fontSize: 'clamp(1.4rem, 3.2vw, 2.6rem)', letterSpacing: '0.01em', maxWidth: '22ch' }}
+                  >
                     A glimpse of the artists and the rooms they fill.
                   </p>
                 </div>
                 <a
                   href="#talents"
                   aria-label="Scroll to the roster"
-                  className="hidden md:flex w-11 h-11 rounded-full items-center justify-center flex-shrink-0 pointer-events-auto transition-transform hover:-translate-y-0.5"
-                  style={{ border: '1px solid rgba(248,240,225,0.35)', color: '#F8F0E1' }}
+                  className="hidden md:flex w-11 h-11 rounded-[2px] items-center justify-center flex-shrink-0 pointer-events-auto transition-transform hover:-translate-y-0.5"
+                  style={{ border: '1.5px solid rgba(242,239,230,0.5)', color: '#F2EFE6' }}
                 >
                   <ChevronDown size={20} />
                 </a>
@@ -549,20 +622,20 @@ function HomeContent() {
       </section>
 
       {/* ========================================== */}
-      {/* OUR TALENTS — editorial roster on paper */}
+      {/* OUR TALENTS — poster roster on the canvas */}
       {/* ========================================== */}
       <section id="talents" className="relative w-full section-pad" style={{ background: 'var(--bg)' }}>
         <div className="shell">
           {/* Heading block */}
           <div
             className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end pb-8 mb-8 md:mb-10"
-            style={{ borderBottom: '1px solid var(--border)' }}
+            style={{ borderBottom: '2px solid var(--border-strong)' }}
           >
             <div className="lg:col-span-7">
-              <p className="kicker mb-3">The roster</p>
+              <span className="kicker mb-3">✦ The roster</span>
               <h2
-                className="font-display font-medium tracking-[-0.03em]"
-                style={{ color: 'var(--text)', fontSize: 'clamp(2.5rem, 6.4vw, 5rem)', lineHeight: 0.98 }}
+                className="font-display font-black uppercase mt-3"
+                style={{ color: 'var(--text)', fontSize: 'clamp(2.7rem, 7vw, 5.6rem)', lineHeight: 0.92, letterSpacing: '-0.01em' }}
               >
                 Our talents
               </h2>
@@ -595,9 +668,9 @@ function HomeContent() {
                   <button
                     key={f.id}
                     onClick={() => setHomeFilter(f.id)}
-                    className={`px-5 py-2.5 text-sm font-medium rounded-full transition-colors ${active ? '' : 'hover:text-gold'}`}
+                    className={`px-5 py-2.5 font-display font-bold uppercase tracking-[0.06em] text-[13px] rounded-[2px] transition-all ${active ? '' : 'hover:text-gold'}`}
                     style={active
-                      ? { background: 'var(--gold)', color: 'var(--on-accent)', border: '1px solid var(--gold)' }
+                      ? { background: 'var(--gold)', color: 'var(--on-accent)', border: '1px solid var(--gold)', boxShadow: '3px 3px 0 var(--offset-color)' }
                       : { background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border-strong)' }}
                   >
                     {f.label}
@@ -623,7 +696,7 @@ function HomeContent() {
             </>
           ) : homeFiltered.length === 0 ? (
             <div className="surface-card p-10 sm:p-14 text-center">
-              <p className="font-display text-2xl sm:text-3xl" style={{ color: 'var(--text)' }}>
+              <p className="font-display font-bold uppercase text-2xl sm:text-3xl" style={{ color: 'var(--text)' }}>
                 No artists found
               </p>
               <p className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>
@@ -649,8 +722,8 @@ function HomeContent() {
                       {deskGroups.length > 0 && (
                         <section>
                           <div className="flex items-baseline gap-3 mb-6">
-                            <h3 className="font-display text-2xl md:text-[1.8rem]" style={{ color: 'var(--text)' }}>Groups</h3>
-                            <span className="font-script text-base" style={{ color: 'var(--text-muted)' }}>{deskGroups.length} on file</span>
+                            <h3 className="font-display font-bold uppercase text-[1.7rem] md:text-[2.1rem] tracking-[0.01em]" style={{ color: 'var(--text)' }}>Groups</h3>
+                            <span className="font-display font-semibold uppercase text-[0.9rem]" style={{ color: 'var(--gold)', letterSpacing: '0.06em' }}>{deskGroups.length} on file</span>
                           </div>
                           <DesktopCarousel>
                             {deskGroups.map(g => (
@@ -664,8 +737,8 @@ function HomeContent() {
                       {deskIndividuals.length > 0 && (
                         <section>
                           <div className="flex items-baseline gap-3 mb-6">
-                            <h3 className="font-display text-2xl md:text-[1.8rem]" style={{ color: 'var(--text)' }}>Artists</h3>
-                            <span className="font-script text-base" style={{ color: 'var(--text-muted)' }}>{deskIndividuals.length} on file</span>
+                            <h3 className="font-display font-bold uppercase text-[1.7rem] md:text-[2.1rem] tracking-[0.01em]" style={{ color: 'var(--text)' }}>Artists</h3>
+                            <span className="font-display font-semibold uppercase text-[0.9rem]" style={{ color: 'var(--gold)', letterSpacing: '0.06em' }}>{deskIndividuals.length} on file</span>
                           </div>
                           <DesktopCarousel>
                             {deskIndividuals.map(a => (
@@ -701,8 +774,8 @@ function HomeContent() {
                       {mobileGroups.length > 0 && (
                         <section>
                           <div className="flex items-baseline gap-2 mb-4 px-0.5">
-                            <h3 className="font-display text-[1.45rem]" style={{ color: 'var(--text)' }}>Groups</h3>
-                            <span className="font-script text-sm" style={{ color: 'var(--text-muted)' }}>{mobileGroups.length} on file</span>
+                            <h3 className="font-display font-bold uppercase text-[1.45rem]" style={{ color: 'var(--text)' }}>Groups</h3>
+                            <span className="font-display font-semibold uppercase text-[0.82rem]" style={{ color: 'var(--gold)', letterSpacing: '0.06em' }}>{mobileGroups.length} on file</span>
                           </div>
                           <MobileSwipeRow>
                             {mobileGroups.map(g => (
@@ -716,8 +789,8 @@ function HomeContent() {
                       {mobileIndividuals.length > 0 && (
                         <section>
                           <div className="flex items-baseline gap-2 mb-4 px-0.5">
-                            <h3 className="font-display text-[1.45rem]" style={{ color: 'var(--text)' }}>Artists</h3>
-                            <span className="font-script text-sm" style={{ color: 'var(--text-muted)' }}>{mobileIndividuals.length} on file</span>
+                            <h3 className="font-display font-bold uppercase text-[1.45rem]" style={{ color: 'var(--text)' }}>Artists</h3>
+                            <span className="font-display font-semibold uppercase text-[0.82rem]" style={{ color: 'var(--gold)', letterSpacing: '0.06em' }}>{mobileIndividuals.length} on file</span>
                           </div>
                           <MobileSwipeRow>
                             {mobileIndividuals.map(a => (
@@ -736,7 +809,7 @@ function HomeContent() {
                     {homeFiltered.map(a => (
                       <div key={a._id} className="snap-start flex-shrink-0" style={{ width: '46vw', maxWidth: 190 }}>
                         <TalentCard artist={a} onClick={() => setSelected(a)} />
-                        {renderGroupCaption(a)}
+                        {!a.isGroup && renderGroupCaption(a)}
                       </div>
                     ))}
                   </MobileSwipeRow>
@@ -757,16 +830,16 @@ function HomeContent() {
       </section>
 
       {/* ========================================== */}
-      {/* MUSIC CTA — oxblood editorial spread */}
+      {/* MUSIC CTA — chrome-yellow flare slab */}
       {/* ========================================== */}
-      <section className="slab-oxblood relative w-full overflow-hidden">
+      <section className="slab-flare relative w-full overflow-hidden">
         <div className="shell section-pad">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-7">
-              <p className="kicker mb-4">Tune in</p>
+              <span className="kicker mb-4">Tune in</span>
               <h2
-                className="font-display font-medium tracking-[-0.03em]"
-                style={{ color: 'var(--text)', fontSize: 'clamp(2.7rem, 7vw, 5.6rem)', lineHeight: 0.95 }}
+                className="font-display font-black uppercase mt-3"
+                style={{ color: 'var(--text)', fontSize: 'clamp(2.9rem, 7.5vw, 6rem)', lineHeight: 0.9, letterSpacing: '-0.015em' }}
               >
                 Hear the music
               </h2>
@@ -779,8 +852,8 @@ function HomeContent() {
                 </Link>
                 <Link
                   href="/artists"
-                  className="inline-flex items-center justify-center min-h-[52px] px-6 rounded-[2px] font-semibold transition-colors"
-                  style={{ border: '1px solid rgba(248,240,225,0.4)', color: 'var(--text)' }}
+                  className="inline-flex items-center justify-center min-h-[52px] px-6 rounded-[2px] font-bold transition-colors"
+                  style={{ border: '1.5px solid var(--text)', color: 'var(--text)', letterSpacing: '0.02em' }}
                 >
                   Meet the artists
                 </Link>
@@ -798,28 +871,28 @@ function HomeContent() {
                     aspectRatio: '1 / 1',
                     right: 0,
                     transform: 'translate(20%, -50%)',
-                    background: 'repeating-radial-gradient(circle at 50% 50%, #17110E 0 2px, #2A2019 2px 4px)',
-                    border: '1px solid rgba(248,240,225,0.16)',
-                    boxShadow: '0 26px 50px rgba(0,0,0,0.42)',
+                    background: 'repeating-radial-gradient(circle at 50% 50%, #0B0B0D 0 2px, #1E1E24 2px 4px)',
+                    border: '1.5px solid rgba(11,11,13,0.7)',
+                    boxShadow: '0 26px 50px rgba(0,0,0,0.4)',
                   }}
                 >
                   <div
                     className="absolute inset-[32%] rounded-full grid place-items-center"
-                    style={{ background: '#7B2B26', border: '1px solid rgba(248,240,225,0.3)' }}
+                    style={{ background: '#101014', border: '1.5px solid #FFD60A' }}
                   >
                     <img src="/beyond-legacy/logo-sm-white.webp" alt="" className="h-[48%] w-auto object-contain" />
                   </div>
-                  <div className="absolute inset-[47%] rounded-full" style={{ background: '#E9BC7E' }} />
+                  <div className="absolute inset-[47%] rounded-full" style={{ background: '#3D4EE8' }} />
                 </div>
 
                 {/* Sleeve */}
                 <div
                   className="relative z-10 w-[80%] h-full overflow-hidden"
                   style={{
-                    borderRadius: 3,
-                    border: '1px solid rgba(248,240,225,0.28)',
-                    boxShadow: '0 30px 55px -18px rgba(0,0,0,0.55)',
-                    background: '#1E1713',
+                    borderRadius: 2,
+                    border: '2px solid #0B0B0D',
+                    boxShadow: '10px 10px 0 rgba(11,11,13,0.9)',
+                    background: '#131317',
                   }}
                 >
                   <img
@@ -831,13 +904,22 @@ function HomeContent() {
                   />
                   <div
                     className="absolute inset-0"
-                    style={{ background: 'linear-gradient(180deg, rgba(24,14,10,0.10) 0%, rgba(24,14,10,0.72) 100%)' }}
+                    style={{ background: 'linear-gradient(180deg, rgba(4,4,5,0.10) 0%, rgba(4,4,5,0.78) 100%)' }}
                   />
                   <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                    <p className="text-[15px]" style={{ color: '#E9BC7E', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+                    <p
+                      style={{
+                        color: '#FFD60A',
+                        fontFamily: 'var(--font-display)',
+                        fontWeight: 700,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.12em',
+                        fontSize: 13,
+                      }}
+                    >
                       From the vault
                     </p>
-                    <p className="font-display text-white text-[1.2rem] sm:text-[1.4rem] leading-tight mt-1">
+                    <p className="font-display font-bold uppercase text-white text-[1.2rem] sm:text-[1.45rem] leading-[1.05] mt-1">
                       The Beyond Legacy catalogue
                     </p>
                   </div>
@@ -853,7 +935,7 @@ function HomeContent() {
       {/* ========================================== */}
       <section className="relative w-full section-pad" style={{ background: 'var(--bg-elev)' }}>
         <div className="shell">
-          <div className="surface-card overflow-hidden" style={{ borderRadius: 4 }}>
+          <div className="surface-card overflow-hidden" style={{ borderRadius: 4, boxShadow: '7px 7px 0 var(--offset-color)' }}>
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Photo plate */}
               <div className="relative lg:col-span-5 min-h-[220px] sm:min-h-[280px] lg:min-h-full overflow-hidden">
@@ -868,13 +950,26 @@ function HomeContent() {
                 <div
                   aria-hidden="true"
                   className="absolute inset-0"
-                  style={{ background: 'linear-gradient(180deg, rgba(22,14,10,0.22) 0%, rgba(22,14,10,0.35) 45%, rgba(22,14,10,0.86) 100%)' }}
+                  style={{ background: 'linear-gradient(180deg, rgba(4,4,5,0.25) 0%, rgba(4,4,5,0.4) 45%, rgba(4,4,5,0.88) 100%)' }}
                 />
                 <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-                  <p className="text-[15px] sm:text-base" style={{ color: '#E9BC7E', fontFamily: 'var(--font-display)', fontStyle: 'italic' }}>
+                  <p
+                    className="inline-block mb-2"
+                    style={{
+                      background: '#FFD60A',
+                      color: '#0B0B0D',
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 800,
+                      textTransform: 'uppercase',
+                      letterSpacing: '0.1em',
+                      fontSize: 13,
+                      padding: '0.3em 0.75em 0.25em',
+                      borderRadius: 2,
+                    }}
+                  >
                     Correspondence
                   </p>
-                  <p className="font-display text-white text-2xl sm:text-[1.8rem] leading-tight mt-1 max-w-[16ch]">
+                  <p className="font-display font-bold uppercase text-white text-2xl sm:text-[2rem] leading-[1.02] mt-1 max-w-[16ch]">
                     Every note reaches a person.
                   </p>
                 </div>
@@ -884,10 +979,10 @@ function HomeContent() {
               <div className="lg:col-span-7 p-6 sm:p-9 lg:p-11">
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-7 items-start">
                   <div className="md:col-span-7">
-                    <p className="kicker mb-3">Get in touch</p>
+                    <span className="kicker mb-3">Get in touch</span>
                     <h2
-                      className="font-display font-medium tracking-[-0.025em] mb-3"
-                      style={{ color: 'var(--text)', fontSize: 'clamp(2.1rem, 4.4vw, 3.1rem)', lineHeight: 1 }}
+                      className="font-display font-black uppercase mt-3 mb-3"
+                      style={{ color: 'var(--text)', fontSize: 'clamp(2.2rem, 4.6vw, 3.3rem)', lineHeight: 0.95 }}
                     >
                       Contact us
                     </h2>
@@ -897,8 +992,8 @@ function HomeContent() {
 
                     <a
                       href="mailto:info@beyondlegacy.com"
-                      className="font-display text-xl sm:text-[1.55rem] break-all transition-colors hover:text-gold"
-                      style={{ color: 'var(--text)', textDecoration: 'underline', textDecorationColor: 'var(--gold)', textUnderlineOffset: 6, textDecorationThickness: 1 }}
+                      className="font-display font-bold uppercase text-xl sm:text-[1.7rem] break-all transition-colors hover:text-gold"
+                      style={{ color: 'var(--text)', textDecoration: 'underline', textDecorationColor: 'var(--gold)', textUnderlineOffset: 6, textDecorationThickness: 2, letterSpacing: '0.01em' }}
                     >
                       info@beyondlegacy.com
                     </a>
@@ -913,23 +1008,23 @@ function HomeContent() {
                   <div className="md:col-span-5">
                     <div
                       className="p-5 sm:p-6 text-center flex flex-col items-center"
-                      style={{ background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 3 }}
+                      style={{ background: 'var(--bg)', border: '1.5px solid var(--border-strong)', borderRadius: 3 }}
                     >
                       {isSignedIn ? (
                         <>
                           <div
                             className="w-14 h-14 rounded-full flex items-center justify-center mb-3 flex-shrink-0 overflow-hidden"
-                            style={{ background: 'var(--gold-dim)', border: '1px solid var(--gold)' }}
+                            style={{ background: 'var(--gold-dim)', border: '1.5px solid var(--gold)' }}
                           >
                             {session.user.image ? (
                               <img src={session.user.image} alt="" className="w-full h-full object-cover" />
                             ) : (
-                              <span className="font-display text-xl" style={{ color: 'var(--gold)' }}>
+                              <span className="font-display font-bold text-xl" style={{ color: 'var(--gold)' }}>
                                 {(session.user.name || session.user.email || 'U')[0]?.toUpperCase()}
                               </span>
                             )}
                           </div>
-                          <h3 className="font-display text-xl leading-tight mb-1" style={{ color: 'var(--text)' }}>
+                          <h3 className="font-display font-bold uppercase text-xl leading-tight mb-1" style={{ color: 'var(--text)' }}>
                             Welcome back
                           </h3>
                           <p className="font-script text-sm mb-2 truncate max-w-full px-1" style={{ color: 'var(--gold)' }}>
@@ -950,12 +1045,12 @@ function HomeContent() {
                       ) : (
                         <>
                           <span
-                            className="w-12 h-12 rounded-full flex items-center justify-center mb-3"
-                            style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border)' }}
+                            className="w-12 h-12 rounded-[2px] flex items-center justify-center mb-3"
+                            style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1.5px solid var(--border)' }}
                           >
                             <Lock size={19} />
                           </span>
-                          <h3 className="font-display text-xl leading-tight mb-1" style={{ color: 'var(--text)' }}>
+                          <h3 className="font-display font-bold uppercase text-xl leading-tight mb-1" style={{ color: 'var(--text)' }}>
                             Sign in required
                           </h3>
                           <p className="text-[13px] leading-relaxed mb-5" style={{ color: 'var(--text-muted)' }}>
@@ -964,10 +1059,10 @@ function HomeContent() {
                           <Link href="/login?callbackUrl=/contact" className="btn-gold w-full !min-h-[44px]">
                             <span className="w-5 h-5 flex items-center justify-center rounded-full bg-white flex-shrink-0" aria-hidden="true">
                               <svg viewBox="0 0 24 24" width="15" height="15">
-                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22z"/>
-                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22z" />
+                                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
                               </svg>
                             </span>
                             Sign in with Google

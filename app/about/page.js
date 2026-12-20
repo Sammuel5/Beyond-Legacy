@@ -12,10 +12,10 @@ const ASSET = {
 
 // Fixed paper & ink used inside the always-printed plates and the closing slab,
 // so they stay legible no matter which site theme is active.
-const PAPER = '#F2EADB'
-const INK = '#221A16'
-const INK_SOFT = 'rgba(34, 26, 22, 0.72)'
-const OXBLOOD = '#7B2B26'
+const PAPER = '#ECEDF1'
+const INK = '#101014'
+const INK_SOFT = 'rgba(16, 16, 20, 0.72)'
+const OXBLOOD = '#3D4EE8'
 
 function scrollToId(id) {
   const el = document.getElementById(id)
@@ -99,7 +99,7 @@ export default function AboutPage() {
                     maxHeight: 640,
                     border: '1px solid var(--border)',
                     boxShadow: 'var(--shadow)',
-                    background: '#1E1713',
+                    background: '#131317',
                   }}
                 >
                   <img
@@ -113,7 +113,7 @@ export default function AboutPage() {
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 pointer-events-none"
-                    style={{ background: 'linear-gradient(180deg, rgba(20,13,10,0) 55%, rgba(20,13,10,0.58) 100%)' }}
+                    style={{ background: 'linear-gradient(180deg, rgba(6,6,8,0) 55%, rgba(6,6,8,0.58) 100%)' }}
                   />
                 </div>
                 <figcaption className="flex items-baseline justify-between gap-4 mt-3 px-0.5">
@@ -132,7 +132,7 @@ export default function AboutPage() {
       <section
         id="story"
         className="theme-deep relative w-full overflow-hidden scroll-mt-24"
-        style={{ backgroundColor: '#15100D' }}
+        style={{ backgroundColor: '#0B0B0D' }}
       >
         {/* Honeycomb texture */}
         <div
@@ -344,7 +344,7 @@ export default function AboutPage() {
                 <Link
                   href="/artists"
                   className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-[2px] font-semibold text-[0.92rem] transition-transform hover:-translate-y-px active:scale-[0.98]"
-                  style={{ background: OXBLOOD, color: '#FAF3E7', border: `1px solid ${OXBLOOD}` }}
+                  style={{ background: OXBLOOD, color: '#FFFFFF', border: `1px solid ${OXBLOOD}` }}
                 >
                   Explore the roster <span aria-hidden="true">→</span>
                 </Link>
