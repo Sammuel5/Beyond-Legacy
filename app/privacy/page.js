@@ -1,15 +1,20 @@
-export const metadata = { title: 'Privacy Policy — Blacklist Studios' }
+export const metadata = {
+  title: 'Privacy Policy',
+  description: 'How Beyond Legacy collects, uses, and protects your information.',
+}
+
+import Link from 'next/link'
 
 const H2 = ({ children }) => (
-  <h2 className="font-display text-xl md:text-2xl uppercase tracking-wide mt-10" style={{ color: 'var(--legal-heading)' }}>
+  <h2 className="font-display text-[1.5rem] md:text-[1.75rem] font-medium leading-snug mt-12 md:mt-14 mb-1" style={{ color: 'var(--legal-heading)' }}>
     {children}
   </h2>
 )
 const P = ({ children }) => (
-  <p className="mt-3 leading-relaxed text-[15px] md:text-base" style={{ color: 'var(--legal-copy)' }}>{children}</p>
+  <p className="mt-4 leading-[1.78] text-[15.5px] md:text-base" style={{ color: 'var(--legal-copy)' }}>{children}</p>
 )
 const UL = ({ children }) => (
-  <ul className="mt-3 list-disc pl-6 space-y-2 text-[15px] md:text-base leading-relaxed" style={{ color: 'var(--legal-copy)' }}>
+  <ul className="mt-4 list-disc pl-5 marker:text-[var(--gold)] space-y-2.5 text-[15px] md:text-base leading-[1.75]" style={{ color: 'var(--legal-copy)' }}>
     {children}
   </ul>
 )
@@ -19,15 +24,20 @@ const A = ({ href, children }) => (
 
 export default function PrivacyPage() {
   return (
-    <div className="legal-page py-16 md:py-24 px-4 sm:px-6 max-w-3xl mx-auto">
-      <p className="gold-text text-xs uppercase tracking-[0.4em] mb-3 font-semibold">Legal</p>
-      <h1 className="font-display font-bold text-4xl md:text-5xl uppercase leading-none mb-6" style={{ color: 'var(--legal-heading)' }}>
-        Privacy <span className="gold-text">Policy</span>
-      </h1>
-      <p className="text-sm" style={{ color: 'var(--legal-copy)' }}>Last updated: September 28, 2026</p>
+    <div className="w-full" style={{ background: 'var(--bg)' }}>
+      <div className="legal-page py-14 md:py-24 px-5 sm:px-6 max-w-3xl mx-auto">
+        <p className="kicker mb-2">The fine print</p>
+        <h1 className="font-display font-medium text-4xl md:text-[3.4rem] leading-[1.02] tracking-[-0.025em] mb-5" style={{ color: 'var(--legal-heading)' }}>
+          Privacy Policy
+        </h1>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pb-8 mb-2" style={{ borderBottom: '1px solid var(--border)' }}>
+          <p className="text-sm" style={{ color: 'var(--legal-copy)' }}>Last updated: September 28, 2026</p>
+          <span className="hidden sm:inline-block h-3 w-px" style={{ background: 'var(--border-strong)' }} />
+          <Link href="/" className="text-sm ed-link" style={{ color: 'var(--legal-link)' }}>Back to home</Link>
+        </div>
 
       <P>
-        Blacklist Studios ("Blacklist Studios", "we", "us", or "our") operates <A href="https://dle-entertainment.com">dle-entertainment.com</A> (the "Site").
+        Beyond Legacy ("Beyond Legacy", "we", "us", or "our") operates <A href="https://beyondlegacy.com">beyondlegacy.com</A> (the "Site").
         This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit the Site, sign in, stream or
         download music, or send gifts/support to our artists. Please read this policy carefully. By using the Site, you consent to the practices
         described below.
@@ -97,7 +107,7 @@ export default function PrivacyPage() {
         We use Google's OAuth 2.0 service to authenticate sign-ins. We request only the minimal profile scopes (name, email, profile picture).
         We do not access your Google Drive, Gmail, Calendar, or any other Google Account data. You may revoke our access at any time from
         your <A href="https://myaccount.google.com/permissions">Google Account Permissions</A> page. Revoking access will prevent you from
-        signing in to the Site but will not delete your Blacklist Studios account — contact us to request account deletion.
+        signing in to the Site but will not delete your Beyond Legacy account — contact us to request account deletion.
       </P>
 
       <H2>6. Payment Processing (PayMongo)</H2>
@@ -141,7 +151,7 @@ export default function PrivacyPage() {
         <li>Withdraw consent (for cookies, use the banner or your browser controls; for Google sign-in, revoke access via your Google Account)</li>
         <li>Lodge a complaint with your local data protection authority if you are unsatisfied with our response</li>
       </UL>
-      <P>To exercise any of these rights, email us at <A href="mailto:info@dle-entertainment.com">info@dle-entertainment.com</A>.
+      <P>To exercise any of these rights, email us at <A href="mailto:info@beyondlegacy.com">info@beyondlegacy.com</A>.
         We will respond within thirty (30) days.</P>
 
       <H2>11. Third-Party Links</H2>
@@ -170,9 +180,10 @@ export default function PrivacyPage() {
         If you have questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:
       </P>
       <UL>
-        <li>By email: <A href="mailto:info@dle-entertainment.com">info@dle-entertainment.com</A></li>
+        <li>By email: <A href="mailto:info@beyondlegacy.com">info@beyondlegacy.com</A></li>
         <li>Through our Site's <A href="/contact">Contact page</A></li>
       </UL>
+      </div>
     </div>
   )
 }

@@ -1,8 +1,8 @@
 <div align="center">
 
-![Blacklist Studio](./public/bl/blacklist-studio-logo.png)
+![Beyond Legacy](./public/beyond-legacy/logo-white.png)
 
-# Blacklist Studios
+# Beyond Legacy
 
 **Elite infrastructure for artists who choose to leave their mark.**
 
@@ -21,9 +21,9 @@
 
 ## ✨ About
 
-**Blacklist Studios** is a cinematic, full-stack entertainment platform built to support artists, showcase music, and connect fans with the roster. Fans can stream music, watch artist videos, send digital gifts, purchase virtual products, and contact the team in a fast, mobile-optimized experience.
+**Beyond Legacy** is a cinematic, full-stack entertainment platform built to support artists, showcase music, and connect fans with the roster. Fans can stream music, watch artist videos, send digital gifts, purchase virtual products, and contact the team in a fast, mobile-optimized experience.
 
-The platform is operated by **DLE Entertainment** and created by **Samuel Barrientos**.
+The platform is operated by **Beyond Legacy** and created by **Samuel Barrientos**.
 
 ---
 
@@ -39,7 +39,7 @@ The platform is operated by **DLE Entertainment** and created by **Samuel Barrie
 - 🧾 **Official Receipts** — Receipts are sent after PayMongo/PayPal confirmation or after Cash App screenshot submission
 - ✉️ **Transactional Email** — Resend-first delivery with SMTP fallback and duplicate-send protection for webhook retries
 - 🎞️ **Announcement Popups** — Admin-scheduled announcements with fireworks/balloon effects and mobile optimization
-- 🎨 **Cinematic Design System** — Gold/black palette, responsive layouts, smooth animations, and the supplied Blacklist Studio logo
+- 🎨 **Cinematic Design System** — Monochrome black-and-white palette, editorial typography, responsive layouts, smooth animations, and the official Beyond Legacy logo
 - 🌓 **Dark / Light Theme** — Cinematic pages stay dark while utility pages respect the selected theme
 - 🔐 **Google Sign-In** — Secure OAuth authentication, JWT sessions, and granular admin permissions
 - ☁️ **Cloudinary Media** — Auto-optimized images, audio, video, and authenticated Cash App proof screenshots
@@ -68,7 +68,7 @@ The platform is operated by **DLE Entertainment** and created by **Samuel Barrie
 | Route | Purpose |
 |---|---|
 | `/` | Homepage — hero, roster, music CTA, and contact panel |
-| `/about` | Blacklist Studios story and team |
+| `/about` | Beyond Legacy story and team |
 | `/artists` | Full artist roster with videos and gifts |
 | `/music` | Music library — browse by genre/album, stream, and download |
 | `/support` | Gifts and virtual product purchases |
@@ -99,7 +99,7 @@ The platform is operated by **DLE Entertainment** and created by **Samuel Barrie
 ```bash
 # 1. Clone the repository
 git clone <repo-url>
-cd dle-entertainment
+cd beyond-legacy
 
 # 2. Install dependencies
 npm ci --legacy-peer-deps
@@ -166,13 +166,13 @@ The site sends order confirmations and official receipts from server-only code i
 
 Resend is used first when `RESEND_API_KEY` is present.
 
-- Verify `dle-entertainment.com` in the Resend dashboard.
+- Verify `beyondlegacy.com` in the Resend dashboard.
 - Add the DNS records Resend provides.
 - Set `EMAIL_FROM` to an address on the verified domain, for example:
 
 ```env
 RESEND_API_KEY=re_your_key_here
-EMAIL_FROM=receipts@dle-entertainment.com
+EMAIL_FROM=receipts@beyondlegacy.com
 ```
 
 `onboarding@resend.dev` is a Resend test sender. In test mode, Resend may only deliver to the email address associated with the Resend account. Use a verified domain sender to deliver receipts to other buyers.
@@ -216,7 +216,7 @@ Cash App proof files are stored through Cloudinary with authenticated delivery i
 ## 📁 Project Structure
 
 ```
-dle-entertainment/
+beyond-legacy/
 ├── app/                      # Next.js App Router pages and API routes
 │   ├── admin/                # Admin dashboard
 │   ├── api/
@@ -251,7 +251,7 @@ dle-entertainment/
 │   ├── Announcement.js
 │   └── Admin.js
 ├── public/
-│   ├── bl/                    # Blacklist Studio logo variants and icons
+│   ├── beyond-legacy/         # Official Beyond Legacy logo variants, icons, and social art
 │   └── ...                    # Images, video, audio, and textures
 ├── next.config.js
 ├── tailwind.config.js
@@ -265,20 +265,20 @@ dle-entertainment/
 
 | Token | Value | Use |
 |---|---|---|
-| Gold | `#C9A84C` | Accent, buttons, highlights |
-| Gold Dark | `#A8893A` | Hover states and gradients |
-| Gold Light | `#E6C76A` | Bright accents |
-| Dark | `#0A0A0A` | Cinematic page backgrounds |
-| Dark Light | `#141414` | Cards and panels |
-| Dark Card | `#1A1A1A` | Elevated surfaces |
-| Ivory (light mode) | `#F7F3EB` | Light-mode background |
+| Black | `#000000` | Primary canvas and dark-theme background |
+| White | `#FFFFFF` | Primary type, accent in dark mode, light-theme background |
+| Charcoal | `#111111` | Elevated surfaces and cards |
+| Gray | `#808080` | Secondary and muted text |
+| Light Border | `#E5E5E5` | Dividers and outlines in light mode |
+
+The accent is theme-aware: white on dark surfaces and black on light surfaces.
+Legacy `gold` token names remain as internal aliases for the accent variable.
 
 **Typography**
 
-- **Display** — Oswald, uppercase headings
-- **Body** — Inter
-- **Script** — Pinyon Script for cursive accents
-- **About page** — Montserrat
+- **Display** — Bodoni Moda, editorial uppercase headings
+- **Body & UI** — Manrope
+- **Script** — Cormorant Garamond italic for select accents
 
 ---
 
@@ -321,7 +321,7 @@ dle-entertainment/
 
 ## 📄 License
 
-All rights reserved © **DLE Entertainment**.
+All rights reserved © **Beyond Legacy**.
 
 This project and its contents are proprietary. Unauthorized copying, distribution, or commercial use is prohibited.
 
@@ -333,6 +333,6 @@ This project and its contents are proprietary. Unauthorized copying, distributio
 
 *Live · Create · Perform · Inspire*
 
-Created by **Samuel Barrientos** · DLE Entertainment
+Created by **Samuel Barrientos** · Beyond Legacy
 
 </div>

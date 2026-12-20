@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import ThemeToggle from './ThemeToggle'
 
 export default function Footer() {
   return (
@@ -7,34 +8,47 @@ export default function Footer() {
       style={{
         background: 'var(--bg-elev)',
         borderTop: '1px solid var(--border)',
-        transition: 'background 0.4s ease, border-color 0.4s ease',
+        transition: 'background-color 0.4s ease, border-color 0.4s ease',
       }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <Link href="/" className="inline-block mb-4 group">
-              <img
-                src="/bl/bl-logo-sm.webp"
-                alt="Blacklist Studios"
-                className="h-14 w-auto object-contain transition-transform group-hover:scale-105"
-              />
+      <div className="shell py-14 sm:py-20">
+        {/* Colophon row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Brand statement */}
+          <div className="lg:col-span-5">
+            <Link href="/" className="inline-block mb-6 group" aria-label="Beyond Legacy Home">
+              <span className="grid place-items-center">
+                <img
+                  src="/beyond-legacy/logo-sm-black.webp"
+                  alt="Beyond Legacy"
+                  width="220"
+                  height="262"
+                  className="col-start-1 row-start-1 block dark:hidden h-[72px] w-auto object-contain"
+                />
+                <img
+                  src="/beyond-legacy/logo-sm-white.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width="220"
+                  height="262"
+                  className="col-start-1 row-start-1 hidden dark:block h-[72px] w-auto object-contain"
+                />
+              </span>
             </Link>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-              Blacklist Studios — Elite infrastructure for artists who choose to leave their mark.
+            <p className="font-display text-[1.55rem] sm:text-[1.9rem] leading-[1.2] max-w-md" style={{ color: 'var(--text)' }}>
+              Elite infrastructure for artists who choose to leave their mark.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-display text-sm uppercase tracking-widest mb-5" style={{ color: 'var(--text)' }}>Quick Links</h4>
+          {/* Explore */}
+          <div className="lg:col-span-2">
+            <h4 className="font-display text-lg mb-5" style={{ color: 'var(--text)' }}>Explore</h4>
             <ul className="space-y-3">
               {[
-                { href: '/about', label: 'About Us' },
-                { href: '/faq', label: 'FAQ' },
-                { href: '/contact', label: 'Contact' },
-                { href: '/music', label: 'Music' },
+                { href: '/about', label: 'About us' },
                 { href: '/artists', label: 'Artists' },
+                { href: '/music', label: 'Music' },
+                { href: '/support', label: 'Support' },
+                { href: '/faq', label: 'FAQ' },
               ].map(l => (
                 <li key={l.href}>
                   <Link href={l.href} className="text-sm transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }}>
@@ -46,31 +60,32 @@ export default function Footer() {
           </div>
 
           {/* Legal */}
-          <div>
-            <h4 className="font-display text-sm uppercase tracking-widest mb-5" style={{ color: 'var(--text)' }}>Legal</h4>
+          <div className="lg:col-span-2">
+            <h4 className="font-display text-lg mb-5" style={{ color: 'var(--text)' }}>Fine print</h4>
             <ul className="space-y-3">
               <li><Link href="/terms" className="text-sm transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }}>Terms of Service</Link></li>
               <li><Link href="/privacy" className="text-sm transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }}>Privacy Policy</Link></li>
-              <li><Link href="/support" className="text-sm transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }}>Support</Link></li>
+              <li><Link href="/support/history" className="text-sm transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }}>Gift history</Link></li>
             </ul>
           </div>
 
           {/* Connect */}
-          <div>
-            <h4 className="font-display text-sm uppercase tracking-widest mb-5" style={{ color: 'var(--text)' }}>Connect</h4>
+          <div className="lg:col-span-3">
+            <h4 className="font-display text-lg mb-5" style={{ color: 'var(--text)' }}>Write to us</h4>
             <ul className="space-y-3">
-              <li><a href="mailto:info@dle-entertainment.com" className="text-sm transition-colors hover:text-gold break-all" style={{ color: 'var(--text-muted)' }}>info@dle-entertainment.com</a></li>
-              <li><a href="https://dle-entertainment.com" target="_blank" rel="noopener noreferrer" className="text-sm transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }}>dle-entertainment.com</a></li>
+              <li><a href="mailto:info@beyondlegacy.com" className="text-sm transition-colors hover:text-gold break-all" style={{ color: 'var(--text-muted)' }}>info@beyondlegacy.com</a></li>
+              <li><a href="https://beyondlegacy.com" target="_blank" rel="noopener noreferrer" className="text-sm transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }}>beyondlegacy.com</a></li>
             </ul>
-            <div className="mt-6">
-              <Link href="/contact" className="btn-gold inline-block text-xs">Contact Us</Link>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Link href="/contact" className="btn-gold">Contact us</Link>
+              <span className="hidden sm:inline-flex"><ThemeToggle variant="button" /></span>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4" style={{ borderTop: '1px solid var(--border)' }}>
-          <p className="text-xs tracking-widest uppercase" style={{ color: 'var(--text-dim)' }}>© {new Date().getFullYear()} Blacklist Studios. All rights reserved.</p>
-          <p className="text-xs" style={{ color: 'var(--text-dim)' }}>Blacklist Studios</p>
+        <div className="mt-12 sm:mt-16 pt-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3" style={{ borderTop: '1px solid var(--border)' }}>
+          <p className="text-xs tracking-[0.02em]" style={{ color: 'var(--text-dim)' }}>© {new Date().getFullYear()} Beyond Legacy. All rights reserved.</p>
+          <p className="font-script text-sm" style={{ color: 'var(--text-dim)' }}>Music, stories, and the people who carry them forward.</p>
         </div>
       </div>
     </footer>

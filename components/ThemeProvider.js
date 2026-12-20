@@ -1,29 +1,31 @@
 'use client'
 import { createContext, useContext, useEffect, useState } from 'react'
 
+const THEME_KEY = 'beyond-legacy-theme'
+
 const ThemeContext = createContext({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {},
 })
 
 // This runs before React hydrates to prevent a flash of wrong theme.
-// It must be a tiny script injected in <head>.
-export const themeInitScript = `(function(){try{var t=localStorage.getItem('dle-theme');if(!t){t=window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'}if(t==='light'){document.documentElement.classList.add('light');document.documentElement.classList.remove('dark');document.documentElement.setAttribute('data-theme','light')}else{document.documentElement.classList.add('dark');document.documentElement.classList.remove('light');document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark')}}catch(e){}})();`
+// Warm paper (light) is the brand default; dark espresso is opt-in via the
+// theme toggle (persisted in localStorage under the existing key).
+export const themeInitScript = `(function(){try{var t=localStorage.getItem('${THEME_KEY}');var d=t==='dark';var c=document.documentElement.classList;if(d){c.add('dark');c.remove('light');document.documentElement.setAttribute('data-theme','dark')}else{c.add('light');c.remove('dark');document.documentElement.setAttribute('data-theme','light')}}catch(e){}})();`
 
 export function ThemeProvider({ children }) {
-  const [theme, setThemeState] = useState('dark')
+  const [theme, setThemeState] = useState('light')
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     // Read from localStorage on mount
     try {
-      const saved = localStorage.getItem('dle-theme')
-      if (saved === 'light' || saved === 'dark') {
-        setThemeState(saved)
+      const saved = localStorage.getItem(THEME_KEY)
+      if (saved === 'dark') {
+        setThemeState('dark')
       } else {
-        const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches
-        setThemeState(prefersLight ? 'light' : 'dark')
+        setThemeState('light')
       }
     } catch {}
     setMounted(true)
@@ -32,22 +34,21 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     if (!mounted) return
     const root = document.documentElement
-    if (theme === 'light') {
-      root.classList.add('light')
-      root.classList.remove('dark')
-      root.setAttribute('data-theme', 'light')
-    } else {
+    if (theme === 'dark') {
       root.classList.add('dark')
       root.classList.remove('light')
       root.setAttribute('data-theme', 'dark')
+    } else {
+      root.classList.add('light')
+      root.classList.remove('dark')
+      root.setAttribute('data-theme', 'light')
     }
-    try { localStorage.setItem('dle-theme', theme) } catch {}
+    try { localStorage.setItem(THEME_KEY, theme) } catch {}
 
-    // Update theme-color meta tag for mobile browser UI
-    const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) {
-      meta.setAttribute('content', theme === 'light' ? '#F7F3EB' : '#0A0A0A')
-    }
+    // Update theme-color meta tags for mobile browser UI
+    document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
+      meta.setAttribute('content', theme === 'dark' ? '#15100D' : '#F2EBDD')
+    })
   }, [theme, mounted])
 
   const setTheme = t => setThemeState(t)

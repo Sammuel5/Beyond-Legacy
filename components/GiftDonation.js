@@ -55,7 +55,7 @@ function GiftTypeIcon({ id, size = 24, strokeWidth = 1.8, className = '' }) {
 export default function GiftDonation({ artist = null, onBack, onClose }) {
   const router = useRouter()
   const { data: session } = useSession()
-  const [step, setStep] = useState('type') // type | amount | confirm | processing
+  const [step, setStep] = useState('type') // type | home | amount | confirm | processing
   const [giftType, setGiftType] = useState(null)
   const [amount, setAmount] = useState(null)
   const [customAmount, setCustomAmount] = useState('')
@@ -138,131 +138,139 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
     setStep('type')
   }
 
+  const routes = [
+    {
+      id: 'gift',
+      iconId: 'gift',
+      onClick: openSupportMarketplace,
+      kicker: 'Marketplace',
+      title: 'Support Gifts',
+      description: 'Browse virtual gifts and choose one for your next live presentation.',
+    },
+    {
+      id: 'commissary',
+      iconId: 'commissary',
+      onClick: () => pickGift(COMMISSARY),
+      kicker: 'Artist support',
+      title: 'Artist Commissary',
+      description: 'A spending account the artist can use directly for food, clothing, and other personal needs.',
+    },
+    {
+      id: 'pto',
+      iconId: 'pto',
+      onClick: () => pickGift(PTO_DAY),
+      kicker: 'Time off',
+      title: 'Purchase a PTO Day',
+      description: 'Give the artist one paid day off. Minimum contribution: $250.',
+    },
+    {
+      id: 'home',
+      iconId: 'home3',
+      onClick: openHomeChoices,
+      kicker: 'A bigger gesture',
+      title: 'Send Artist Home',
+      description: 'Give the artist the opportunity to go home for three or five days.',
+    },
+  ]
+
   return (
-    <div className="p-4 sm:p-5 md:p-8 bg-dark-card">
+    <div className="theme-deep p-4 sm:p-5 md:p-8" style={{ background: 'var(--bg-card)', color: 'var(--text)' }}>
       {step !== 'type' && (
-        <button onClick={goBack} className="flex items-center gap-2 text-white/60 hover:text-gold text-sm mb-4 active:scale-95">
+        <button
+          onClick={goBack}
+          className="flex items-center gap-2 text-sm mb-4 active:scale-95 transition-colors hover:!text-[var(--gold)]"
+          style={{ color: 'var(--text-muted)' }}
+        >
           <ArrowLeft size={16} /> Back
         </button>
       )}
 
       {/* SECURITY BADGE */}
-      <div className="inline-flex items-center gap-2 mb-4 px-2.5 py-1.5 border border-gold/25 bg-gold/[0.06] text-gold/85 text-[10px] sm:text-[11px] uppercase tracking-[0.14em]">
-        <ShieldCheck size={14} strokeWidth={1.8} />
-        <span>Secure checkout</span>
-        <span className="text-white/30">•</span>
-        <span className="text-white/55 tracking-[0.08em]">GCash / InstaPay QR · Manual verification</span>
+      <div
+        className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 mb-4 px-3 py-1.5 text-[11px] leading-relaxed"
+        style={{ border: '1px solid var(--border)', background: 'var(--gold-dim)', borderRadius: 2, color: 'var(--text)' }}
+      >
+        <ShieldCheck size={14} strokeWidth={1.8} style={{ color: 'var(--gold)', flexShrink: 0 }} />
+        <span className="font-semibold">Secure checkout</span>
+        <span style={{ color: 'var(--text-dim)' }}>·</span>
+        <span style={{ color: 'var(--text-muted)' }}>GCash / InstaPay QR · Manual verification</span>
       </div>
 
-      <div className="flex items-center gap-3 mb-2">
-        <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-full overflow-hidden border border-gold/45 bg-gold/10 flex items-center justify-center flex-shrink-0">
+      <div className="flex items-center gap-3.5 mb-2">
+        <div
+          className="h-12 w-12 rounded-full overflow-hidden flex items-center justify-center flex-shrink-0"
+          style={{ border: '1px solid var(--border-strong)', background: 'var(--gold-dim)' }}
+        >
           {artist?.image ? (
-            <img src={artist.image} alt="" className="h-full w-full object-cover" />
+            <img src={artist.image} alt="" className="mono-art h-full w-full object-cover" />
           ) : (
-            <span className="font-display text-lg sm:text-xl text-gold">{artist?.name?.[0] || 'B'}</span>
+            <span className="font-display text-xl" style={{ color: 'var(--gold)' }}>{artist?.name?.[0] || 'B'}</span>
           )}
         </div>
         <div className="min-w-0">
-          <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-white/40 mb-0.5">Supporting</p>
-          <h2 className="font-display text-xl sm:text-2xl md:text-3xl text-white uppercase leading-tight truncate">
-            {artist?.name || 'Blacklist Studios'}
+          <p className="font-script text-[14px] leading-none mb-1" style={{ color: 'var(--gold)' }}>Supporting</p>
+          <h2 className="font-display font-medium text-xl sm:text-2xl md:text-[1.85rem] leading-tight truncate tracking-[-0.02em]" style={{ color: 'var(--text)' }}>
+            {artist?.name || 'Beyond Legacy'}
           </h2>
         </div>
       </div>
-      <p className="text-white/50 text-xs sm:text-sm mb-5 sm:mb-6 max-w-xl leading-relaxed">
+      <p className="text-xs sm:text-sm mb-5 sm:mb-6 max-w-xl leading-relaxed" style={{ color: 'var(--text-muted)' }}>
         Choose how you would like to support. Your payment is handled securely and recorded to your account.
       </p>
 
       {!session && (
-        <div className="bg-gold/[0.07] border border-gold/25 p-3.5 sm:p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div
+          className="p-3.5 sm:p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          style={{ background: 'var(--gold-dim)', border: '1px solid var(--border)', borderRadius: 4 }}
+        >
           <div className="flex items-start gap-2.5">
-            <Shield size={15} className="text-gold flex-shrink-0 mt-0.5" />
-            <p className="text-white/65 text-xs sm:text-sm leading-relaxed">
+            <Shield size={15} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--gold)' }} />
+            <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
               Sign in is required before sending artist support. You can browse Support Gifts first.
             </p>
           </div>
-          <button onClick={() => signIn('google')} className="btn-gold text-[10px] sm:text-xs px-3 py-2 self-start sm:self-auto">Sign in with Google</button>
+          <button onClick={() => signIn('google')} className="btn-gold !min-h-[40px] !px-3.5 !py-2 text-xs self-start sm:self-auto">Sign in with Google</button>
         </div>
       )}
 
       {/* STEP 1: Choose a support route */}
       {step === 'type' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-          <button
-            type="button"
-            onClick={openSupportMarketplace}
-            className="group relative overflow-hidden border border-white/12 bg-gradient-to-br from-[#211d14] via-[#171717] to-[#111111] p-4 sm:p-5 text-left transition-all duration-300 hover:border-gold/75 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.28)] active:scale-[0.99]"
-          >
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-gold/10 group-hover:border-gold/25 transition-colors" />
-            <div className="relative flex items-start justify-between gap-3">
-              <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-lg border border-gold/35 bg-gold/10 text-gold flex items-center justify-center group-hover:bg-gold/15 transition-colors">
-                <GiftTypeIcon id="gift" size={24} />
+          {routes.map(route => (
+            <button
+              key={route.id}
+              type="button"
+              onClick={route.onClick}
+              className="gd-route group relative overflow-hidden text-left transition-all duration-300 active:scale-[0.99]"
+              style={{ border: '1px solid var(--border)', background: 'var(--bg-elev)', borderRadius: 4, padding: '1.1rem 1.25rem' }}
+            >
+              <div
+                aria-hidden="true"
+                className="gd-ring absolute -right-8 -top-8 h-28 w-28 rounded-full pointer-events-none transition-colors"
+                style={{ border: '1px solid var(--border)' }}
+              />
+              <div className="relative flex items-start justify-between gap-3">
+                <div
+                  className="h-11 w-11 sm:h-12 sm:w-12 flex items-center justify-center"
+                  style={{ border: '1px solid var(--border-strong)', background: 'var(--gold-dim)', color: 'var(--gold)', borderRadius: 3 }}
+                >
+                  <GiftTypeIcon id={route.iconId} size={24} />
+                </div>
+                <ArrowRight
+                  size={18}
+                  className="gd-arrow mt-1 transition-transform"
+                  style={{ color: 'var(--text-dim)' }}
+                />
               </div>
-              <ArrowRight size={18} className="text-white/35 group-hover:text-gold group-hover:translate-x-1 transition-all mt-1" />
-            </div>
-            <div className="relative mt-5">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-gold/80 mb-1">Marketplace</p>
-              <h3 className="font-display text-lg sm:text-xl uppercase tracking-wide text-white">Support Gifts</h3>
-              <p className="text-xs leading-relaxed text-white/50 mt-1.5">Browse virtual gifts and choose one for your next live presentation.</p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => pickGift(COMMISSARY)}
-            className="group relative overflow-hidden border border-white/12 bg-gradient-to-br from-[#151d19] via-[#151717] to-[#111111] p-4 sm:p-5 text-left transition-all duration-300 hover:border-emerald-400/70 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.28)] active:scale-[0.99]"
-          >
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-emerald-400/10 group-hover:border-emerald-400/25 transition-colors" />
-            <div className="relative flex items-start justify-between gap-3">
-              <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-lg border border-emerald-400/35 bg-emerald-400/10 text-emerald-300 flex items-center justify-center group-hover:bg-emerald-400/15 transition-colors">
-                <GiftTypeIcon id="commissary" size={24} />
+              <div className="relative mt-4">
+                <p className="font-script text-[14px] leading-none mb-1.5" style={{ color: 'var(--gold)' }}>{route.kicker}</p>
+                <h3 className="font-display font-medium text-lg sm:text-xl leading-tight tracking-[-0.015em]" style={{ color: 'var(--text)' }}>
+                  {route.title}
+                </h3>
+                <p className="text-xs leading-relaxed mt-1.5" style={{ color: 'var(--text-muted)' }}>{route.description}</p>
               </div>
-              <ArrowRight size={18} className="text-white/35 group-hover:text-emerald-300 group-hover:translate-x-1 transition-all mt-1" />
-            </div>
-            <div className="relative mt-5">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-emerald-300/80 mb-1">Artist support</p>
-              <h3 className="font-display text-lg sm:text-xl uppercase tracking-wide text-white">Artist Commissary</h3>
-              <p className="text-xs leading-relaxed text-white/50 mt-1.5">A spending account the artist can use directly for food, clothing, and other personal needs.</p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => pickGift(PTO_DAY)}
-            className="group relative overflow-hidden border border-white/12 bg-gradient-to-br from-[#181722] via-[#171717] to-[#111111] p-4 sm:p-5 text-left transition-all duration-300 hover:border-sky-300/70 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.28)] active:scale-[0.99]"
-          >
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-sky-300/10 group-hover:border-sky-300/25 transition-colors" />
-            <div className="relative flex items-start justify-between gap-3">
-              <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-lg border border-sky-300/35 bg-sky-300/10 text-sky-200 flex items-center justify-center group-hover:bg-sky-300/15 transition-colors">
-                <GiftTypeIcon id="pto" size={24} />
-              </div>
-              <ArrowRight size={18} className="text-white/35 group-hover:text-sky-200 group-hover:translate-x-1 transition-all mt-1" />
-            </div>
-            <div className="relative mt-5">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-sky-200/80 mb-1">Time off</p>
-              <h3 className="font-display text-lg sm:text-xl uppercase tracking-wide text-white">Purchase a PTO Day</h3>
-              <p className="text-xs leading-relaxed text-white/50 mt-1.5">Give the artist one paid day off. Minimum contribution: $250.</p>
-            </div>
-          </button>
-
-          <button
-            type="button"
-            onClick={openHomeChoices}
-            className="group relative overflow-hidden border border-white/12 bg-gradient-to-br from-[#211817] via-[#171717] to-[#111111] p-4 sm:p-5 text-left transition-all duration-300 hover:border-rose-300/70 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(0,0,0,0.28)] active:scale-[0.99]"
-          >
-            <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-rose-300/10 group-hover:border-rose-300/25 transition-colors" />
-            <div className="relative flex items-start justify-between gap-3">
-              <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-lg border border-rose-300/35 bg-rose-300/10 text-rose-200 flex items-center justify-center group-hover:bg-rose-300/15 transition-colors">
-                <GiftTypeIcon id="home3" size={24} />
-              </div>
-              <ArrowRight size={18} className="text-white/35 group-hover:text-rose-200 group-hover:translate-x-1 transition-all mt-1" />
-            </div>
-            <div className="relative mt-5">
-              <p className="text-[10px] uppercase tracking-[0.18em] text-rose-200/80 mb-1">A bigger gesture</p>
-              <h3 className="font-display text-lg sm:text-xl uppercase tracking-wide text-white">Send Artist Home</h3>
-              <p className="text-xs leading-relaxed text-white/50 mt-1.5">Give the artist the opportunity to go home for three or five days.</p>
-            </div>
-          </button>
+            </button>
+          ))}
         </div>
       )}
 
@@ -270,12 +278,17 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
       {step === 'home' && (
         <div>
           <div className="flex items-start gap-3 mb-5">
-            <div className="h-10 w-10 rounded-lg border border-rose-300/35 bg-rose-300/10 text-rose-200 flex items-center justify-center flex-shrink-0">
+            <div
+              className="h-10 w-10 flex items-center justify-center flex-shrink-0"
+              style={{ border: '1px solid var(--border-strong)', background: 'var(--gold-dim)', color: 'var(--gold)', borderRadius: 3 }}
+            >
               <GiftTypeIcon id="home3" size={21} />
             </div>
             <div>
-              <h3 className="font-display text-lg sm:text-xl text-white uppercase">Send Artist Home</h3>
-              <p className="text-white/50 text-xs sm:text-sm mt-1 leading-relaxed">Choose how long the artist can be home. Each amount is a minimum; a larger contribution is welcome.</p>
+              <h3 className="font-display font-medium text-lg sm:text-xl leading-tight" style={{ color: 'var(--text)' }}>Send Artist Home</h3>
+              <p className="text-xs sm:text-sm mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                Choose how long the artist can be home. Each amount is a minimum; a larger contribution is welcome.
+              </p>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -284,14 +297,19 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
                 key={option.id}
                 type="button"
                 onClick={() => pickGift(option)}
-                className="group border border-white/12 bg-white/[0.03] hover:border-rose-300/70 hover:bg-rose-300/[0.06] p-4 text-left transition-all active:scale-[0.99]"
+                className="gd-option group text-left transition-all active:scale-[0.99]"
+                style={{ border: '1px solid var(--border)', background: 'var(--bg-elev)', borderRadius: 4, padding: '1rem 1.1rem' }}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-display text-base sm:text-lg uppercase text-white">{option.id === 'home3' ? '3 Days Home' : '5 Days Home'}</span>
-                  <ArrowRight size={17} className="text-white/35 group-hover:text-rose-200 group-hover:translate-x-1 transition-all" />
+                  <span className="font-display font-medium text-base sm:text-lg" style={{ color: 'var(--text)' }}>
+                    {option.id === 'home3' ? '3 Days Home' : '5 Days Home'}
+                  </span>
+                  <ArrowRight size={17} className="gd-arrow transition-transform" style={{ color: 'var(--text-dim)' }} />
                 </div>
-                <p className="font-display text-xl sm:text-2xl text-rose-200 mt-3">{formatUSD(option.minimumUsd)} minimum</p>
-                <p className="text-white/45 text-xs mt-1">{option.description}</p>
+                <p className="font-display font-semibold text-xl sm:text-2xl mt-3" style={{ color: 'var(--gold)' }}>
+                  {formatUSD(option.minimumUsd)} minimum
+                </p>
+                <p className="text-xs mt-1 leading-relaxed" style={{ color: 'var(--text-muted)' }}>{option.description}</p>
               </button>
             ))}
           </div>
@@ -301,25 +319,42 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
       {/* STEP 2: Choose amount */}
       {step === 'amount' && giftType && (
         <div>
-          <div className="flex items-center gap-3 mb-4 text-gold">
-            <div className="h-10 w-10 rounded-lg border border-gold/30 bg-gold/10 flex items-center justify-center">
+          <div className="flex items-center gap-3 mb-4" style={{ color: 'var(--gold)' }}>
+            <div
+              className="h-10 w-10 flex items-center justify-center"
+              style={{ border: '1px solid var(--border-strong)', background: 'var(--gold-dim)', borderRadius: 3 }}
+            >
               <GiftTypeIcon id={giftType.id} size={21} />
             </div>
-            <span className="font-display text-base sm:text-lg uppercase">{giftType.name}</span>
+            <span className="font-display font-medium text-lg sm:text-xl leading-tight" style={{ color: 'var(--text)' }}>{giftType.name}</span>
           </div>
-          <p className="text-white/60 text-sm mb-2">Choose an amount in US dollars. You can send more than the required minimum.</p>
-          <p className="text-[11px] text-gold/80 mb-4">Minimum contribution: {formatUSD(minimumUsd)}</p>
+          <p className="text-sm mb-2 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            Choose an amount in US dollars. You can send more than the required minimum.
+          </p>
+          <p className="font-script text-[14px] mb-4" style={{ color: 'var(--gold)' }}>Minimum contribution: {formatUSD(minimumUsd)}</p>
           <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-4">
-            {giftType.defaultAmounts.map(a => (
-              <button key={a} onClick={() => pickAmount(a)}
-                className={`border-2 p-3 sm:p-4 font-display text-base sm:text-lg uppercase transition-all active:scale-95 ${amount === a ? 'border-gold bg-gold/20 text-gold' : 'border-white/10 hover:border-gold text-white'}`}>
-                <span className="block">{formatUSD(a)}</span>
-                <span className="block text-[10px] sm:text-xs text-white/45 normal-case tracking-normal mt-1">≈ {formatPHP(a * fxRate)}</span>
-              </button>
-            ))}
+            {giftType.defaultAmounts.map(a => {
+              const active = amount === a
+              return (
+                <button
+                  key={a}
+                  onClick={() => pickAmount(a)}
+                  className={`gd-amount ${active ? 'is-active' : ''} p-3 sm:p-4 text-left transition-all active:scale-[0.98]`}
+                  style={{
+                    border: `2px solid ${active ? 'var(--gold)' : 'var(--border)'}`,
+                    background: active ? 'var(--gold-dim)' : 'var(--bg-elev)',
+                    color: active ? 'var(--gold)' : 'var(--text)',
+                    borderRadius: 3,
+                  }}
+                >
+                  <span className="block font-display font-semibold text-base sm:text-lg leading-none">{formatUSD(a)}</span>
+                  <span className="block text-[11px] sm:text-xs mt-1.5" style={{ color: 'var(--text-muted)' }}>≈ {formatPHP(a * fxRate)}</span>
+                </button>
+              )
+            })}
           </div>
           <div className="flex gap-2 items-center">
-            <span className="text-white/50 text-lg">$</span>
+            <span className="text-lg" style={{ color: 'var(--text-muted)' }}>$</span>
             <input
               type="number"
               min={minimumUsd}
@@ -338,50 +373,69 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
               Next
             </button>
           </div>
-          <p className="text-[10px] text-white/35 mt-2">Live rate: $1 ≈ ₱{fxRate.toFixed(2)} · Your payment is processed in PHP.</p>
+          <p className="text-[11px] mt-2" style={{ color: 'var(--text-dim)' }}>
+            Live rate: $1 ≈ ₱{fxRate.toFixed(2)} · Your payment is processed in PHP.
+          </p>
         </div>
       )}
 
       {/* STEP 3: Confirm + payment methods + message + pay */}
       {step === 'confirm' && (
         <div className="space-y-4 sm:space-y-5">
-          <div className="bg-dark-light p-3 sm:p-4 border border-white/5">
+          <div
+            className="p-3.5 sm:p-4"
+            style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)', borderRadius: 4 }}
+          >
             <div className="flex justify-between items-center gap-3">
-              <span className="flex items-center gap-2 text-white/60 text-xs sm:text-sm">
+              <span className="flex items-center gap-2 text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
                 <GiftTypeIcon id={giftType.id} size={15} /> {giftType.name}
               </span>
-              <span className="font-display text-xl sm:text-2xl gold-text whitespace-nowrap">{formattedAmount()}</span>
+              <span className="font-display font-semibold text-xl sm:text-2xl whitespace-nowrap" style={{ color: 'var(--gold)' }}>{formattedAmount()}</span>
             </div>
-            {artist && <div className="text-xs text-white/40 mt-1 truncate">For: {artist.name}</div>}
+            {artist && <div className="text-xs mt-1.5 truncate" style={{ color: 'var(--text-dim)' }}>For: {artist.name}</div>}
           </div>
 
           <div>
-            <label className="text-xs uppercase tracking-widest text-white/60 mb-2 block">Payment Method</label>
+            <label className="text-[12.5px] font-semibold mb-2 block" style={{ color: 'var(--text-muted)' }}>Payment Method</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setPaymentMethod('instapay')}
-                className={`p-3 text-center transition-all border-2 ${paymentMethod === 'instapay' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
+                className={`gd-pay ${paymentMethod === 'instapay' ? 'is-active' : ''} p-3 text-center transition-all`}
+                style={{
+                  border: `2px solid ${paymentMethod === 'instapay' ? '#00D64F' : 'var(--border)'}`,
+                  background: paymentMethod === 'instapay' ? 'rgba(0, 214, 79, 0.10)' : 'transparent',
+                  color: paymentMethod === 'instapay' ? 'var(--text)' : 'var(--text-muted)',
+                  borderRadius: 3,
+                }}
               >
                 <div className="text-lg mb-0.5">📱</div>
-                <div className="text-[10px] sm:text-xs font-semibold tracking-wide">GCash / InstaPay QR</div>
-                <div className="text-[9px] mt-0.5 opacity-70">GCash · Banks · Scan QR</div>
+                <div className="text-[11px] sm:text-xs font-semibold tracking-wide">GCash / InstaPay QR</div>
+                <div className="text-[10px] mt-0.5 opacity-70">GCash · Banks · Scan QR</div>
               </button>
               <button
                 type="button"
                 onClick={() => setPaymentMethod('cashapp')}
-                className={`p-3 text-center transition-all border-2 ${paymentMethod === 'cashapp' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
+                className={`gd-pay ${paymentMethod === 'cashapp' ? 'is-active' : ''} p-3 text-center transition-all`}
+                style={{
+                  border: `2px solid ${paymentMethod === 'cashapp' ? '#00D64F' : 'var(--border)'}`,
+                  background: paymentMethod === 'cashapp' ? 'rgba(0, 214, 79, 0.10)' : 'transparent',
+                  color: paymentMethod === 'cashapp' ? 'var(--text)' : 'var(--text-muted)',
+                  borderRadius: 3,
+                }}
               >
                 <div className="text-lg mb-0.5">💵</div>
-                <div className="text-[10px] sm:text-xs font-semibold tracking-wide">Cash App</div>
-                <div className="text-[9px] mt-0.5 opacity-70">Scan QR · Open link</div>
+                <div className="text-[11px] sm:text-xs font-semibold tracking-wide">Cash App</div>
+                <div className="text-[10px] mt-0.5 opacity-70">Scan QR · Open link</div>
               </button>
             </div>
-            <p className="text-white/40 text-[11px] mt-2 leading-relaxed">Both options use a manual payment screenshot. PayMongo is temporarily unavailable.</p>
+            <p className="text-[11px] mt-2 leading-relaxed" style={{ color: 'var(--text-dim)' }}>
+              Both options use a manual payment screenshot. PayMongo is temporarily unavailable.
+            </p>
           </div>
 
           <div>
-            <label className="text-xs uppercase tracking-widest text-white/60 mb-2 block">Message (optional)</label>
+            <label className="text-[12.5px] font-semibold mb-2 block" style={{ color: 'var(--text-muted)' }}>Message (optional)</label>
             <textarea value={message} onChange={e => setMessage(e.target.value)} maxLength={200} rows={3}
               placeholder="Add a personal message..." className="form-input resize-none" />
           </div>
@@ -397,13 +451,37 @@ export default function GiftDonation({ artist = null, onBack, onClose }) {
             paymentMode={paymentMethod}
           />
 
-          <div className="flex items-center justify-center gap-3 sm:gap-4 text-white/30 text-[10px] sm:text-xs flex-wrap pt-1">
+          <div className="flex items-center justify-center gap-3 sm:gap-4 text-[10.5px] sm:text-xs flex-wrap pt-1" style={{ color: 'var(--text-dim)' }}>
             <span className="flex items-center gap-1"><Lock size={11} /> 256-bit SSL</span>
             <span className="flex items-center gap-1"><Shield size={11} /> BSP Regulated</span>
             <span className="flex items-center gap-1"><Heart size={11} /> Direct to Artists</span>
           </div>
         </div>
       )}
+
+      <style jsx>{`
+        .gd-route:hover,
+        .gd-option:hover {
+          border-color: var(--gold) !important;
+          transform: translateY(-2px);
+          box-shadow: var(--shadow);
+        }
+        .gd-route:hover .gd-arrow,
+        .gd-option:hover .gd-arrow {
+          color: var(--gold);
+          transform: translateX(3px);
+        }
+        .gd-route:hover .gd-ring {
+          border-color: rgb(var(--accent-rgb) / 0.28);
+        }
+        .gd-amount:not(.is-active):hover {
+          border-color: var(--gold) !important;
+        }
+        .gd-pay:not(.is-active):hover {
+          border-color: rgba(0, 214, 79, 0.55) !important;
+          color: var(--text) !important;
+        }
+      `}</style>
     </div>
   )
 }

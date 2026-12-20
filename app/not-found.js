@@ -1,13 +1,14 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import {
-  Terminal, MessageSquare, Send, Home, ArrowLeft, Wifi, Lock, Search, Compass,
+  Terminal, MessageSquare, Send, Home, ArrowLeft,
 } from 'lucide-react'
 
 /* =========================================================================
-   404 — CINEMATIC "LOST SIGNAL" DEV CHAT
-   Reuses the same secure-terminal vibe as the admin access screen.
+   404 — "The page isn't in the ledger" + Lost & Found desk chat.
+   Preserves the lost-signal dev chat behaviour in a warm editorial frame.
    ========================================================================= */
 
 const SCRIPT = [
@@ -19,9 +20,9 @@ const SCRIPT = [
 
 const QUICK_REPLIES = [
   { text: "Where am I?", reply: "You're in the void between routes. It's quiet back here. A little too quiet." },
-  { text: "Take me home.", reply: "Smart move. Home button's below — it'll drop you back on the main site." },
+  { text: "Take me home.", reply: "Smart move. Home button's right there — it'll drop you back on the main site." },
   { text: "Can you search for it?", reply: "I would, but I'm a terminal UI, not Google. Try the Music or Artists pages from home." },
-  { text: "I'm lost.", reply: "Happens to the best of us. Just hit that home button and you'll be fine. Gold's on me." },
+  { text: "I'm lost.", reply: "Happens to the best of us. Just hit that home button and you'll be fine. It's on me." },
 ]
 
 const CANNED_REPLIES = [
@@ -29,7 +30,7 @@ const CANNED_REPLIES = [
   "Logging this. Sam's gonna hear about it.",
   "You can keep typing, but I'm still just gonna tell you to go home.",
   "Beep boop. Page not found. Human not found either, apparently.",
-  "Alright, alright. Home button is the glowing gold one 👇",
+  "Alright, alright. Take the home button — the oxblood one below.",
 ]
 
 export default function NotFound() {
@@ -56,15 +57,15 @@ export default function NotFound() {
   useEffect(() => {
     let cancelled = false
     const bootLines = [
-      { delay: 150, text: '> routing request…', cls: 'text-white/40' },
-      { delay: 450, text: '> err: NO_ROUTE_MATCH (404)', cls: 'text-red-400/80' },
-      { delay: 850, text: '> opening emergency channel to dev…', cls: 'text-white/40' },
-      { delay: 1350, text: '> secure line established', cls: 'gold-text font-bold' },
+      { delay: 150, text: '> routing request…', cls: 'dim' },
+      { delay: 450, text: '> err: NO_ROUTE_MATCH (404)', cls: 'warn' },
+      { delay: 850, text: '> opening emergency channel to dev…', cls: 'dim' },
+      { delay: 1350, text: '> secure line established', cls: 'accent' },
     ]
     bootLines.forEach((b, i) => {
       setTimeout(() => {
         if (cancelled) return
-        setMessages(m => [...m, { who: 'system', text: b.text, className: b.cls }])
+        setMessages(m => [...m, { who: 'system', text: b.text, tone: b.cls }])
         if (i === bootLines.length - 1) {
           setTimeout(() => {
             if (cancelled) return
@@ -129,164 +130,228 @@ export default function NotFound() {
     else router.push('/')
   }
 
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto" style={{ background: '#050505' }}>
-      <div className="w-full max-w-2xl my-auto">
-        {/* Window chrome */}
-        <div className="flex items-center justify-between px-4 py-2 rounded-t-sm font-mono text-[10px] sm:text-xs uppercase tracking-widest"
-          style={{ background: '#0c0c0c', borderBottom: '1px solid #1a1a1a', color: '#6B6558' }}>
-          <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-red-500/70" />
-            <span className="inline-block w-2 h-2 rounded-full bg-yellow-500/70" />
-            <span className="inline-block w-2 h-2 rounded-full bg-green-500/70" />
-            <span className="ml-2 hidden sm:inline">dle-404-rescue.sh</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1"><Compass size={10} /> LOST SIGNAL</span>
-            <Lock size={10} />
-          </div>
-        </div>
+  const toneClass = {
+    dim: 'text-[var(--text-dim)]',
+    warn: 'text-[#B4533F] dark:text-[#E8927C]',
+    accent: 'text-[var(--gold)] font-semibold',
+  }
 
-        {/* Chat */}
-        <div id="notfound-chat-scroll"
-          className="px-3 sm:px-5 py-4 sm:py-6 overflow-y-auto"
-          style={{ background: 'linear-gradient(180deg, #0a0a0a 0%, #050505 100%)', maxHeight: '72vh' }}>
-          <div className="space-y-3">
-            {/* Giant 404 watermark behind everything? No — keep it minimal but add a corner label */}
-            <div className="flex justify-center mb-1">
-              <div className="font-display text-7xl sm:text-8xl font-black tracking-widest gold-text select-none opacity-90"
-                style={{ textShadow: '0 0 40px rgba(201,168,76,0.25)' }}>
-                404
-              </div>
-            </div>
-            <p className="text-center text-[10px] sm:text-xs uppercase tracking-[0.3em] mb-4" style={{ color: '#6B6558' }}>
-              Page Not Found
+  return (
+    <div className="w-full" style={{ background: 'var(--bg)' }}>
+      <section className="shell section-pad">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Editorial column */}
+          <div className="lg:col-span-5 lg:sticky lg:top-32">
+            <p className="kicker mb-3">A missing page</p>
+            <p
+              className="font-display font-semibold leading-[0.82] tracking-[-0.04em] select-none"
+              style={{ color: 'var(--gold)', fontSize: 'clamp(6.5rem, 19vw, 12.5rem)' }}
+              aria-hidden="true"
+            >
+              404
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl md:text-[2.9rem] font-medium leading-[1.08] mt-4 mb-4" style={{ color: 'var(--text)' }}>
+              This page isn&rsquo;t in the ledger.
+            </h1>
+            <p className="text-[15px] leading-relaxed max-w-md" style={{ color: 'var(--text-muted)' }}>
+              The link may be old, mistyped, or moved. Our developer is on the line if you want to ask around — or head straight back to familiar ground.
             </p>
 
-            {messages.map((m, i) => {
-              if (m.who === 'system') {
-                return (
-                  <div key={i} className={`font-mono text-[11px] sm:text-xs ${m.className || 'text-white/50'}`}>
-                    {m.text}
-                  </div>
-                )
-              }
-              if (m.who === 'dev') {
-                return (
-                  <div key={i} className="flex items-start gap-2.5">
-                    <div className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center gold-text"
-                      style={{ background: 'var(--gold-dim)', border: '1px solid var(--gold)' }}>
-                      <Terminal size={14} />
-                    </div>
-                    <div className="max-w-[78%]">
-                      <div className="text-[10px] uppercase tracking-widest font-semibold mb-1 gold-text">
-                        Sam · Developer
-                      </div>
-                      <div className="px-3.5 py-2.5 rounded-2xl rounded-tl-sm text-sm"
-                        style={{ background: '#141414', color: '#E8E3D5', border: '1px solid #1f1f1f' }}>
-                        {m.mono ? (
-                          <span className="font-mono text-xs" style={{ color: m.dim ? '#6B6558' : '#C9A84C' }}>{m.text}</span>
-                        ) : m.text}
-                      </div>
-                    </div>
-                  </div>
-                )
-              }
-              return (
-                <div key={i} className="flex items-start gap-2.5 justify-end">
-                  <div className="max-w-[78%]">
-                    <div className="text-[10px] uppercase tracking-widest font-semibold mb-1 text-right"
-                      style={{ color: '#6B6558' }}>
-                      You
-                    </div>
-                    <div className="px-3.5 py-2.5 rounded-2xl rounded-tr-sm text-sm text-dark"
-                      style={{ background: 'var(--gold)' }}>
-                      {m.text}
-                    </div>
-                  </div>
-                  <div className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center"
-                    style={{ background: '#1a1a1a', color: 'var(--gold)', border: '1px solid #2a2a2a' }}>
-                    <MessageSquare size={13} />
-                  </div>
-                </div>
-              )
-            })}
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <button onClick={goHome} className="btn-gold">
+                <Home size={16} /> Take me home
+              </button>
+              <button onClick={goBack} className="btn-outline">
+                <ArrowLeft size={16} /> Go back
+              </button>
+            </div>
 
-            {typing && (
-              <div className="flex items-start gap-2.5">
-                <div className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center gold-text"
-                  style={{ background: 'var(--gold-dim)', border: '1px solid var(--gold)' }}>
-                  <Terminal size={14} />
-                </div>
-                <div className="px-3.5 py-3 rounded-2xl rounded-tl-sm"
-                  style={{ background: '#141414', border: '1px solid #1f1f1f' }}>
-                  <span className="inline-flex gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/40 bounce-dot" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/40 bounce-dot" style={{ animationDelay: '150ms' }} />
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/40 bounce-dot" style={{ animationDelay: '300ms' }} />
-                  </span>
-                </div>
-              </div>
-            )}
+            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm" style={{ color: 'var(--text-muted)' }}>
+              <Link href="/artists" className="ed-link">Browse artists</Link>
+              <Link href="/music" className="ed-link">Hear the music</Link>
+              <Link href="/faq" className="ed-link">Read the FAQ</Link>
+            </div>
           </div>
 
-          {/* Quick replies */}
-          {booted && stage === 2 && availableReplies.length > 0 && !typing && (
-            <div className="mt-5 flex flex-wrap gap-2 justify-end">
-              {availableReplies.map((r, i) => (
-                <button key={i}
-                  onClick={() => handleQuickReply(r)}
-                  className="px-3 py-1.5 text-xs rounded-full transition-all hover:scale-[1.03]"
-                  style={{ background: 'transparent', color: 'var(--gold)', border: '1px solid var(--gold-dim)' }}>
-                  {r.text}
-                </button>
-              ))}
+          {/* Lost & found desk (dev chat) */}
+          <div className="lg:col-span-7 w-full">
+            <div
+              className="surface-card overflow-hidden"
+              style={{ borderRadius: 4 }}
+            >
+              {/* Desk header */}
+              <div
+                className="flex items-center justify-between gap-3 px-4 sm:px-5 py-3"
+                style={{ background: 'var(--bg-elev)', borderBottom: '1px solid var(--border)' }}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+                    style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}
+                  >
+                    <Terminal size={16} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-display text-[15px] leading-tight truncate" style={{ color: 'var(--text)' }}>
+                      Lost &amp; Found desk
+                    </p>
+                    <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
+                      Sam, developer — usually replies in a moment
+                    </p>
+                  </div>
+                </div>
+                <span
+                  className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full flex-shrink-0"
+                  style={{ background: 'var(--gold-dim)', color: 'var(--gold)' }}
+                >
+                  <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--gold)' }} />
+                  On the line
+                </span>
+              </div>
+
+              {/* Chat scroll area */}
+              <div
+                id="notfound-chat-scroll"
+                className="px-4 sm:px-6 py-5 overflow-y-auto"
+                style={{
+                  background: 'var(--bg-card)',
+                  maxHeight: '58vh',
+                  minHeight: 300,
+                  scrollbarWidth: 'thin',
+                }}
+              >
+                <div className="space-y-3.5">
+                  {messages.map((m, i) => {
+                    if (m.who === 'system') {
+                      return (
+                        <div key={i} className={`font-mono text-[11px] sm:text-xs ${toneClass[m.tone] || 'text-[var(--text-muted)]'}`}>
+                          {m.text}
+                        </div>
+                      )
+                    }
+                    if (m.who === 'dev') {
+                      return (
+                        <div key={i} className="flex items-start gap-2.5">
+                          <div
+                            className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center mt-5"
+                            style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border)' }}
+                          >
+                            <Terminal size={13} />
+                          </div>
+                          <div className="max-w-[85%] sm:max-w-[78%]">
+                            <div className="text-xs font-medium mb-1" style={{ color: 'var(--gold)' }}>
+                              Sam
+                            </div>
+                            <div
+                              className="px-3.5 py-2.5 rounded-[4px] rounded-tl-none text-[14px] leading-relaxed"
+                              style={{ background: 'var(--bg)', color: 'var(--text)', border: '1px solid var(--border)' }}
+                            >
+                              {m.mono ? (
+                                <span className="font-mono text-xs break-all" style={{ color: m.dim ? 'var(--text-muted)' : 'var(--text)' }}>{m.text}</span>
+                              ) : m.text}
+                            </div>
+                          </div>
+                        </div>
+                      )
+                    }
+                    return (
+                      <div key={i} className="flex items-start gap-2.5 justify-end">
+                        <div className="max-w-[85%] sm:max-w-[78%]">
+                          <div className="text-xs font-medium mb-1 text-right" style={{ color: 'var(--text-muted)' }}>
+                            You
+                          </div>
+                          <div
+                            className="px-3.5 py-2.5 rounded-[4px] rounded-tr-none text-[14px] leading-relaxed"
+                            style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}
+                          >
+                            {m.text}
+                          </div>
+                        </div>
+                        <div
+                          className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center mt-5"
+                          style={{ background: 'var(--bg-elev)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}
+                        >
+                          <MessageSquare size={13} />
+                        </div>
+                      </div>
+                    )
+                  })}
+
+                  {typing && (
+                    <div className="flex items-start gap-2.5">
+                      <div
+                        className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center mt-5"
+                        style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border)' }}
+                      >
+                        <Terminal size={13} />
+                      </div>
+                      <div
+                        className="px-3.5 py-3 rounded-[4px] rounded-tl-none"
+                        style={{ background: 'var(--bg)', border: '1px solid var(--border)' }}
+                      >
+                        <span className="inline-flex gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bounce-dot" style={{ background: 'var(--gold)' }} />
+                          <span className="w-1.5 h-1.5 rounded-full bounce-dot" style={{ background: 'var(--gold)', animationDelay: '150ms' }} />
+                          <span className="w-1.5 h-1.5 rounded-full bounce-dot" style={{ background: 'var(--gold)', animationDelay: '300ms' }} />
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Quick replies */}
+                {booted && stage === 2 && availableReplies.length > 0 && !typing && (
+                  <div className="mt-5 flex flex-wrap gap-2 justify-end">
+                    {availableReplies.map((r, i) => (
+                      <button key={i}
+                        onClick={() => handleQuickReply(r)}
+                        className="px-3.5 py-1.5 text-[13px] rounded-full transition-colors hover:!bg-[var(--gold)] hover:!text-[var(--on-accent)]"
+                        style={{ background: 'transparent', color: 'var(--gold)', border: '1px solid var(--gold)' }}>
+                        {r.text}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Free input */}
+                {booted && stage === 3 && !typing && (
+                  <form onSubmit={handleSend} className="mt-5 flex gap-2">
+                    <input
+                      type="text"
+                      value={inputValue}
+                      onChange={e => setInputValue(e.target.value)}
+                      placeholder="Say something…"
+                      aria-label="Message the developer"
+                      className="form-input !rounded-full !py-2.5 !min-h-[44px] flex-1"
+                      autoFocus
+                    />
+                    <button type="submit"
+                      aria-label="Send message"
+                      className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 transition-transform hover:scale-105 active:scale-95"
+                      style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}>
+                      <Send size={16} className="ml-0.5" />
+                    </button>
+                  </form>
+                )}
+              </div>
+
+              {/* Footer strip */}
+              <div
+                className="px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-xs"
+                style={{ background: 'var(--bg-elev)', borderTop: '1px solid var(--border)', color: 'var(--text-dim)' }}
+              >
+                <span>BEYOND LEGACY · Lost &amp; Found</span>
+                <span className="font-script text-[13px]" style={{ color: 'var(--text-muted)' }}>Every wrong turn leads somewhere.</span>
+              </div>
             </div>
-          )}
-
-          {/* Free input */}
-          {booted && stage === 3 && !typing && (
-            <form onSubmit={handleSend} className="mt-5 flex gap-2">
-              <input
-                type="text"
-                value={inputValue}
-                onChange={e => setInputValue(e.target.value)}
-                placeholder="Say something…"
-                className="flex-1 bg-black/60 px-3.5 py-2.5 text-sm rounded-full outline-none font-mono"
-                style={{ border: '1px solid #1f1f1f', color: '#E8E3D5' }}
-                autoFocus
-              />
-              <button type="submit"
-                className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-transform hover:scale-105 active:scale-95"
-                style={{ background: 'var(--gold)', color: '#0A0A0A' }}>
-                <Send size={15} className="ml-0.5" />
-              </button>
-            </form>
-          )}
+          </div>
         </div>
-
-        {/* Action bar */}
-        <div className="px-4 py-4 rounded-b-sm flex flex-col sm:flex-row gap-2.5"
-          style={{ background: '#0c0c0c', borderTop: '1px solid #1a1a1a' }}>
-          <button onClick={goHome}
-            className="flex-1 btn-gold py-2.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2">
-            <Home size={14} /> Take Me Home
-          </button>
-          <button onClick={goBack}
-            className="btn-dark px-5 py-2.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2">
-            <ArrowLeft size={14} /> Go Back
-          </button>
-        </div>
-
-        <p className="text-center text-[10px] font-mono mt-3 tracking-wider" style={{ color: '#3d3830' }}>
-          BLACKLIST STUDIOS · 404 · SIGNAL LOST · v1.0
-        </p>
-      </div>
+      </section>
 
       <style jsx>{`
         #notfound-chat-scroll::-webkit-scrollbar { width: 6px; }
         #notfound-chat-scroll::-webkit-scrollbar-track { background: transparent; }
-        #notfound-chat-scroll::-webkit-scrollbar-thumb { background: #1f1f1f; border-radius: 3px; }
+        #notfound-chat-scroll::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
         .bounce-dot {
           animation: bounce 1s infinite;
         }

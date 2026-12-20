@@ -1,5 +1,4 @@
 import './globals.css'
-import { Inter } from 'next/font/google'
 import dynamic from 'next/dynamic'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -29,17 +28,50 @@ const SpeedInsights = dynamic(
 // <link rel=preload> and the actual <video src=> always match.
 const DESKTOP_VIDEO_PRELOAD = heroVideoUrl('home-montage.mp4', { width: 1280, bitrateKbps: 1500 })
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
+const SITE_URL = process.env.NEXTAUTH_URL || 'https://beyondlegacy.com'
+const SITE_DESCRIPTION =
+  'BEYOND LEGACY is a warm, editorial music house for artists and their fans — stream music, discover the roster, and send digital gifts that support the vision.'
 
 export const metadata = {
-  title: 'Blacklist Studios',
-  description: 'Elite entertainment infrastructure for artists who choose to leave their mark. Stream music, support artists, and experience the vision.',
-  metadataBase: new URL(process.env.NEXTAUTH_URL || 'https://dle-entertainment.com'),
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'BEYOND LEGACY',
+    template: '%s | BEYOND LEGACY',
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: 'BEYOND LEGACY',
+  keywords: ['Beyond Legacy', 'BEYOND LEGACY', 'music', 'artists', 'entertainment', 'digital gifts', 'independent artists'],
+  authors: [{ name: 'Beyond Legacy' }],
+  creator: 'Beyond Legacy',
+  openGraph: {
+    type: 'website',
+    siteName: 'BEYOND LEGACY',
+    title: 'BEYOND LEGACY',
+    description: SITE_DESCRIPTION,
+    url: '/',
+    images: [
+      {
+        url: '/beyond-legacy/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'BEYOND LEGACY',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'BEYOND LEGACY',
+    description: SITE_DESCRIPTION,
+    images: ['/beyond-legacy/og-image.jpg'],
+  },
   icons: {
     icon: [
-      { url: '/bl/favicon-64.png', sizes: '64x64', type: 'image/png' },
+      { url: '/beyond-legacy/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/beyond-legacy/favicon-64.png', sizes: '64x64', type: 'image/png' },
     ],
-    apple: '/bl/apple-touch-icon.png',
+    apple: [
+      { url: '/beyond-legacy/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
   },
 }
 
@@ -47,20 +79,23 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0A0A0A',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F2EBDD' },
+    { media: '(prefers-color-scheme: dark)', color: '#15100D' },
+  ],
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full dark" suppressHydrationWarning>
+    <html lang="en" className="h-full light" suppressHydrationWarning>
       <head>
         {/* Runs BEFORE React hydrates — prevents flash of wrong theme */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 
-        {/* Solid black background PAINTED BEFORE ANY CSS LOADS to prevent the
-            "white flash" while stylesheets/scripts arrive. Hero is dark (#0A0A0A)
-            so showing black from the very first frame looks intentional. */}
-        <style dangerouslySetInnerHTML={{ __html: 'html,body{background-color:#0A0A0A!important}' }} />
+        {/* Background painted before CSS loads to prevent a flash; the brand
+            default is warm paper, and the inline theme script switches the
+            pre-paint colour to espresso when the saved theme is dark. */}
+        <style dangerouslySetInnerHTML={{ __html: 'html,body{background-color:#F2EBDD!important}html.dark,html.dark body,html[data-theme="dark"],html[data-theme="dark"] body{background-color:#15100D!important}' }} />
 
         {/* Performance hints: start TCP+TLS handshakes early so Google OAuth
             and third-party requests don't pay RTT cost on first click. */}
@@ -69,35 +104,24 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://accounts.google.com" />
 
         {/* Cloudinary CDN — preconnect so artist portraits / album covers / hero
-            video start their TLS handshake immediately on first visit. Without
-            this, new users pay a ~200-500ms connection penalty before the first
-            image byte can arrive, which is enough to cause flaky first-loads
-            when 48 portraits fire off at once. */}
+            video start their TLS handshake immediately on first visit. */}
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
 
-        {/* Preload the supplied full Blacklist Studio logo for the hero. */}
-        <link rel="preload" as="image" href="/bl/bl-logo-hero.webp" fetchPriority="high" />
+        {/* Official Beyond Legacy mark — the paper-theme (black) logo is the
+            default; the espresso-theme white mark loads alongside it. */}
+        <link rel="preload" as="image" href="/beyond-legacy/logo-black.webp" type="image/webp" fetchPriority="high" />
 
-        {/*
-          Preload the hero video POSTER image at high priority. The poster
-          paints instantly on first paint (before any video bytes arrive), so
-          users see the hero image immediately while the video buffers in the
-          background. Without this, you see a black rectangle until the video
-          starts.
-        */}
+        {/* Preload the hero video poster so it paints immediately while the
+            video buffers in the background. */}
         <link rel="preload" as="image" href="/uploads/images/home/video-poster.webp" fetchPriority="high" type="image/webp" />
 
-        {/*
-          Preload the first ~2s of the DESKTOP hero video. This kicks off the
-          HTTP request the moment HTML arrives, before JS parses, so the video
-          starts playing 200-500ms sooner. Mobile intentionally uses
-          preload=metadata (no link preload) to save mobile data plans.
-        */}
+        {/* Preload the first seconds of the desktop hero video; mobile uses
+            preload=metadata (no link preload) to save data. */}
         <link rel="preload" as="video" href={DESKTOP_VIDEO_PRELOAD} type="video/mp4" media="(min-width: 1024px)" />
       </head>
       <body
-        className={`${inter.className} flex flex-col`}
+        className="font-sans flex flex-col antialiased"
         style={{ minHeight: '100dvh', backgroundColor: 'var(--bg)', color: 'var(--text)' }}
       >
         <ThemeProvider>

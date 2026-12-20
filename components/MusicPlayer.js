@@ -360,13 +360,13 @@ export function groupByGenre(tracks, genres = []) {
       key = gid
       name = g.name
       cover = g.coverImage || coverOf(t)
-      artist = `${g.name} · BLS Roster`
+      artist = `${g.name} · Beyond Legacy Roster`
       isGenre = true
     } else {
       key = '__uncategorized__'
       name = 'Uncategorized'
       cover = coverOf(t)
-      artist = 'Blacklist Studios'
+      artist = 'Beyond Legacy'
       isGenre = false
     }
     if (!buckets.has(key)) {
@@ -411,7 +411,7 @@ export function groupByAlbum(tracks) {
       if (!map.has(key)) map.set(key, {
         name: key,
         cover: coverOf(t),
-        artist: t.artistName || 'Blacklist Studios',
+        artist: t.artistName || 'Beyond Legacy',
         tracks: [],
         year: t.createdAt ? new Date(t.createdAt).getFullYear() : null,
       })
@@ -453,11 +453,14 @@ function TrackArtwork({ track, size = 'md' }) {
   const src = track ? coverOf(track, 'thumb') : DEFAULT_TRACK_COVER
   const isDefault = src === DEFAULT_TRACK_COVER
   return (
-    <div className={`${sizes[size]} flex-shrink-0 bg-dark-light overflow-hidden`}>
+    <div
+      className={`${sizes[size]} flex-shrink-0 overflow-hidden sleeve`}
+      style={{ background: isDefault ? '#1E1713' : 'var(--bg-elev)', border: '1px solid var(--border)' }}
+    >
       <SmartImage
         src={src}
         alt=""
-        className={`w-full h-full ${isDefault ? 'object-contain p-2 opacity-70' : 'object-cover'}`}
+        className={`w-full h-full ${isDefault ? 'object-contain p-2 opacity-90' : 'mono-art object-cover'}`}
         width={96}
         height={96}
         fallback={DEFAULT_TRACK_COVER}
@@ -480,7 +483,8 @@ function RowDownloadButton({ track }) {
           e.stopPropagation()
           signIn('google', { callbackUrl: window.location.pathname })
         }}
-        className="text-white/20 hover:text-gold p-2 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+        className="p-2 flex-shrink-0 opacity-70 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity"
+        style={{ color: 'var(--text-dim)' }}
         title="Sign in to download"
       >
         <LockIcon size={14} />
@@ -497,7 +501,8 @@ function RowDownloadButton({ track }) {
         e.stopPropagation()
         logDownload(track)
       }}
-      className="text-white/40 hover:text-gold p-2 flex-shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+      className="p-2 flex-shrink-0 opacity-70 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity hover:opacity-100"
+      style={{ color: 'var(--text-muted)' }}
       title="Download"
     >
       <DownloadIcon size={14} />
@@ -517,35 +522,52 @@ export function TrackRow({ track, index, onPlay, showAlbum = false, showIndex = 
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={handleClick}
-      className={`group w-full flex items-center gap-3 px-2 sm:px-3 py-2 cursor-pointer transition-colors rounded ${
-        isCurrent ? 'text-gold' : 'text-white/70 hover:text-white hover:bg-white/5'
-      }`}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleClick() }
+      }}
+      className="group w-full flex items-center gap-3 px-2 sm:px-3 py-2.5 cursor-pointer transition-colors rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+      style={isCurrent
+        ? { color: 'var(--gold)', background: 'var(--gold-dim)' }
+        : { color: 'var(--text-muted)' }}
     >
       {showIndex && (
         <div className="w-6 text-center flex-shrink-0">
           {isCurrent && playing ? (
             <span className="inline-flex items-end gap-0.5 h-4 justify-center">
-              <span className="w-0.5 bg-gold inline-block animate-[eq_0.8s_ease-in-out_infinite]" style={{height:'40%'}} />
-              <span className="w-0.5 bg-gold inline-block animate-[eq_0.8s_ease-in-out_infinite]" style={{height:'80%',animationDelay:'0.15s'}} />
-              <span className="w-0.5 bg-gold inline-block animate-[eq_0.8s_ease-in-out_infinite]" style={{height:'60%',animationDelay:'0.3s'}} />
+              <span className="w-0.5 inline-block animate-[eq_0.8s_ease-in-out_infinite]" style={{ height: '40%', background: 'var(--gold)' }} />
+              <span className="w-0.5 inline-block animate-[eq_0.8s_ease-in-out_infinite]" style={{ height: '80%', animationDelay: '0.15s', background: 'var(--gold)' }} />
+              <span className="w-0.5 inline-block animate-[eq_0.8s_ease-in-out_infinite]" style={{ height: '60%', animationDelay: '0.3s', background: 'var(--gold)' }} />
             </span>
           ) : (
             <>
-              <span className={`text-[11px] sm:text-xs font-mono group-hover:hidden ${isCurrent ? 'text-gold' : 'text-white/40'}`}>
+              <span
+                className="text-[11px] sm:text-xs font-mono group-hover:hidden"
+                style={{ color: isCurrent ? 'var(--gold)' : 'var(--text-dim)' }}
+              >
                 {String((index ?? 0) + 1).padStart(2, '0')}
               </span>
-              <span className="hidden group-hover:inline-block text-white text-xs">▶</span>
+              <span className="hidden group-hover:inline-block text-xs" style={{ color: 'var(--gold)' }}>▶</span>
             </>
           )}
         </div>
       )}
       <TrackArtwork track={track} size="sm" />
       <div className="flex-1 min-w-0">
-        <p className={`text-sm truncate font-medium ${isCurrent ? 'text-gold' : 'text-white'}`}>{track.title}</p>
-        <p className={`text-[11px] sm:text-xs truncate ${isCurrent ? 'text-gold/70' : 'text-white/40'}`}>
-          {track.artistName || 'Blacklist Studios'}
-          {showAlbum && track.album ? <span className="text-white/30"> · {track.album}</span> : null}
+        <p
+          className="text-sm truncate font-medium"
+          style={{ color: isCurrent ? 'var(--gold)' : 'var(--text)' }}
+        >
+          {track.title}
+        </p>
+        <p
+          className="text-[11px] sm:text-xs truncate"
+          style={{ color: isCurrent ? 'var(--gold)' : 'var(--text-muted)', opacity: isCurrent ? 0.85 : 1 }}
+        >
+          {track.artistName || 'Beyond Legacy'}
+          {showAlbum && track.album ? <span style={{ color: 'var(--text-dim)' }}> · {track.album}</span> : null}
         </p>
       </div>
       <RowDownloadButton track={track} />
@@ -563,25 +585,35 @@ export function AlbumCard({ album, onClick }) {
   const isDefault = cardCover === DEFAULT_TRACK_COVER
   return (
     <button
+      type="button"
       onClick={() => onClick && onClick(album)}
-      className="w-40 sm:w-44 md:w-48 text-left group bg-dark-card hover:bg-white/10 p-3 rounded-md transition-all duration-200 active:scale-[0.97]"
+      className="w-full min-w-0 text-left group outline-none focus-visible:ring-2 focus-visible:ring-gold/60 rounded-b-[4px] active:scale-[0.98] transition-transform"
     >
-      <div className="relative w-full aspect-square bg-dark-light overflow-hidden shadow-lg mb-3">
+      <div
+        className="relative w-full aspect-square overflow-hidden sleeve mb-3"
+        style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}
+      >
         <SmartImage
           src={cardCover}
           alt=""
-          className={`w-full h-full ${isDefault ? 'object-contain p-6 opacity-70' : 'object-cover group-hover:scale-105 transition-transform duration-300'}`}
+          className={`w-full h-full ${isDefault ? 'object-contain p-6 bg-[#1E1713]' : 'mono-art object-cover group-hover:scale-[1.04] transition-transform duration-500'}`}
           width={400}
           height={400}
           fallback={DEFAULT_TRACK_COVER}
         />
-        <div className="absolute bottom-2 right-2 w-11 h-11 rounded-full bg-gold text-dark flex items-center justify-center shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
-          <PlayIcon size={18} className="ml-0.5" />
-        </div>
+        <span
+          className="absolute bottom-2.5 right-2.5 w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-100 sm:opacity-0 sm:translate-y-1 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-200"
+          style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}
+          aria-hidden="true"
+        >
+          <PlayIcon size={16} className="ml-0.5" />
+        </span>
       </div>
-      <p className="text-sm sm:text-base text-white font-semibold truncate">{album.name}</p>
-      <p className="text-[11px] sm:text-xs text-white/50 truncate mt-0.5">
-        {album.year ? `${album.year} • ` : ''}{album.artist || 'Blacklist Studios'}
+      <p className="font-display text-[1.02rem] sm:text-[1.15rem] leading-tight truncate" style={{ color: 'var(--text)' }}>
+        {album.name}
+      </p>
+      <p className="text-[11.5px] sm:text-xs truncate mt-1" style={{ color: 'var(--text-muted)' }}>
+        {album.year ? `${album.year} · ` : ''}{album.artist || 'Beyond Legacy'}
       </p>
     </button>
   )
@@ -590,108 +622,110 @@ export function AlbumCard({ album, onClick }) {
 // Big hero for album detail view (Spotify-style gradient header)
 export function AlbumHero({ album, onPlay, onShufflePlay, isPlayingThisAlbum }) {
   const { shuffle } = usePlayer()
-  // Use hero-sized (800px) optimized URL for the big cover; use a smaller (400px)
-  // version for the blurred BG to avoid downloading the original multi-MB file
-  // just for a backdrop.
+  // Use hero-sized (800px) optimized URL for the big cover; keep the fallback
+  // logo on its own dark plate so it reads in both themes.
   const hasCover = album.cover && album.cover !== DEFAULT_TRACK_COVER
   const heroCover = hasCover ? heroUrl(album.cover) : DEFAULT_TRACK_COVER
-  const blurCover = hasCover ? cardUrl(album.cover) : ''
   const isDefault = !hasCover
+  const coverClass = isDefault
+    ? 'w-full h-full object-contain p-6 sm:p-8 opacity-90 bg-[#1E1713]'
+    : 'w-full h-full mono-art object-cover'
   return (
-    <div className="relative w-full">
+    <div className="relative w-full overflow-hidden" style={{ background: 'var(--bg-elev)', borderBottom: '1px solid var(--border)' }}>
+      {/* Warm atmosphere behind the album header */}
       <div
-        className="absolute inset-0 opacity-60"
-        style={
-          hasCover
-            ? { background: `linear-gradient(to bottom, rgba(20,20,20,0) 0%, #0f0f0f 100%), url(${blurCover}) center/cover no-repeat`, filter: 'blur(20px)', transform: 'scale(1.2)' }
-            : { background: 'linear-gradient(to bottom, #C9A84C 0%, #0f0f0f 100%)' }
-        }
         aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 85% at 12% 0%, rgb(var(--accent-rgb) / 0.14), transparent 68%), radial-gradient(ellipse 40% 70% at 95% 100%, rgb(var(--accent-rgb) / 0.07), transparent 70%)',
+        }}
       />
+
       {/* MOBILE: centered column (below sm breakpoint) */}
-      <div className="relative w-full sm:hidden px-4 pt-6 pb-4 bg-gradient-to-b from-transparent via-dark-card/60 to-dark-card">
+      <div className="relative w-full sm:hidden px-5 pt-8 pb-6">
         <div className="flex flex-col items-center justify-center w-full">
-          <div className="w-44 h-44 bg-dark-light shadow-2xl overflow-hidden mx-auto">
-            <img
-              src={heroCover}
-              alt=""
-              className={`w-full h-full shadow-2xl ${isDefault ? 'object-contain p-6 opacity-80' : 'object-cover'}`}
-              decoding="async"
-              width={400}
-              height={400}
-            />
+          <div
+            className="w-48 h-48 overflow-hidden sleeve mx-auto"
+            style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}
+          >
+            <img src={heroCover} alt="" className={coverClass} decoding="async" width={400} height={400} />
           </div>
-          <div className="w-full text-center mt-5">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-white/80 mb-1">
+          <div className="w-full text-center mt-6">
+            <p className="kicker mb-2">
               {album.isSingles ? 'Collection' : album.isGenre ? 'Genre' : 'Album'}
             </p>
-            <h1 className="font-display text-3xl font-black text-white leading-none break-words">
+            <h1 className="font-display font-medium text-[2.1rem] leading-[1.02] break-words tracking-[-0.025em]" style={{ color: 'var(--text)' }}>
               {album.name}
             </h1>
-            <p className="text-white/70 text-xs mt-2">
-              <span className="font-semibold text-white">{album.artist}</span>
-              {album.year ? <span className="text-white/50"> • {album.year}</span> : null}
-              <span className="text-white/50"> • {album.tracks.length} song{album.tracks.length !== 1 ? 's' : ''}</span>
+            <p className="text-[13px] mt-2.5" style={{ color: 'var(--text-muted)' }}>
+              <span style={{ color: 'var(--text)', fontWeight: 600 }}>{album.artist}</span>
+              {album.year ? <span> · {album.year}</span> : null}
+              <span> · {album.tracks.length} song{album.tracks.length !== 1 ? 's' : ''}</span>
             </p>
           </div>
         </div>
       </div>
 
       {/* DESKTOP: left-aligned row (sm and up) */}
-      <div className="hidden sm:block relative sm:pt-0 px-4 sm:px-6 md:px-8 pb-4 bg-gradient-to-b from-transparent via-dark-card/60 to-dark-card">
+      <div className="hidden sm:block relative px-6 md:px-8 pt-10 pb-6">
         <div className="flex flex-row items-end gap-7 max-w-5xl mx-auto">
-          <div className="w-48 h-48 md:w-56 md:h-56 flex-shrink-0 bg-dark-light shadow-2xl overflow-hidden">
-            <img
-              src={heroCover}
-              alt=""
-              className={`w-full h-full shadow-2xl ${isDefault ? 'object-contain p-8 opacity-80' : 'object-cover'}`}
-              decoding="async"
-              width={500}
-              height={500}
-            />
+          <div
+            className="w-48 h-48 md:w-60 md:h-60 flex-shrink-0 overflow-hidden sleeve"
+            style={{ border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}
+          >
+            <img src={heroCover} alt="" className={coverClass} decoding="async" width={500} height={500} />
           </div>
           <div className="flex-1 min-w-0 text-left pb-2">
-            <p className="text-xs font-bold uppercase tracking-widest text-white/80 mb-2">
+            <p className="kicker mb-2.5">
               {album.isSingles ? 'Collection' : album.isGenre ? 'Genre' : 'Album'}
             </p>
-            <h1 className="font-display text-4xl md:text-6xl font-black text-white leading-none mb-4 break-words">
+            <h1
+              className="font-display font-medium leading-[0.98] break-words tracking-[-0.03em] mb-4"
+              style={{ color: 'var(--text)', fontSize: 'clamp(2.6rem, 5vw, 4.4rem)' }}
+            >
               {album.name}
             </h1>
-            <p className="text-white/70 text-sm">
-              <span className="font-semibold text-white">{album.artist}</span>
-              {album.year ? <span className="text-white/50"> • {album.year}</span> : null}
-              <span className="text-white/50"> • {album.tracks.length} song{album.tracks.length !== 1 ? 's' : ''}</span>
+            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+              <span style={{ color: 'var(--text)', fontWeight: 600 }}>{album.artist}</span>
+              {album.year ? <span> · {album.year}</span> : null}
+              <span> · {album.tracks.length} song{album.tracks.length !== 1 ? 's' : ''}</span>
             </p>
           </div>
         </div>
       </div>
 
-      {/* Play button row */}
-      <div className="relative flex items-center gap-4 px-4 sm:px-6 md:px-8 pb-5 pt-1 bg-dark-card w-full">
-        <div className="max-w-5xl mx-auto w-full flex items-center gap-4">
+      {/* Play controls */}
+      <div className="relative w-full px-4 sm:px-6 md:px-8 pb-6 sm:pb-8">
+        <div className="max-w-5xl mx-auto flex items-center gap-3">
           <button
+            type="button"
             onClick={onPlay}
-            className="w-14 h-14 rounded-full bg-gold hover:bg-[#E6C76A] text-dark flex items-center justify-center shadow-[0_0_24px_rgba(201,168,76,0.4)] hover:scale-105 active:scale-95 transition-transform flex-shrink-0"
+            className="h-[52px] w-[52px] rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-transform flex-shrink-0"
+            style={{ background: 'var(--gold)', color: 'var(--on-accent)', boxShadow: 'var(--shadow)' }}
             aria-label="Play album"
             title={isPlayingThisAlbum ? 'Pause' : 'Play in order'}
           >
-            {isPlayingThisAlbum ? <PauseIcon size={22} /> : <PlayIcon size={22} className="ml-0.5" />}
+            {isPlayingThisAlbum ? <PauseIcon size={20} /> : <PlayIcon size={20} className="ml-0.5" />}
           </button>
           <button
+            type="button"
             onClick={onShufflePlay}
-            className={`p-2 flex-shrink-0 rounded-full transition-all active:scale-90 ${
-              shuffle && isPlayingThisAlbum
-                ? 'text-gold bg-gold/15'
-                : 'text-white/60 hover:text-gold'
-            }`}
+            className="p-2.5 flex-shrink-0 rounded-full transition-all active:scale-90"
+            style={shuffle && isPlayingThisAlbum
+              ? { color: 'var(--gold)', background: 'var(--gold-dim)' }
+              : { color: 'var(--text-muted)' }}
             aria-label="Shuffle play"
             title="Shuffle play"
           >
-            <ShuffleIcon size={22} />
+            <ShuffleIcon size={21} />
             {shuffle && isPlayingThisAlbum && (
-              <span className="block w-1 h-1 rounded-full bg-gold mx-auto mt-0.5" />
+              <span className="block w-1 h-1 rounded-full mx-auto mt-1" style={{ background: 'var(--gold)' }} />
             )}
           </button>
+          <span className="ml-1 text-[12.5px] hidden sm:inline" style={{ color: 'var(--text-muted)' }}>
+            {isPlayingThisAlbum ? 'Now playing this collection' : 'Play in order or shuffle the set'}
+          </span>
         </div>
       </div>
     </div>
@@ -707,9 +741,18 @@ export function MiniPlayer() {
   const pct = duration ? (progress / duration) * 100 : 0
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-[#141414] border-t border-white/10 z-40 safe-bottom">
+    <div
+      className="fixed bottom-0 left-0 right-0 z-40 safe-bottom backdrop-blur-md"
+      style={{
+        background: 'color-mix(in srgb, var(--bg-card) 94%, transparent)',
+        borderTop: '1px solid var(--border)',
+        boxShadow: '0 -16px 40px -24px rgba(0,0,0,0.45)',
+      }}
+    >
       <div className="max-w-7xl mx-auto">
-        <div className="h-0.5 bg-white/10 relative cursor-pointer"
+        <div
+          className="h-1 relative cursor-pointer"
+          style={{ background: 'var(--border)' }}
           onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect()
             const x = e.clientX - rect.left
@@ -717,15 +760,23 @@ export function MiniPlayer() {
             if (!isNaN(t)) seek(t)
           }}
         >
-          <div className="h-full bg-gold group-hover:bg-[#E6C76A] transition-colors" style={{ width: `${pct}%` }} />
+          <div className="h-full transition-colors" style={{ width: `${pct}%`, background: 'var(--gold)' }} />
         </div>
         <div className="flex items-center gap-2 sm:gap-3 h-16 sm:h-20 px-2 sm:px-4">
-          <button onClick={() => setFullScreen(true)} className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 hover:bg-white/5 rounded p-1 text-left active:scale-[0.98]">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 bg-dark-light overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setFullScreen(true)}
+            className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 rounded-[2px] p-1.5 text-left active:scale-[0.98] transition-colors"
+            aria-label="Open now playing"
+          >
+            <div
+              className="w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 overflow-hidden sleeve"
+              style={{ background: '#1E1713', border: '1px solid var(--border)' }}
+            >
               <img
                 src={coverOf(current, 'thumb')}
                 alt=""
-                className="w-full h-full object-cover"
+                className={`w-full h-full object-cover ${(current.coverImage || current.effectiveCover || current.genreCover) ? 'mono-art' : 'object-contain p-1.5'}`}
                 loading="lazy"
                 decoding="async"
                 width={96}
@@ -733,18 +784,28 @@ export function MiniPlayer() {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-white text-xs sm:text-sm font-medium truncate">{current.title}</p>
-              <p className="text-white/50 text-[10px] sm:text-xs truncate">{current.artistName || 'Blacklist Studios'}</p>
+              <p className="font-display text-[0.95rem] sm:text-base truncate leading-tight" style={{ color: 'var(--text)' }}>
+                {current.title}
+              </p>
+              <p className="text-[11px] sm:text-xs truncate mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                {current.artistName || 'Beyond Legacy'}
+              </p>
             </div>
           </button>
-          <div className="flex items-center gap-1 sm:gap-2">
-            <button onClick={prev} className="text-white/70 hover:text-white p-2 active:scale-90" aria-label="Previous">
+          <div className="flex items-center gap-0.5 sm:gap-1.5">
+            <button onClick={prev} className="p-2 active:scale-90 transition-transform" style={{ color: 'var(--text-muted)' }} aria-label="Previous">
               <PrevIcon size={18} />
             </button>
-            <button onClick={togglePlay} className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow-lg">
+            <button
+              type="button"
+              onClick={togglePlay}
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
+              style={{ background: 'var(--gold)', color: 'var(--on-accent)', boxShadow: 'var(--shadow)' }}
+              aria-label={playing ? 'Pause' : 'Play'}
+            >
               {playing ? <PauseIcon size={16} /> : <PlayIcon size={16} className="ml-0.5" />}
             </button>
-            <button onClick={next} className="text-white/70 hover:text-white p-2 active:scale-90" aria-label="Next">
+            <button onClick={next} className="p-2 active:scale-90 transition-transform" style={{ color: 'var(--text-muted)' }} aria-label="Next">
               <NextIcon size={18} />
             </button>
           </div>
@@ -764,34 +825,38 @@ export function FullScreenPlayer({ onClose }) {
   const hasFullCover = !!(current.coverImage || current.effectiveCover || current.genreCover)
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col overflow-hidden safe-top safe-bottom"
+    <div
+      className="theme-deep fixed inset-0 z-50 flex flex-col overflow-hidden safe-top safe-bottom"
       style={{
         background: hasFullCover
-          ? 'linear-gradient(to bottom, rgba(60,45,15,0.95) 0%, #1a1208 40%, #0a0a0a 100%)'
-          : 'linear-gradient(to bottom, #2a220e 0%, #0a0a0a 100%)'
+          ? 'linear-gradient(to bottom, #2A1F18 0%, #1A130F 42%, #0E0A08 100%)'
+          : 'linear-gradient(to bottom, #231A14 0%, #0E0A08 100%)',
       }}
     >
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3">
-        <button onClick={onClose} className="text-white/80 hover:text-white p-2 active:scale-90" aria-label="Close">
+        <button onClick={onClose} className="p-2 active:scale-90 transition-transform" style={{ color: 'var(--text-muted)' }} aria-label="Close">
           <ChevronDownIcon size={26} />
         </button>
         <div className="text-center px-2 min-w-0 flex-1">
-          <p className="text-[10px] uppercase tracking-widest text-white/60 font-semibold">Playing from album</p>
-          <p className="text-white text-xs sm:text-sm font-semibold truncate">{current.album || 'Blacklist Studios'}</p>
+          <p className="font-script text-[15px] leading-none" style={{ color: 'var(--gold)' }}>Playing from</p>
+          <p className="text-xs sm:text-sm font-medium truncate mt-1" style={{ color: 'var(--text)' }}>{current.album || 'Beyond Legacy'}</p>
         </div>
-        <button className="text-white/80 hover:text-white p-2 active:scale-90" aria-label="More">
+        <button className="p-2 active:scale-90" style={{ color: 'var(--text-dim)' }} aria-label="More">
           <DotsIcon size={22} />
         </button>
       </div>
 
       {/* Cover */}
       <div className="flex-1 flex items-center justify-center px-6 sm:px-10 py-4 min-h-0">
-        <div className={`w-full max-w-sm aspect-square shadow-2xl overflow-hidden transition-transform duration-300 ${playing ? '' : 'scale-95 opacity-95'}`}>
+        <div
+          className={`w-full max-w-[20rem] aspect-square overflow-hidden sleeve transition-transform duration-300 ${playing ? '' : 'scale-95 opacity-95'}`}
+          style={{ border: '1px solid var(--border)', boxShadow: '0 30px 70px -22px rgba(0,0,0,0.75)' }}
+        >
           <img
             src={fullCover}
             alt=""
-            className={`w-full h-full ${fullCover === DEFAULT_TRACK_COVER ? 'object-contain p-8 opacity-80 bg-dark-light' : 'object-cover'}`}
+            className={`w-full h-full ${fullCover === DEFAULT_TRACK_COVER ? 'object-contain p-8 bg-[#1E1713]' : 'mono-art object-cover'}`}
             decoding="async"
             width={600}
             height={600}
@@ -803,13 +868,15 @@ export function FullScreenPlayer({ onClose }) {
       <div className="px-6 sm:px-10 pb-6 w-full max-w-xl mx-auto">
         <div className="flex items-start justify-between gap-4 mb-5">
           <div className="min-w-0 flex-1">
-            <h2 className="text-white text-2xl sm:text-3xl font-bold truncate">{current.title}</h2>
-            <p className="text-gold text-sm sm:text-base font-semibold truncate mt-1">
-              {current.artistName || 'Blacklist Studios'}
+            <h2 className="font-display font-medium text-2xl sm:text-3xl truncate leading-tight" style={{ color: 'var(--text)' }}>
+              {current.title}
+            </h2>
+            <p className="font-script text-base sm:text-lg truncate mt-1" style={{ color: 'var(--gold)' }}>
+              {current.artistName || 'Beyond Legacy'}
             </p>
           </div>
-          <button className="text-white/60 hover:text-gold p-2 active:scale-90 flex-shrink-0" aria-label="Like">
-            <HeartIcon size={24} />
+          <button className="p-2 active:scale-90 flex-shrink-0" style={{ color: 'var(--text-muted)' }} aria-label="Like">
+            <HeartIcon size={23} />
           </button>
         </div>
 
@@ -819,11 +886,12 @@ export function FullScreenPlayer({ onClose }) {
             type="range" min={0} max={duration || 0} value={progress}
             onChange={e => seek(parseFloat(e.target.value))}
             className="w-full fs-slider"
+            aria-label="Seek"
             style={{
-              background: `linear-gradient(to right, #fff ${pct}%, rgba(255,255,255,0.25) ${pct}%)`
+              background: `linear-gradient(to right, rgb(var(--accent-rgb)) ${pct}%, rgba(244,235,220,0.22) ${pct}%)`
             }}
           />
-          <div className="flex justify-between text-[10px] sm:text-xs text-white/60 mt-1.5 font-mono">
+          <div className="flex justify-between text-[11px] sm:text-xs mt-1.5 font-mono" style={{ color: 'var(--text-muted)' }}>
             <span>{fmtTime(progress)}</span>
             <span>{fmtTime(duration)}</span>
           </div>
@@ -833,34 +901,37 @@ export function FullScreenPlayer({ onClose }) {
         <div className="flex items-center justify-between">
           <button
             onClick={toggleShuffle}
-            className={`p-2 rounded-full transition-colors active:scale-90 ${
-              shuffle ? 'text-gold' : 'text-white/60 hover:text-white'
-            }`}
+            className="p-2 rounded-full transition-colors active:scale-90"
+            style={{ color: shuffle ? 'var(--gold)' : 'var(--text-muted)' }}
             aria-label="Toggle shuffle"
             title={shuffle ? 'Shuffle on' : 'Shuffle off'}
           >
             <ShuffleIcon size={20} />
-            {shuffle && <span className="block w-1 h-1 rounded-full bg-gold mx-auto mt-0.5" />}
+            {shuffle && <span className="block w-1 h-1 rounded-full mx-auto mt-1" style={{ background: 'var(--gold)' }} />}
           </button>
-          <button onClick={prev} className="text-white hover:scale-105 active:scale-90 transition-transform p-2" aria-label="Previous">
-            <PrevIcon size={32} />
+          <button onClick={prev} className="p-2 active:scale-90 transition-transform" style={{ color: 'var(--text)' }} aria-label="Previous">
+            <PrevIcon size={30} />
           </button>
-          <button onClick={togglePlay} className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold text-dark flex items-center justify-center shadow-[0_0_30px_rgba(201,168,76,0.4)] hover:scale-105 active:scale-95 transition-transform" aria-label="Play/Pause">
-            {playing ? <PauseIcon size={28} /> : <PlayIcon size={28} className="ml-1" />}
+          <button
+            onClick={togglePlay}
+            className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
+            style={{ background: 'var(--gold)', color: 'var(--on-accent)', boxShadow: '0 12px 34px -10px rgb(var(--accent-rgb) / 0.55)' }}
+            aria-label="Play/Pause"
+          >
+            {playing ? <PauseIcon size={26} /> : <PlayIcon size={26} className="ml-1" />}
           </button>
-          <button onClick={next} className="text-white hover:scale-105 active:scale-90 transition-transform p-2" aria-label="Next">
-            <NextIcon size={32} />
+          <button onClick={next} className="p-2 active:scale-90 transition-transform" style={{ color: 'var(--text)' }} aria-label="Next">
+            <NextIcon size={30} />
           </button>
           <button
             onClick={toggleRepeat}
-            className={`p-2 rounded-full transition-colors active:scale-90 relative ${
-              repeat !== 'off' ? 'text-gold' : 'text-white/60 hover:text-white'
-            }`}
+            className="p-2 rounded-full transition-colors active:scale-90 relative"
+            style={{ color: repeat !== 'off' ? 'var(--gold)' : 'var(--text-muted)' }}
             aria-label={`Repeat: ${repeat}`}
             title={`Repeat: ${repeat === 'off' ? 'off' : repeat === 'all' ? 'all' : 'one'}`}
           >
             {repeat === 'one' ? <RepeatOneIcon size={20} /> : <RepeatIcon size={20} />}
-            {repeat !== 'off' && <span className="block w-1 h-1 rounded-full bg-gold mx-auto mt-0.5" />}
+            {repeat !== 'off' && <span className="block w-1 h-1 rounded-full mx-auto mt-1" style={{ background: 'var(--gold)' }} />}
           </button>
         </div>
       </div>
@@ -881,17 +952,18 @@ export function FullScreenPlayer({ onClose }) {
         .fs-slider::-webkit-slider-thumb {
           -webkit-appearance: none;
           appearance: none;
-          width: 12px; height: 12px;
+          width: 14px; height: 14px;
           border-radius: 50%;
-          background: #fff;
+          background: rgb(var(--accent-rgb));
+          border: 2px solid #17110E;
           cursor: pointer;
         }
         .fs-slider::-moz-range-thumb {
-          width: 12px; height: 12px;
+          width: 14px; height: 14px;
           border-radius: 50%;
-          background: #fff;
+          background: rgb(var(--accent-rgb));
+          border: 2px solid #17110E;
           cursor: pointer;
-          border: none;
         }
       `}</style>
     </div>

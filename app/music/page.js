@@ -122,197 +122,238 @@ export default function MusicPage() {
   }
 
   return (
-    <div className="min-h-screen bg-dark pb-20 cinematic-dark">
+    <div className="relative min-h-screen" style={{ background: 'var(--bg)' }}>
       {/* ======= BROWSE ALL ALBUMS ======= */}
       {!activeAlbum && (
-        <div className="pt-20 md:pt-28 pb-6 px-3 sm:px-6 max-w-7xl mx-auto">
-          <div className="mb-6 md:mb-8">
-            <p className="text-gold text-xs uppercase tracking-[0.4em] mb-2">Discography</p>
-            <h1 className="font-display font-bold text-white text-4xl md:text-6xl uppercase leading-none mb-3">
-              Our <span className="gold-text">Music</span>
-            </h1>
-            <p className="text-white/50 text-sm md:text-base">
-              Pick a genre to explore — tap any card or song to play.
-            </p>
-          </div>
-
-          {/* Search */}
-          <div className="relative mb-4 md:mb-5 max-w-md">
-            <Search size={17} className="absolute pointer-events-none text-white/40" style={{ left: 14, top: '50%', transform: 'translateY(-50%)' }} />
-            <input
-              type="text"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder="Search songs, artists, albums..."
-              className="form-input w-full"
-              style={{ paddingLeft: 44 }}
-            />
-          </div>
-
-          {/* Genre filter pills */}
-          {visibleGenres.length > 0 && (
-            <div className="mb-6 md:mb-8 -mx-3 px-3 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
-              <div className="flex gap-2 min-w-max pb-1">
-                <button
-                  onClick={() => setActiveGenre('all')}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 text-[11px] sm:text-xs uppercase tracking-widest font-semibold rounded-full transition-all whitespace-nowrap ${
-                    activeGenre === 'all'
-                      ? 'bg-gold text-dark shadow-[0_0_12px_rgba(201,168,76,0.4)]'
-                      : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white border border-white/10'
-                  }`}
+        <div className="relative">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[380px]"
+            style={{ background: 'radial-gradient(ellipse 60% 70% at 80% 0%, rgb(var(--accent-rgb) / 0.09), transparent 70%)' }}
+          />
+          <div className="shell relative z-10 pt-10 sm:pt-14 lg:pt-16 pb-10">
+            {/* Editorial heading */}
+            <div
+              className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end pb-8 mb-8 md:mb-10"
+              style={{ borderBottom: '1px solid var(--border)' }}
+            >
+              <div className="lg:col-span-7">
+                <p className="kicker mb-3">The catalogue</p>
+                <h1
+                  className="font-display font-medium tracking-[-0.03em]"
+                  style={{ color: 'var(--text)', fontSize: 'clamp(2.6rem, 7.2vw, 5.8rem)', lineHeight: 0.95 }}
                 >
-                  <Disc3 size={13} /> All
-                </button>
-                {visibleGenres.map(g => (
-                  <button
-                    key={g._id}
-                    onClick={() => setActiveGenre(activeGenre === g._id ? 'all' : g._id)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 text-[11px] sm:text-xs uppercase tracking-widest font-semibold rounded-full transition-all whitespace-nowrap ${
-                      activeGenre === g._id
-                        ? 'bg-gold text-dark shadow-[0_0_12px_rgba(201,168,76,0.4)]'
-                        : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white border border-white/10'
-                    }`}
-                    style={
-                      activeGenre === g._id && g.color
-                        ? { background: g.color, color: '#0A0A0A' }
-                        : {}
-                    }
-                  >
-                    {g.name}
-                    {typeof g.trackCount === 'number' && g.trackCount > 0 && (
-                      <span
-                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                          activeGenre === g._id ? 'bg-black/20 text-dark' : 'bg-white/10 text-white/50'
-                        }`}
-                      >
-                        {g.trackCount}
-                      </span>
-                    )}
-                  </button>
-                ))}
+                  Our music
+                </h1>
               </div>
-            </div>
-          )}
-
-          {/* Active genre header */}
-          {currentGenreName && (
-            <div className="mb-5 flex items-center gap-3">
-              <div
-                className="px-3 py-1 rounded-full text-[10px] uppercase tracking-widest font-bold"
-                style={{ background: 'rgba(201,168,76,0.15)', color: '#E6C76A', border: '1px solid rgba(201,168,76,0.3)' }}
-              >
-                {currentGenreName}
-              </div>
-              <button
-                onClick={() => setActiveGenre('all')}
-                className="text-white/40 hover:text-white text-xs flex items-center gap-1"
-              >
-                <ArrowLeft size={12} /> Clear filter
-              </button>
-            </div>
-          )}
-
-          {/* Sign-in banner for downloads */}
-          {!session && (
-            <div className="mb-6 bg-gold/10 border border-gold/30 p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3 rounded">
-              <p className="text-gold/90 text-xs sm:text-sm flex items-center gap-2 text-center sm:text-left">
-                <Lock size={14} className="flex-shrink-0" />
-                <span>Streaming is free for everyone — <strong>sign in with Google</strong> to download tracks.</span>
-              </p>
-              <button
-                onClick={() => signIn('google', { callbackUrl: '/music' })}
-                className="btn-gold text-xs whitespace-nowrap"
-              >
-                Sign in to download
-              </button>
-            </div>
-          )}
-
-          {loading ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
-              {Array.from({length: 8}).map((_, i) => (
-                <div key={i} className="w-40 sm:w-44 md:w-48 animate-pulse">
-                  <div className="w-full aspect-square bg-dark-card mb-3" />
-                  <div className="h-3 bg-dark-card w-3/4 mb-2" />
-                  <div className="h-2 bg-dark-card w-1/2" />
-                </div>
-              ))}
-            </div>
-          ) : tracks.length === 0 ? (
-            <div className="text-center text-white/40 py-24 font-display text-lg uppercase tracking-widest">
-              Music coming soon
-            </div>
-          ) : filteredAlbums.length === 0 ? (
-            <div className="text-center py-16">
-              <p className="text-white/40 font-display text-lg uppercase tracking-widest mb-2">
-                {currentGenreName ? `No tracks in ${currentGenreName} yet` : 'No results'}
-              </p>
-              <button
-                onClick={() => { setQuery(''); setActiveGenre('all') }}
-                className="text-gold text-sm hover:underline"
-              >
-                Clear filters
-              </button>
-            </div>
-          ) : (
-            <>
-              {activeGenre === 'all' && (
-                <p className="text-white/50 text-xs uppercase tracking-widest mb-4">
-                  {filteredAlbums.length} genre{filteredAlbums.length !== 1 ? 's' : ''} · tap a card to play all tracks in that genre
+              <div className="lg:col-span-5">
+                <p className="text-[15px] leading-relaxed max-w-xl" style={{ color: 'var(--text-muted)' }}>
+                  Pick a genre to explore — open any sleeve or song to play. Streaming is free; sign in with Google when you want to download.
                 </p>
+              </div>
+            </div>
+
+            {/* Search + genre pills */}
+            <div className="flex flex-col lg:flex-row gap-4 lg:items-center mb-7 md:mb-9">
+              <div className="relative w-full max-w-md flex-shrink-0">
+                <Search size={17} className="absolute pointer-events-none" style={{ left: 15, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                  placeholder="Search songs, artists, albums…"
+                  aria-label="Search music"
+                  className="form-input w-full"
+                  style={{ paddingLeft: 44 }}
+                />
+              </div>
+              {visibleGenres.length > 0 && (
+                <div className="min-w-0 lg:flex-1 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+                  <div className="flex gap-2 min-w-max pb-1 lg:justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setActiveGenre('all')}
+                      aria-pressed={activeGenre === 'all'}
+                      className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-medium rounded-full transition-colors whitespace-nowrap ${activeGenre === 'all' ? '' : 'hover:text-gold'}`}
+                      style={activeGenre === 'all'
+                        ? { background: 'var(--gold)', color: 'var(--on-accent)', border: '1px solid var(--gold)' }
+                        : { background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border-strong)' }}
+                    >
+                      <Disc3 size={14} /> All
+                    </button>
+                    {visibleGenres.map(g => {
+                      const active = activeGenre === g._id
+                      return (
+                        <button
+                          key={g._id}
+                          type="button"
+                          onClick={() => setActiveGenre(activeGenre === g._id ? 'all' : g._id)}
+                          aria-pressed={active}
+                          className={`inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-medium rounded-full transition-colors whitespace-nowrap ${active ? '' : 'hover:text-gold'}`}
+                          style={active
+                            ? { background: 'var(--gold)', color: 'var(--on-accent)', border: '1px solid var(--gold)' }
+                            : { background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border-strong)' }}
+                        >
+                          {g.name}
+                          {typeof g.trackCount === 'number' && g.trackCount > 0 && (
+                            <span
+                              className="text-[10px] font-semibold px-1.5 py-0.5 rounded-full"
+                              style={active
+                                ? { background: 'rgb(var(--on-accent-rgb) / 0.16)', color: 'var(--on-accent)' }
+                                : { background: 'var(--gold-dim)', color: 'var(--gold)' }}
+                            >
+                              {g.trackCount}
+                            </span>
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
               )}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6 justify-items-start">
-                {filteredAlbums.map(album => (
-                  <AlbumCard
-                    key={album.name + (album.isGenre ? '-g' : '-a')}
-                    album={album}
-                    onClick={(a) => setActiveAlbum(a)}
-                  />
+            </div>
+
+            {/* Active genre header */}
+            {currentGenreName && (
+              <div className="mb-6 flex items-center gap-3 flex-wrap">
+                <span
+                  className="px-3.5 py-1.5 rounded-full text-[12.5px] font-medium"
+                  style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border-strong)' }}
+                >
+                  {currentGenreName}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveGenre('all')}
+                  className="text-xs flex items-center gap-1.5 transition-colors hover:text-gold"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <ArrowLeft size={13} /> Clear filter
+                </button>
+              </div>
+            )}
+
+            {/* Sign-in banner for downloads */}
+            {!session && (
+              <div
+                className="mb-8 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderLeft: '3px solid var(--gold)', borderRadius: 3 }}
+              >
+                <p className="text-[13.5px] sm:text-sm flex items-start sm:items-center gap-2.5 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                  <Lock size={15} className="flex-shrink-0 mt-0.5 sm:mt-0" style={{ color: 'var(--gold)' }} />
+                  <span>Streaming is free for everyone — <strong style={{ color: 'var(--text)', fontWeight: 600 }}>sign in with Google</strong> to download tracks.</span>
+                </p>
+                <button
+                  type="button"
+                  onClick={() => signIn('google', { callbackUrl: '/music' })}
+                  className="btn-gold text-[13px] whitespace-nowrap flex-shrink-0"
+                >
+                  Sign in to download
+                </button>
+              </div>
+            )}
+
+            {loading ? (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10">
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <div key={i} className="w-full animate-pulse">
+                    <div className="w-full aspect-square sleeve mb-3" style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }} />
+                    <div className="h-4 rounded-sm w-3/4 mb-2" style={{ background: 'var(--bg-elev)' }} />
+                    <div className="h-3 rounded-sm w-1/2" style={{ background: 'var(--bg-elev)' }} />
+                  </div>
                 ))}
               </div>
-            </>
-          )}
+            ) : tracks.length === 0 ? (
+              <div className="surface-card px-8 py-16 sm:py-20 text-center">
+                <p className="font-display text-2xl sm:text-3xl" style={{ color: 'var(--text)' }}>Music coming soon</p>
+                <p className="text-sm mt-2 max-w-md mx-auto" style={{ color: 'var(--text-muted)' }}>
+                  New releases from the roster are on the way. Check back soon for the first drops.
+                </p>
+              </div>
+            ) : filteredAlbums.length === 0 ? (
+              <div className="surface-card p-10 sm:p-14 text-center">
+                <p className="font-display text-2xl sm:text-3xl" style={{ color: 'var(--text)' }}>
+                  {currentGenreName ? `No tracks in ${currentGenreName} yet` : 'No results'}
+                </p>
+                <p className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>
+                  Try another title or artist, or clear the filters to browse the full catalogue.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => { setQuery(''); setActiveGenre('all') }}
+                  className="btn-outline mt-6"
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <>
+                <p className="font-script text-base mb-6" style={{ color: 'var(--text-muted)' }}>
+                  {activeGenre === 'all'
+                    ? `${filteredAlbums.length} genre${filteredAlbums.length !== 1 ? 's' : ''} — open a sleeve to play every track in that genre`
+                    : `${filteredAlbums.length} collection${filteredAlbums.length !== 1 ? 's' : ''} in ${currentGenreName || 'this genre'}`}
+                </p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10">
+                  {filteredAlbums.map(album => (
+                    <AlbumCard
+                      key={album.name + (album.isGenre ? '-g' : '-a')}
+                      album={album}
+                      onClick={(a) => setActiveAlbum(a)}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
         </div>
       )}
 
       {/* ======= ALBUM DETAIL VIEW ======= */}
       {activeAlbum && (
-        <div className="min-h-screen pt-16 sm:pt-0">
+        <div className="min-h-screen pt-4 sm:pt-0">
           <AlbumHero album={activeAlbum} onPlay={() => handlePlayAlbum(activeAlbum)} onShufflePlay={() => handleShufflePlayAlbum(activeAlbum)} isPlayingThisAlbum={isPlayingThisAlbum} />
 
           {/* Back button + tracklist */}
-          <div className="bg-dark-card/50 px-0">
-            <div className="max-w-5xl mx-auto px-3 sm:px-6 py-4">
-              <button
-                onClick={() => setActiveAlbum(null)}
-                className="text-white/60 hover:text-white flex items-center gap-2 text-sm mb-4 p-2 -ml-2 active:scale-95 transition-transform"
-              >
-                <ArrowLeft size={18} />
-                Back to all music
-              </button>
+          <div className="w-full" style={{ background: 'var(--bg)' }}>
+            <div className="shell py-6 sm:py-9">
+              <div className="max-w-5xl mx-auto">
+                <button
+                  type="button"
+                  onClick={() => setActiveAlbum(null)}
+                  className="flex items-center gap-2 text-sm mb-5 p-2 -ml-2 active:scale-95 transition-all hover:text-gold"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <ArrowLeft size={17} />
+                  Back to all music
+                </button>
 
-              {/* Table header (desktop only) */}
-              <div className="hidden sm:grid grid-cols-[32px_1fr_auto] gap-3 px-3 pb-2 border-b border-white/10 text-[11px] uppercase tracking-widest text-white/40">
-                <span className="text-right">#</span>
-                <span>Title</span>
-                <span>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </span>
+                {/* Table header (desktop only) */}
+                <div
+                  className="hidden sm:grid grid-cols-[32px_1fr_auto] gap-3 px-3 pb-3 text-[11px] tracking-[0.14em] uppercase"
+                  style={{ borderBottom: '1px solid var(--border-strong)', color: 'var(--text-dim)' }}
+                >
+                  <span className="text-right">#</span>
+                  <span>Title</span>
+                  <span aria-label="Duration">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                </div>
+
+                <div>
+                  {activeAlbum.tracks.map((t, i) => (
+                    <div key={t._id} style={{ borderBottom: '1px solid var(--border)' }}>
+                      <TrackRow
+                        track={t}
+                        index={i}
+                        onPlay={handlePlayTrackInAlbum}
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                {/* End spacer */}
+                <div className="h-24" />
               </div>
-
-              <div className="divide-y divide-white/5 -mx-1 sm:mx-0">
-                {activeAlbum.tracks.map((t, i) => (
-                  <TrackRow
-                    key={t._id}
-                    track={t}
-                    index={i}
-                    onPlay={handlePlayTrackInAlbum}
-                  />
-                ))}
-              </div>
-
-              {/* End spacer */}
-              <div className="h-24" />
             </div>
           </div>
         </div>

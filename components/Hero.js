@@ -14,7 +14,7 @@ function SignInBlackPill() {
   return (
     <Btn
       {...props}
-      className="inline-flex items-center justify-center px-5 sm:px-7 py-2 bg-gold text-black font-semibold uppercase tracking-widest text-xs hover:bg-[#E6C76A] transition-all min-h-[40px]"
+      className="inline-flex items-center justify-center px-5 sm:px-7 py-2 bg-gold text-ink font-semibold uppercase tracking-widest text-xs hover:bg-gold/85 transition-all min-h-[40px]"
     >
       {label}
     </Btn>
@@ -28,7 +28,7 @@ function Hero() {
       <nav className="absolute top-0 left-0 right-0 z-30 safe-top">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] sm:h-[80px] flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <img src="/dlelogo/dle-logo-sm.png" alt="DLE" className="h-9 sm:h-11 w-auto" />
+            <img src="/beyond-legacy/logo-sm-white.webp" alt="Beyond Legacy" className="h-9 sm:h-11 w-auto" />
           </Link>
           <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {[
@@ -53,23 +53,23 @@ function Hero() {
         </div>
       </nav>
 
-      {/* ============= DARK HERO with centered gold VISION ============= */}
+      {/* ============= DARK HERO with centered VISION ============= */}
       <div
         className="relative w-full flex items-center justify-center"
         style={{
           minHeight: '100svh',
           paddingTop: '90px',
           background:
-            'radial-gradient(ellipse at center, #1a1408 0%, #0a0804 55%, #000 100%)',
+            'radial-gradient(ellipse at center, #141414 0%, #050505 55%, #000 100%)',
         }}
       >
-        {/* Ambient gold glow */}
+        {/* Ambient white glow */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 50% 48%, rgba(201,168,76,0.18) 0%, transparent 55%)',
+              'radial-gradient(circle at 50% 48%, rgba(255,255,255,0.10) 0%, transparent 55%)',
           }}
         />
         {/* Subtle noise */}
@@ -85,11 +85,11 @@ function Hero() {
         <div className="relative z-10 max-w-4xl mx-auto px-6 py-16 sm:py-20 text-center">
           <div className="flex justify-center mb-6 sm:mb-8">
             <img
-              src="/dlelogo/dle-logo-sm.png"
-              alt="DLE Entertainment"
+              src="/beyond-legacy/logo-sm-white.webp"
+              alt="Beyond Legacy"
               className="h-24 sm:h-32 md:h-40 w-auto object-contain"
               style={{
-                filter: 'drop-shadow(0 8px 24px rgba(201,168,76,0.25))',
+                filter: 'drop-shadow(0 8px 24px rgba(255,255,255,0.18))',
               }}
             />
           </div>
@@ -100,7 +100,7 @@ function Hero() {
           </h1>
           <p className="text-white/65 text-sm sm:text-base md:text-lg mt-6 sm:mt-8 max-w-xl mx-auto leading-relaxed">
             Elite infrastructure for artists who choose to
-            <br className="hidden sm:block" /> Do Life Electric.
+            <br className="hidden sm:block" /> Beyond Legacy.
           </p>
           <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <a
@@ -111,7 +111,7 @@ function Hero() {
             </a>
             <Link
               href="/about"
-              className="btn-outline border-gold text-gold hover:bg-gold hover:text-black min-w-[220px] text-xs sm:text-sm"
+              className="btn-outline border-gold text-gold hover:bg-gold hover:text-ink min-w-[220px] text-xs sm:text-sm"
             >
               OUR STORY
             </Link>

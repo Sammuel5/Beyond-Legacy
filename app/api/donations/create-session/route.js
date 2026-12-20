@@ -104,7 +104,7 @@ export async function POST(req) {
 
     // 3. Resolve the recipient artist/group for every support gift so
     // Admin → Gifts can show exactly who the support is for.
-    let artistName = product ? 'Blacklist Studios' : 'Blacklist Studios (General)'
+    let artistName = product ? 'Beyond Legacy' : 'Beyond Legacy (General)'
     let artistObjId = null
     if (artistId) {
       try {
@@ -165,7 +165,7 @@ export async function POST(req) {
     //   6. NEXTAUTH_URL          (fallback — but IGNORED in production if it points
     //                             to localhost, because PayMongo won't redirect to
     //                             localhost from a live checkout page)
-    //   7. Hardcoded safety net: https://dle-entertainment.com
+    //   7. Hardcoded safety net: https://beyondlegacy.com
     //
     // If we end up with a localhost/127.0.0.1 URL in production, PayMongo silently
     // discards the redirect and shows the static "Payment Received" page with no
@@ -183,7 +183,7 @@ export async function POST(req) {
         ? `${reqProto}://${reqHost}`
         : null,
       !isProdEnv ? process.env.NEXTAUTH_URL : null,
-      'https://dle-entertainment.com',
+      'https://beyondlegacy.com',
     ].filter(Boolean)
 
     // Pick the first candidate that looks like a valid HTTPS URL (and isn't localhost in prod)
@@ -195,7 +195,7 @@ export async function POST(req) {
         if (isProdEnv && (u.hostname === 'localhost' || u.hostname === '127.0.0.1')) return false
         return true
       } catch { return false }
-    }) || 'https://dle-entertainment.com'
+    }) || 'https://beyondlegacy.com'
 
     // Ensure origin doesn't have trailing slash
     const cleanOrigin = origin.replace(/\/+$/, '')

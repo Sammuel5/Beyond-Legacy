@@ -9,7 +9,7 @@ import { GIFT_TYPES } from '@/lib/paymongo-config'
  * The thank-you VIDEO fills the entire viewport edge-to-edge (like a movie
  * trailer), audio plays on arrival (mute toggle available), and the
  * "Continue to Site" button sits at the bottom. If every candidate video
- * fails to load, a cinematic gold typographic "Thank You" card fills the
+ * fails to load, a cinematic monochrome typographic "Thank You" card fills the
  * screen instead (no mascot / no bunny).
  *
  * Props:
@@ -53,12 +53,12 @@ export default function ThankYouModal({
   const mode = preferVideo && activeVideoUrl && !allVideosFailed ? 'video' : 'text'
 
   const tierLabel = {
-    high:  '✨ Gold Supporter',
+    high:  '✦ Signature Supporter',
     mid:   '⭐ Star Fan',
     low:   '🎁 Gift Received',
-    group: '💛 Thank You',
+    group: '🤍 Thank You',
   }[tier] || '🎁 Gift Received'
-  const displayName = artist?.name || 'Blacklist Studios'
+  const displayName = artist?.name || 'Beyond Legacy'
   const giftEmoji = GIFT_TYPES[giftType]?.emoji || '🎁'
   const giftLabel = GIFT_TYPES[giftType]?.label || 'Support Gift'
 
@@ -225,9 +225,9 @@ export default function ThankYouModal({
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center"
+      className="theme-deep fixed inset-0 z-[9999] flex items-center justify-center"
       style={{
-        background: '#000',
+        background: '#0E0A08',
         opacity: mounted ? 1 : 0,
         transition: 'opacity 0.4s ease',
       }}
@@ -265,19 +265,19 @@ export default function ThankYouModal({
       {/* Top gradient for close-button legibility */}
       <div aria-hidden="true" style={{
         position: 'absolute', top: 0, left: 0, right: 0, height: 'max(120px, 20vh)',
-        background: 'linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%)',
+        background: 'linear-gradient(180deg, rgba(8,5,4,0.8) 0%, rgba(8,5,4,0) 100%)',
         pointerEvents: 'none',
       }} />
       {/* Bottom gradient for CTA legibility */}
       <div aria-hidden="true" style={{
         position: 'absolute', bottom: 0, left: 0, right: 0, height: 'max(220px, 35vh)',
-        background: 'linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0) 100%)',
+        background: 'linear-gradient(0deg, rgba(8,5,4,0.94) 0%, rgba(8,5,4,0.58) 50%, rgba(8,5,4,0) 100%)',
         pointerEvents: 'none',
       }} />
-      {/* Subtle gold vignette glow */}
+      {/* Subtle warm brass vignette glow */}
       <div aria-hidden="true" style={{
         position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: 'radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.08) 0%, rgba(0,0,0,0) 60%)',
+        background: 'radial-gradient(ellipse at 50% 40%, rgba(233,188,126,0.06) 0%, rgba(0,0,0,0) 60%)',
       }} />
 
       {/* Close button */}
@@ -291,9 +291,9 @@ export default function ThankYouModal({
           zIndex: 5,
           width: 48, height: 48, borderRadius: '50%',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          background: 'rgba(0,0,0,0.55)',
-          border: '1px solid rgba(201,168,76,0.45)',
-          color: '#C9A84C', cursor: 'pointer',
+          background: 'rgba(20,14,11,0.62)',
+          border: '1px solid rgba(244,235,220,0.34)',
+          color: '#F7EEE0', cursor: 'pointer',
           backdropFilter: 'blur(6px)',
           WebkitBackdropFilter: 'blur(6px)',
           opacity: mounted ? 1 : 0, transition: 'opacity 0.4s ease 0.3s',
@@ -314,9 +314,9 @@ export default function ThankYouModal({
             zIndex: 5,
             width: 48, height: 48, borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: 'rgba(0,0,0,0.55)',
-            border: '1px solid rgba(201,168,76,0.45)',
-            color: '#C9A84C', cursor: 'pointer',
+            background: 'rgba(20,14,11,0.62)',
+            border: '1px solid rgba(244,235,220,0.34)',
+            color: '#F7EEE0', cursor: 'pointer',
             backdropFilter: 'blur(6px)',
             WebkitBackdropFilter: 'blur(6px)',
           }}
@@ -336,10 +336,11 @@ export default function ThankYouModal({
             zIndex: 5,
             padding: '0.55rem 1rem',
             borderRadius: 999,
-            background: 'rgba(201,168,76,0.2)',
-            border: '1px solid rgba(201,168,76,0.6)',
-            color: '#f5d98a',
-            fontSize: 12, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase',
+            background: 'rgba(20,14,11,0.58)',
+            border: '1px solid rgba(233,188,126,0.55)',
+            color: '#F7EEE0',
+            fontFamily: 'var(--font-sans), sans-serif',
+            fontSize: 13, fontWeight: 500, letterSpacing: '0.01em', textTransform: 'none',
             cursor: 'pointer',
             animation: 'thankyou-pulse-hint 1.4s ease-in-out infinite',
             backdropFilter: 'blur(6px)',
@@ -364,17 +365,19 @@ export default function ThankYouModal({
         {mode === 'video' && (
           <div style={{
             display: 'inline-block',
-            padding: '0.35rem 1rem',
-            border: '1px solid rgba(201,168,76,0.5)',
-            background: 'rgba(0,0,0,0.45)',
+            padding: '0.4rem 1.1rem',
+            border: '1px solid rgba(233,188,126,0.5)',
+            background: 'rgba(14,10,8,0.55)',
+            borderRadius: 2,
             backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)',
             marginBottom: '0.25rem',
           }}>
             <div style={{
-              fontFamily: 'var(--font-display), Oswald, sans-serif',
-              fontSize: 'clamp(10px, 2.4vw, 12px)', letterSpacing: '0.3em',
-              color: '#C9A84C', textTransform: 'uppercase', fontWeight: 600,
+              fontFamily: 'var(--font-display), serif',
+              fontStyle: 'italic',
+              fontSize: 'clamp(13px, 2.6vw, 15px)', letterSpacing: '0.01em',
+              color: '#E9BC7E', textTransform: 'none', fontWeight: 500,
             }}>
               {tierLabel}
             </div>
@@ -382,9 +385,10 @@ export default function ThankYouModal({
         )}
 
         <div style={{
-          fontSize: 'clamp(12px, 2.6vw, 16px)', color: 'rgba(255,255,255,0.85)',
-          letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 500,
-          textShadow: '0 2px 10px rgba(0,0,0,0.8)',
+          fontFamily: 'var(--font-sans), sans-serif',
+          fontSize: 'clamp(13px, 2.6vw, 16px)', color: 'rgba(247,238,224,0.9)',
+          letterSpacing: '0.01em', textTransform: 'none', fontWeight: 500,
+          textShadow: '0 2px 12px rgba(0,0,0,0.85)',
         }}>
           Your {giftEmoji} {giftLabel.toLowerCase()} has been sent.
         </div>
@@ -392,17 +396,17 @@ export default function ThankYouModal({
           <button
             onClick={e => { e.stopPropagation(); onClose() }}
             style={{
-              background: 'linear-gradient(135deg, #C9A84C 0%, #e8cf7b 50%, #C9A84C 100%)',
-              color: '#0A0A0A',
-              fontFamily: 'var(--font-display), Oswald, sans-serif',
-              fontWeight: 700,
-              letterSpacing: '0.18em', textTransform: 'uppercase',
-              border: 'none', cursor: 'pointer',
-              padding: '1rem 2.5rem',
+              background: '#D6A260',
+              color: '#1A120D',
+              fontFamily: 'var(--font-sans), sans-serif',
+              fontWeight: 600,
+              letterSpacing: '0.01em', textTransform: 'none',
+              border: '1px solid #D6A260', cursor: 'pointer',
+              padding: '1rem 2.4rem',
               minHeight: 52,
-              fontSize: 'clamp(12px, 2.8vw, 14px)',
+              fontSize: 'clamp(13px, 2.8vw, 15px)',
               borderRadius: 2,
-              boxShadow: '0 6px 30px rgba(201,168,76,0.5), inset 0 1px 0 rgba(255,255,255,0.3)',
+              boxShadow: '0 10px 34px rgba(0,0,0,0.45)',
             }}
           >
             Continue to Site
@@ -412,15 +416,15 @@ export default function ThankYouModal({
               onClick={e => { e.stopPropagation(); openReceipt() }}
               disabled={receiptLoading}
               style={{
-                background: 'rgba(0,0,0,0.55)',
-                color: '#f5d98a',
-                fontFamily: 'var(--font-display), Oswald, sans-serif',
+                background: 'rgba(20,14,11,0.6)',
+                color: '#F7EEE0',
+                fontFamily: 'var(--font-sans), sans-serif',
                 fontWeight: 600,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
-                border: '1px solid rgba(201,168,76,0.7)', cursor: receiptLoading ? 'wait' : 'pointer',
-                padding: '1rem 2rem',
+                letterSpacing: '0.01em', textTransform: 'none',
+                border: '1px solid rgba(244,235,220,0.42)', cursor: receiptLoading ? 'wait' : 'pointer',
+                padding: '1rem 1.9rem',
                 minHeight: 52,
-                fontSize: 'clamp(12px, 2.8vw, 14px)',
+                fontSize: 'clamp(13px, 2.8vw, 15px)',
                 borderRadius: 2,
                 display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
                 backdropFilter: 'blur(6px)',
@@ -435,12 +439,12 @@ export default function ThankYouModal({
         </div>
         {donationId && receipt?.shortCode && (
           <div style={{
-            fontSize: 'clamp(11px, 2.4vw, 13px)', color: 'rgba(245,217,138,0.9)',
-            letterSpacing: '0.15em', textTransform: 'uppercase', fontWeight: 600,
-            textShadow: '0 2px 10px rgba(0,0,0,0.8)',
+            fontSize: 'clamp(12px, 2.4vw, 14px)', color: 'rgba(247,238,224,0.9)',
+            letterSpacing: '0.01em', textTransform: 'none', fontWeight: 600,
+            textShadow: '0 2px 12px rgba(0,0,0,0.85)',
           }}>
-            Order Code: <span style={{ color: '#fff', fontSize: '1.15em' }}>{receipt.shortCode}</span>
-            <span style={{ display: 'block', fontSize: '0.8em', color: 'rgba(255,255,255,0.55)', letterSpacing: '0.08em', marginTop: '0.3rem', textTransform: 'none' }}>
+            Order Code: <span style={{ color: '#E9BC7E', fontSize: '1.15em', letterSpacing: '0.08em' }}>{receipt.shortCode}</span>
+            <span style={{ display: 'block', fontSize: '0.85em', color: 'rgba(247,238,224,0.58)', letterSpacing: '0', marginTop: '0.3rem', textTransform: 'none', fontWeight: 400 }}>
               Screenshot this code &amp; paste it in TikTok live chat for verification
             </span>
           </div>
@@ -481,8 +485,8 @@ export default function ThankYouModal({
           50%     { opacity: 1;    transform: translate(-50%,-50%) scale(1.12); }
         }
         @keyframes thankyou-pulse-hint {
-          0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.45); }
-          50%     { box-shadow: 0 0 0 10px rgba(201,168,76,0); }
+          0%,100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+          50%     { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
         }
         @keyframes thankyou-portrait-in {
           0%   { opacity: 0; transform: scale(0.5); }
@@ -502,7 +506,7 @@ function FullBleedVideo({ videoRef, videoUrl, muted, onEnded, onError, onReady, 
   return (
     <div style={{
       position: 'absolute', inset: 0,
-      background: '#000',
+      background: '#0E0A08',
       opacity: mounted && videoReady ? 1 : 0,
       animation: mounted && videoReady ? 'thankyou-video-in 0.8s ease forwards' : 'none',
     }}>
@@ -525,7 +529,7 @@ function FullBleedVideo({ videoRef, videoUrl, muted, onEnded, onError, onReady, 
           objectFit: 'cover',
           objectPosition: 'center center',
           display: 'block',
-          background: '#000',
+          background: '#0E0A08',
         }}
       />
     </div>
@@ -533,13 +537,13 @@ function FullBleedVideo({ videoRef, videoUrl, muted, onEnded, onError, onReady, 
 }
 
 /* ========================== FULL-BLEED TEXT CARD (fallback) ==========================
- * Cinematic gold typographic "Thank You" covering the entire screen. Used when
+ * Cinematic monochrome typographic "Thank You" covering the entire screen. Used when
  * no MP4 has been uploaded for the tier yet, or when all video URLs fail.
- * Concentric gold rings, sparkles, pulse glow, artist name in Pinyon Script.
+ * Concentric white rings, sparkles, pulse glow, artist name in Cormorant italic.
  */
 function useSparkles() {
   const [s] = useState(() => {
-    const colors = ['#C9A84C', '#f5d98a', '#ffffff']
+    const colors = ['#F4D3A2', '#E9BC7E', '#D6A260', '#8A6A44']
     const out = []
     for (let i = 0; i < 16; i++) {
       out.push({
@@ -559,37 +563,37 @@ function useSparkles() {
 function FullBleedTextCard({ artist, tierLabel, mounted }) {
   const sparkles = useSparkles()
   const artistImage = artist?.image || ''
-  const artistName = artist?.name || 'Blacklist Studios'
+  const artistName = artist?.name || 'Beyond Legacy'
 
   return (
     <div style={{
       position: 'absolute', inset: 0,
-      background: 'radial-gradient(ellipse at center, #0f0d08 0%, #000 70%)',
+      background: 'radial-gradient(ellipse at 50% 42%, #2A1E16 0%, #17110E 55%, #0B0705 100%)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       opacity: mounted ? 1 : 0,
       transition: 'opacity 0.6s ease 0.2s',
       overflow: 'hidden',
     }}>
-      {/* Central gold glow */}
+      {/* Central warm brass glow */}
       <div aria-hidden="true" style={{
         position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
         width: '85%', height: '85%', borderRadius: '50%',
-        background: 'radial-gradient(ellipse at center, rgba(201,168,76,0.28) 0%, rgba(201,168,76,0) 65%)',
+        background: 'radial-gradient(ellipse at center, rgba(233,188,126,0.14) 0%, rgba(233,188,126,0) 65%)',
         animation: 'thankyou-pulse 2.8s ease-in-out infinite',
       }} />
 
-      {/* Concentric gold rings */}
+      {/* Concentric brass rings */}
       <div aria-hidden="true" style={{
         position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
         width: 'min(70vh, 85vw)', aspectRatio: '1', borderRadius: '50%',
-        border: '1px solid rgba(201,168,76,0.18)',
-        boxShadow: 'inset 0 0 60px rgba(201,168,76,0.05), 0 0 60px rgba(201,168,76,0.08)',
+        border: '1px solid rgba(233,188,126,0.20)',
+        boxShadow: 'inset 0 0 60px rgba(233,188,126,0.04), 0 0 60px rgba(233,188,126,0.06)',
         animation: mounted ? 'thankyou-ring 3s ease-in-out 0.3s both' : 'none',
       }} />
       <div aria-hidden="true" style={{
         position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)',
         width: 'min(52vh, 66vw)', aspectRatio: '1', borderRadius: '50%',
-        border: '1px solid rgba(201,168,76,0.32)',
+        border: '1px solid rgba(233,188,126,0.32)',
         animation: mounted ? 'thankyou-ring 3s ease-in-out 0.6s both' : 'none',
       }} />
 
@@ -610,23 +614,31 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
         padding: '2rem',
         animation: mounted ? 'thankyou-card-in 1s cubic-bezier(0.22,1,0.36,1) 0.3s both' : 'none',
       }}>
+        <img
+          src="/beyond-legacy/logo-sm-white.webp"
+          alt="Beyond Legacy"
+          width="220"
+          height="262"
+          style={{
+            height: 'clamp(56px, 11vh, 92px)', width: 'auto',
+            margin: '0 auto 1.1rem', display: 'block', opacity: 0.95,
+          }}
+        />
         <div style={{
-          fontFamily: 'var(--font-display), Oswald, sans-serif',
-          fontSize: 'clamp(48px, 13vw, 120px)',
-          fontWeight: 700, letterSpacing: '0.16em',
-          color: '#C9A84C', textTransform: 'uppercase', lineHeight: 1,
-          textShadow: '0 0 50px rgba(201,168,76,0.45), 0 4px 20px rgba(0,0,0,0.7)',
+          fontFamily: 'var(--font-display), serif',
+          fontSize: 'clamp(48px, 12.5vw, 112px)',
+          fontWeight: 500, letterSpacing: '-0.025em',
+          color: '#F7EEE0', textTransform: 'none', lineHeight: 0.95,
+          textShadow: '0 14px 50px rgba(0,0,0,0.55)',
         }}>
-          <span style={{ opacity: 0.7, fontSize: '0.5em', verticalAlign: 'middle', marginRight: '0.3em' }}>✦</span>
           Thank You
-          <span style={{ opacity: 0.7, fontSize: '0.5em', verticalAlign: 'middle', marginLeft: '0.3em' }}>✦</span>
         </div>
 
         <div style={{
-          fontFamily: 'var(--font-script), \"Pinyon Script\", cursive',
-          fontSize: 'clamp(36px, 8vw, 78px)', color: '#f5d98a',
-          marginTop: '0.8rem', lineHeight: 1.1,
-          textShadow: '0 0 40px rgba(245,217,138,0.4)',
+          fontFamily: 'var(--font-script), serif',
+          fontStyle: 'italic', fontWeight: 420,
+          fontSize: 'clamp(34px, 7.6vw, 72px)', color: '#E9BC7E',
+          marginTop: '0.55rem', lineHeight: 1.05,
         }}>
           from {artistName}
         </div>
@@ -634,16 +646,18 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
         <div style={{
           marginTop: '1.75rem',
           display: 'inline-block',
-          padding: '0.55rem 1.75rem',
-          border: '1px solid rgba(201,168,76,0.55)',
-          background: 'linear-gradient(135deg, rgba(201,168,76,0.18), rgba(201,168,76,0.04))',
+          padding: '0.55rem 1.6rem',
+          border: '1px solid rgba(233,188,126,0.45)',
+          background: 'linear-gradient(135deg, rgba(233,188,126,0.16), rgba(233,188,126,0.04))',
+          borderRadius: 2,
           backdropFilter: 'blur(4px)',
           WebkitBackdropFilter: 'blur(4px)',
         }}>
           <div style={{
-            fontFamily: 'var(--font-display), Oswald, sans-serif',
-            fontSize: 'clamp(11px, 2.6vw, 14px)', letterSpacing: '0.3em',
-            color: '#C9A84C', textTransform: 'uppercase', fontWeight: 600,
+            fontFamily: 'var(--font-display), serif',
+            fontStyle: 'italic', fontWeight: 500,
+            fontSize: 'clamp(13px, 2.6vw, 16px)', letterSpacing: '0.01em',
+            color: '#F4D3A2', textTransform: 'none',
           }}>
             {tierLabel}
           </div>
@@ -659,11 +673,11 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
           zIndex: 4,
           width: 'clamp(64px, 12vw, 100px)', height: 'clamp(64px, 12vw, 100px)',
           borderRadius: '50%', overflow: 'hidden',
-          border: '2px solid #C9A84C',
-          boxShadow: '0 0 24px rgba(201,168,76,0.5)',
+          border: '2px solid rgba(233,188,126,0.8)',
+          boxShadow: '0 0 28px rgba(233,188,126,0.22)',
           opacity: mounted ? 1 : 0,
           animation: mounted ? 'thankyou-portrait-in 0.9s ease 1.4s forwards' : 'none',
-          background: '#0A0A0A',
+          background: '#1A120D',
         }}>
           <img src={artistImage} alt={artistName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
@@ -675,7 +689,7 @@ function FullBleedTextCard({ artist, tierLabel, mounted }) {
 /* ========================== OFFICIAL RECEIPT OVERLAY ==========================
  * Full tax-invoice style receipt shown after a successful gift purchase.
  * The buyer screenshots it (or prints/saves as PDF) as proof of payment and
- * quotes the short Order Code (BLS-XXXXXX) in TikTok live chat so the host
+ * quotes the short Order Code (BL-XXXXXX) in TikTok live chat so the host
  * can verify the order in the admin Gifts table.
  * Print CSS isolates the invoice card so "Print / Save as PDF" produces a
  * clean one-page document.
@@ -732,8 +746,8 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
   const paidDate = receipt?.paidAt || receipt?.createdAt
 
   const row = (label, value, strong) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.45rem 0', borderBottom: '1px dashed #e5e0d0' }}>
-      <span style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8a8474', fontWeight: 600, whiteSpace: 'nowrap' }}>{label}</span>
+    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.45rem 0', borderBottom: '1px dashed #dcdcdc' }}>
+      <span style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#6B6B6B', fontWeight: 600, whiteSpace: 'nowrap' }}>{label}</span>
       <span style={{ fontSize: 13, color: '#1a1a1a', fontWeight: strong ? 700 : 500, textAlign: 'right', wordBreak: 'break-word' }}>{value || '—'}</span>
     </div>
   )
@@ -750,15 +764,15 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
         WebkitBackdropFilter: 'blur(4px)',
       }}
     >
-      <div className="bls-receipt-print" style={{
+      <div className="bl-receipt-print" style={{
         background: '#ffffff', color: '#1a1a1a',
         width: '100%', maxWidth: 560,
-        boxShadow: '0 20px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.4)',
+        boxShadow: '0 20px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.22)',
         position: 'relative',
       }}>
-        {/* ---- Header band (black + gold brand) ---- */}
-        <div style={{ background: '#0A0A0A', padding: '1.4rem 1.75rem 1.2rem', textAlign: 'center', position: 'relative' }}>
-          <img src="/bl/bl-logo.png" alt="Blacklist Studio"
+        {/* ---- Header band (black + white brand) ---- */}
+        <div style={{ background: '#000000', padding: '1.4rem 1.75rem 1.2rem', textAlign: 'center', position: 'relative' }}>
+          <img src="/beyond-legacy/logo-white.png" alt="Beyond Legacy"
             style={{ height: 76, width: 'auto', margin: '0 auto 0.6rem', display: 'block' }}
             onError={e => { e.currentTarget.style.display = 'none' }} />
           <div style={{ color: '#fff', fontSize: 13, letterSpacing: '0.45em', textTransform: 'uppercase', marginTop: '0.35rem', fontWeight: 600 }}>
@@ -772,7 +786,7 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
             position: 'absolute', top: '1.1rem', right: '1.1rem',
             border: `2.5px solid ${isPaid ? '#1f9d55' : '#d97706'}`,
             color: isPaid ? '#1f9d55' : '#d97706',
-            fontFamily: 'var(--font-display), Oswald, sans-serif',
+            fontFamily: 'var(--font-display), sans-serif',
             fontWeight: 800, fontSize: 15, letterSpacing: '0.25em',
             padding: '0.3rem 0.7rem', borderRadius: 4,
             transform: 'rotate(10deg)',
@@ -786,21 +800,21 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
         {/* ---- Body ---- */}
         <div style={{ padding: '1.4rem 1.75rem 1.75rem', position: 'relative' }}>
           {loading && !receipt ? (
-            <div style={{ textAlign: 'center', padding: '2.5rem 0', color: '#8a8474', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            <div style={{ textAlign: 'center', padding: '2.5rem 0', color: '#6B6B6B', fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
               Loading receipt…
             </div>
           ) : error && !receipt ? (
             <div style={{ textAlign: 'center', padding: '2rem 0' }}>
               <p style={{ color: '#b91c1c', fontSize: 13, marginBottom: '1rem' }}>{error}</p>
-              <button onClick={onRetry} style={{ background: '#0A0A0A', color: '#C9A84C', border: 'none', padding: '0.6rem 1.4rem', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'pointer', fontWeight: 700 }}>
+              <button onClick={onRetry} style={{ background: '#000000', color: '#FFFFFF', border: 'none', padding: '0.6rem 1.4rem', fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'pointer', fontWeight: 700 }}>
                 Try Again
               </button>
             </div>
           ) : (
             <>
               {/* Order code banner — the TikTok live verification code */}
-              <div style={{ background: '#0A0A0A', border: '1px solid #C9A84C', padding: '0.9rem 1rem', textAlign: 'center', marginBottom: '1.1rem' }}>
-                <div style={{ color: '#C9A84C', fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', fontWeight: 600 }}>
+              <div style={{ background: '#000000', border: '1px solid rgba(255,255,255,0.35)', padding: '0.9rem 1rem', textAlign: 'center', marginBottom: '1.1rem' }}>
+                <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: 10, letterSpacing: '0.3em', textTransform: 'uppercase', fontWeight: 600 }}>
                   Order Code — quote this in TikTok live chat
                 </div>
                 <div style={{ color: '#fff', fontFamily: 'monospace', fontSize: 30, fontWeight: 700, letterSpacing: '0.12em', marginTop: '0.25rem' }}>
@@ -824,35 +838,35 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
               {row('Status', isPaid ? 'PAID — Completed' : (receipt?.status || 'Processing'), true)}
 
               {/* Amount */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '0.9rem 0 0.2rem', marginTop: '0.6rem', borderTop: '2px solid #0A0A0A' }}>
-                <span style={{ fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#8a8474', fontWeight: 700 }}>Total Amount</span>
-                <span style={{ fontSize: 26, fontWeight: 800, color: '#0A0A0A', textAlign: 'right' }}>{displayAmount}</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', padding: '0.9rem 0 0.2rem', marginTop: '0.6rem', borderTop: '2px solid #000000' }}>
+                <span style={{ fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#6B6B6B', fontWeight: 700 }}>Total Amount</span>
+                <span style={{ fontSize: 26, fontWeight: 800, color: '#000000', textAlign: 'right' }}>{displayAmount}</span>
               </div>
 
               {/* Signature */}
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '2rem', marginTop: '2.2rem' }}>
                 <div style={{ flex: 1 }}>
                   <div style={{ borderBottom: '1px solid #1a1a1a', height: 28 }} />
-                  <div style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8a8474', marginTop: '0.35rem' }}>Authorized Signature</div>
-                  <div style={{ fontSize: 12, fontWeight: 700, marginTop: '0.15rem' }}>Blacklist Studios</div>
+                  <div style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#6B6B6B', marginTop: '0.35rem' }}>Authorized Signature</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, marginTop: '0.15rem' }}>Beyond Legacy</div>
                 </div>
                 <div style={{ flex: 1 }}>
                   <div style={{ borderBottom: '1px solid #1a1a1a', height: 28 }} />
-                  <div style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8a8474', marginTop: '0.35rem' }}>Received By (Buyer)</div>
+                  <div style={{ fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#6B6B6B', marginTop: '0.35rem' }}>Received By (Buyer)</div>
                   <div style={{ fontSize: 12, fontWeight: 500, marginTop: '0.15rem' }}>{receipt?.buyerName || '—'}</div>
                 </div>
               </div>
 
               {/* Terms + footer */}
-              <div style={{ marginTop: '1.6rem', paddingTop: '0.9rem', borderTop: '1px solid #e5e0d0', fontSize: 10.5, color: '#8a8474', lineHeight: 1.6 }}>
+              <div style={{ marginTop: '1.6rem', paddingTop: '0.9rem', borderTop: '1px solid #dcdcdc', fontSize: 10.5, color: '#6B6B6B', lineHeight: 1.6 }}>
                 <p style={{ margin: '0 0 0.4rem' }}>
                   <strong style={{ color: '#1a1a1a' }}>Terms:</strong> This is a computer-generated official receipt and does not require a
                   physical signature. Keep this receipt as proof of payment. For TikTok live verification, quote your Order Code
-                  (BLS-XXXXXX) in chat so our host can match it to your gift. Gift funds go to Blacklist Studios' designated
+                  (BL-XXXXXX) in chat so our host can match it to your gift. Gift funds go to Beyond Legacy's designated
                   payment account and are distributed to artists. Refunds, if any, are handled per platform policy.
                 </p>
                 <p style={{ margin: 0, textAlign: 'center', letterSpacing: '0.08em' }}>
-                  Blacklist Studios · Philippines · info@dle-entertainment.com · dle-entertainment.com
+                  Beyond Legacy · Philippines · info@beyondlegacy.com · beyondlegacy.com
                 </p>
               </div>
             </>
@@ -861,7 +875,7 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
       </div>
 
       {/* ---- Overlay actions (hidden when printing) ---- */}
-      <div className="bls-receipt-actions" style={{
+      <div className="bl-receipt-actions" style={{
         position: 'fixed', bottom: 'max(1rem, env(safe-area-inset-bottom))', left: 0, right: 0,
         display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap',
         padding: '0 1rem', zIndex: 30,
@@ -869,13 +883,13 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
         <button
           onClick={() => window.print()}
           style={{
-            background: 'linear-gradient(135deg, #C9A84C 0%, #e8cf7b 50%, #C9A84C 100%)',
-            color: '#0A0A0A', border: 'none', cursor: 'pointer',
-            fontFamily: 'var(--font-display), Oswald, sans-serif', fontWeight: 700,
+            background: '#FFFFFF',
+            color: '#000000', border: 'none', cursor: 'pointer',
+            fontFamily: 'var(--font-display), sans-serif', fontWeight: 700,
             letterSpacing: '0.15em', textTransform: 'uppercase', fontSize: 13,
             padding: '0.85rem 1.8rem', borderRadius: 2, minHeight: 48,
             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
-            boxShadow: '0 6px 24px rgba(201,168,76,0.45)',
+            boxShadow: '0 6px 24px rgba(255,255,255,0.15)',
           }}
         >
           <Printer size={16} /> Print / Save as PDF
@@ -883,9 +897,9 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
         <button
           onClick={onClose}
           style={{
-            background: 'rgba(0,0,0,0.6)', color: '#f5d98a',
-            border: '1px solid rgba(201,168,76,0.7)', cursor: 'pointer',
-            fontFamily: 'var(--font-display), Oswald, sans-serif', fontWeight: 600,
+            background: 'rgba(0,0,0,0.72)', color: '#FFFFFF',
+            border: '1px solid rgba(255,255,255,0.45)', cursor: 'pointer',
+            fontFamily: 'var(--font-display), sans-serif', fontWeight: 600,
             letterSpacing: '0.15em', textTransform: 'uppercase', fontSize: 13,
             padding: '0.85rem 1.8rem', borderRadius: 2, minHeight: 48,
             display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
@@ -899,14 +913,14 @@ export function ReceiptOverlay({ receipt, loading, error, fallback, onClose, onR
       <style jsx global>{`
         @media print {
           body * { visibility: hidden !important; }
-          .bls-receipt-print, .bls-receipt-print * { visibility: visible !important; }
-          .bls-receipt-print {
+          .bl-receipt-print, .bl-receipt-print * { visibility: visible !important; }
+          .bl-receipt-print {
             position: absolute !important;
             top: 0 !important; left: 0 !important;
             width: 100% !important; max-width: 100% !important;
             box-shadow: none !important;
           }
-          .bls-receipt-actions { display: none !important; }
+          .bl-receipt-actions { display: none !important; }
         }
       `}</style>
     </div>

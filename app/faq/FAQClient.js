@@ -79,14 +79,14 @@ const faqs = [
   {
     category: 'Getting started',
     icon: MessageCircle,
-    q: 'Can I audition or join Blacklist Studios?',
+    q: 'Can I audition or join Beyond Legacy?',
     a: 'We review submissions periodically. Send your portfolio, experience, and contact details through the Contact page so the team can review your submission when opportunities are available.',
   },
   {
     category: 'Payments',
     icon: ShieldCheck,
     q: 'Can I request a refund?',
-    a: 'Gifts are generally non-refundable because they represent voluntary fan support. If you believe a payment was made in error or there is a confirmed technical issue, contact us at info@dle-entertainment.com with your order code and receipt so the team can review it.',
+    a: 'Gifts are generally non-refundable because they represent voluntary fan support. If you believe a payment was made in error or there is a confirmed technical issue, contact us at info@beyondlegacy.com with your order code and receipt so the team can review it.',
   },
 ]
 
@@ -109,81 +109,129 @@ export default function FAQClient() {
 
   return (
     <main
-      className="relative flex-1 min-w-0 overflow-x-hidden overflow-y-visible cinematic-dark"
+      className="relative flex-1 min-w-0 overflow-x-hidden overflow-y-visible"
       style={{
         minHeight: 'calc(100dvh - var(--nav-h))',
         overflowWrap: 'anywhere',
-        background: 'radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, rgba(0,0,0,0) 42%), #080706',
+        background: 'var(--bg)',
       }}
     >
-      <div aria-hidden="true" className="absolute inset-0 bg-[url('/dark-texture.webp')] bg-cover bg-center opacity-25" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_15%_30%,rgba(201,168,76,0.12),transparent_32%),radial-gradient(circle_at_85%_70%,rgba(201,168,76,0.1),transparent_28%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-28 -translate-x-1/2 opacity-[0.035]">
-        <img src="/bl/bl-logo.webp" alt="" className="w-[900px] max-w-none" />
-      </div>
+      {/* Warm atmosphere */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[460px]"
+        style={{ background: 'radial-gradient(ellipse 58% 70% at 82% 0%, rgb(var(--accent-rgb) / 0.09), transparent 70%)' }}
+      />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-24">
+      <div className="shell relative z-10 pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-20 lg:pb-24">
         <header className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-2 sm:gap-3 border border-gold/35 bg-black/35 px-3 sm:px-4 py-2 rounded-full text-center text-gold text-[9px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] font-semibold">
-            <img src="/bl/bl-logo-sm.webp" alt="" className="h-5 w-auto" />
-            <span className="min-w-0 break-words">Blacklist Studio · Support desk</span>
-          </div>
-          <h1 className="font-display font-bold uppercase text-white leading-[0.88] mt-7" style={{ fontSize: 'clamp(50px, 10vw, 112px)', letterSpacing: '0.02em' }}>
-            Questions<span className="gold-text">.</span><br />
-            <span className="gold-text">Answered.</span>
+          <span className="inline-flex justify-center mb-5">
+            <img
+              src="/beyond-legacy/logo-sm-black.webp"
+              alt="Beyond Legacy"
+              width="220"
+              height="262"
+              className="block dark:hidden h-14 sm:h-16 w-auto object-contain"
+            />
+            <img
+              src="/beyond-legacy/logo-sm-white.webp"
+              alt=""
+              aria-hidden="true"
+              width="220"
+              height="262"
+              className="hidden dark:block h-14 sm:h-16 w-auto object-contain"
+            />
+          </span>
+          <p className="kicker mb-3">Beyond Legacy · Support desk</p>
+          <h1
+            className="font-display font-medium tracking-[-0.03em]"
+            style={{ color: 'var(--text)', fontSize: 'clamp(2.9rem, 8.4vw, 5.6rem)', lineHeight: 0.94 }}
+          >
+            Questions,
+            <br />
+            <span className="font-script" style={{ color: 'var(--gold)', fontWeight: 420 }}>answered.</span>
           </h1>
-          <p className="text-white/70 max-w-2xl mx-auto mt-6 text-sm sm:text-base lg:text-lg leading-relaxed">
+          <p className="max-w-2xl mx-auto mt-5 sm:mt-6 text-[15px] sm:text-base lg:text-[17px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
             Clear answers for gifts, GCash / InstaPay QR and Cash App screenshots, receipts, music, and everything in between.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-7">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6 sm:mt-7">
             {[
               ['Secure checkout', CreditCard],
               ['Private receipts', ReceiptText],
               ['Screenshot-only manual payment proof', Smartphone],
             ].map(([label, Icon]) => (
-              <span key={label} className="inline-flex max-w-full items-center justify-center gap-2 border border-white/10 bg-white/[0.045] px-3 py-2 text-center text-[10px] sm:text-xs uppercase tracking-wider text-white/65 break-words">
-                <Icon size={14} className="text-gold" /> {label}
+              <span
+                key={label}
+                className="inline-flex max-w-full items-center justify-center gap-2 px-3.5 py-2 text-[12px] sm:text-[12.5px] rounded-full text-center break-words"
+                style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', color: 'var(--text-muted)' }}
+              >
+                <Icon size={14} className="flex-shrink-0" style={{ color: 'var(--gold)' }} /> {label}
               </span>
             ))}
           </div>
         </header>
 
-        <div className="grid lg:grid-cols-[230px_minmax(0,1fr)] gap-6 lg:gap-10 mt-12 sm:mt-16">
+        <div className="grid lg:grid-cols-[240px_minmax(0,1fr)] gap-6 lg:gap-10 mt-12 sm:mt-16">
           <aside className="lg:sticky lg:top-[calc(var(--nav-h)+24px)] lg:self-start">
-            <div className="border border-white/10 bg-black/35 p-4 sm:p-5">
-              <p className="text-gold text-[10px] uppercase tracking-[0.25em] font-semibold mb-3">Browse by topic</p>
+            <div className="surface-card p-4 sm:p-5">
+              <p className="font-script text-[15px] mb-3" style={{ color: 'var(--gold)' }}>Browse by topic</p>
               <nav aria-label="FAQ categories" className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible no-scrollbar pb-1 lg:pb-0">
-                {categories.map(category => (
-                  <button
-                    key={category}
-                    type="button"
-                    onClick={() => selectCategory(category)}
-                    className={`flex-shrink-0 text-left px-3 py-2.5 text-[10px] sm:text-xs uppercase tracking-wider font-semibold transition-all ${activeCategory === category ? 'bg-gold text-black shadow-[0_0_18px_rgba(201,168,76,0.22)]' : 'bg-white/[0.04] text-white/60 hover:text-gold hover:bg-white/[0.08]'}`}
-                    aria-pressed={activeCategory === category}
-                  >
-                    {category}
-                  </button>
-                ))}
+                {categories.map(category => {
+                  const active = activeCategory === category
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => selectCategory(category)}
+                      className={`flex-shrink-0 lg:w-full text-left px-4 py-2.5 text-[13px] font-medium rounded-[2px] border transition-colors ${
+                        active ? '' : 'hover:!border-[var(--gold)] hover:!bg-[var(--gold-dim)] hover:!text-[var(--gold)]'
+                      }`}
+                      style={active
+                        ? { background: 'var(--gold)', color: 'var(--on-accent)', borderColor: 'var(--gold)' }
+                        : { background: 'transparent', color: 'var(--text-muted)', borderColor: 'var(--border)' }}
+                      aria-pressed={active}
+                    >
+                      {category}
+                    </button>
+                  )
+                })}
               </nav>
             </div>
 
-            <div className="hidden lg:block border border-gold/25 bg-gold/[0.07] p-5 mt-4">
-              <MessageCircle size={22} className="text-gold mb-4" />
-              <h2 className="font-display text-xl uppercase text-white leading-tight">Need a direct answer?</h2>
-              <p className="text-white/55 text-sm leading-relaxed mt-2">Send us your order code or question and the team will help.</p>
-              <Link href="/contact" className="inline-flex items-center gap-2 mt-5 text-gold hover:text-white text-xs uppercase tracking-widest font-semibold">
+            <div className="hidden lg:block surface-card p-5 mt-4">
+              <span
+                className="w-10 h-10 rounded-full flex items-center justify-center mb-4"
+                style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border)' }}
+              >
+                <MessageCircle size={19} />
+              </span>
+              <h2 className="font-display text-xl leading-tight" style={{ color: 'var(--text)' }}>
+                Need a direct answer?
+              </h2>
+              <p className="text-[13.5px] leading-relaxed mt-2" style={{ color: 'var(--text-muted)' }}>
+                Send us your order code or question and the team will help.
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 mt-4 text-[13px] font-semibold transition-colors hover:text-gold"
+                style={{ color: 'var(--gold)' }}
+              >
                 Contact support <span aria-hidden="true">→</span>
               </Link>
             </div>
           </aside>
 
           <section aria-labelledby="faq-list-heading" className="min-w-0">
-            <div className="flex min-w-0 items-end justify-between gap-4 mb-4">
+            <div className="flex min-w-0 items-end justify-between gap-4 mb-5">
               <div>
-                <p className="text-white/40 text-[10px] uppercase tracking-[0.25em]">Support knowledge base</p>
-                <h2 id="faq-list-heading" className="break-words font-display text-2xl sm:text-3xl uppercase text-white mt-1">{activeCategory === 'All' ? 'Everything you need to know' : activeCategory}</h2>
+                <p className="font-script text-[15px] mb-1" style={{ color: 'var(--text-muted)' }}>Support knowledge base</p>
+                <h2 id="faq-list-heading" className="break-words font-display font-medium text-2xl sm:text-[2.1rem] leading-tight tracking-[-0.02em]" style={{ color: 'var(--text)' }}>
+                  {activeCategory === 'All' ? 'Everything you need to know' : activeCategory}
+                </h2>
               </div>
-              <span className="text-white/35 text-[10px] uppercase tracking-widest whitespace-nowrap">{visibleFaqs.length} answers</span>
+              <span className="font-script text-[15px] whitespace-nowrap" style={{ color: 'var(--text-dim)' }}>
+                {visibleFaqs.length} answers
+              </span>
             </div>
 
             <div className="space-y-3">
@@ -191,25 +239,50 @@ export default function FAQClient() {
                 const Icon = faq.icon
                 const isOpen = openId === index
                 return (
-                  <article key={faq.q} className={`min-w-0 border transition-all duration-300 ${isOpen ? 'border-gold/55 bg-gold/[0.07] shadow-[0_12px_35px_rgba(0,0,0,0.22)]' : 'border-white/10 bg-black/35 hover:border-white/25'}`}>
+                  <article
+                    key={faq.q}
+                    className="min-w-0 overflow-hidden transition-all duration-300"
+                    style={{
+                      background: 'var(--bg-card)',
+                      border: `1px solid ${isOpen ? 'var(--gold)' : 'var(--border)'}`,
+                      borderRadius: 4,
+                      boxShadow: isOpen ? 'var(--shadow)' : 'none',
+                    }}
+                  >
                     <button
                       type="button"
                       onClick={() => setOpenId(isOpen ? -1 : index)}
-                      className="w-full min-w-0 flex items-center gap-3 sm:gap-4 text-left px-3 sm:px-5 py-4 sm:py-5"
+                      className="w-full min-w-0 flex items-center gap-3 sm:gap-4 text-left px-3.5 sm:px-5 py-4 sm:py-5"
                       aria-expanded={isOpen}
                     >
-                      <span className={`flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center border ${isOpen ? 'border-gold/60 bg-gold text-black' : 'border-white/15 bg-white/[0.04] text-gold'}`}>
+                      <span
+                        className="flex h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 items-center justify-center rounded-[2px]"
+                        style={isOpen
+                          ? { background: 'var(--gold)', color: 'var(--on-accent)', border: '1px solid var(--gold)' }
+                          : { background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border)' }}
+                      >
                         <Icon size={17} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-gold/75 text-[9px] uppercase tracking-[0.2em] font-semibold mb-1">{faq.category}</span>
-                        <span className="block break-words font-display uppercase text-white text-sm sm:text-lg leading-snug tracking-wide">{faq.q}</span>
+                        <span className="block font-script text-[13px] leading-none mb-1.5" style={{ color: 'var(--gold)' }}>
+                          {faq.category}
+                        </span>
+                        <span className="block break-words font-display font-medium text-[0.98rem] sm:text-[1.15rem] leading-snug" style={{ color: 'var(--text)' }}>
+                          {faq.q}
+                        </span>
                       </span>
-                      <ChevronDown size={20} className={`flex-shrink-0 text-gold transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown
+                        size={20}
+                        className={`flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
+                        style={{ color: 'var(--gold)' }}
+                      />
                     </button>
                     <div className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                       <div className="overflow-hidden">
-                        <p className="break-words border-t border-white/10 px-4 sm:px-5 pb-5 pt-4 sm:pl-[76px] text-white/70 text-sm sm:text-base leading-relaxed max-w-4xl">
+                        <p
+                          className="break-words border-t px-4 sm:px-5 pb-5 pt-4 sm:pl-[76px] text-sm sm:text-[15px] leading-relaxed max-w-4xl"
+                          style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+                        >
                           {faq.a}
                         </p>
                       </div>
@@ -221,19 +294,28 @@ export default function FAQClient() {
           </section>
         </div>
 
-        <section className="relative overflow-hidden border border-gold/30 bg-gradient-to-br from-gold/[0.15] via-black/40 to-black/60 mt-12 sm:mt-16 p-6 sm:p-8 md:p-10">
-          <div aria-hidden="true" className="absolute -right-16 -top-20 opacity-[0.08]"><img src="/bl/bl-logo-sm.webp" alt="" className="w-64" /></div>
-          <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <section className="slab-oxblood relative overflow-hidden mt-12 sm:mt-16" style={{ borderRadius: 4 }}>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -bottom-14 opacity-[0.08]"
+          >
+            <img src="/beyond-legacy/logo-white.webp" alt="" className="w-56 sm:w-72 max-w-none" loading="lazy" decoding="async" />
+          </div>
+          <div className="relative z-10 p-6 sm:p-9 md:p-11 flex flex-col md:flex-row md:items-center justify-between gap-7">
             <div className="max-w-xl">
-              <p className="text-gold text-[10px] uppercase tracking-[0.25em] font-semibold">Still need a hand?</p>
-              <h2 className="font-display text-3xl sm:text-4xl uppercase text-white mt-2">We are here to help.</h2>
-              <p className="text-white/60 text-sm sm:text-base leading-relaxed mt-3">For a payment question, include your order code. For artist or business inquiries, tell us what you are building.</p>
+              <p className="kicker mb-2">Still need a hand?</p>
+              <h2 className="font-display font-medium text-3xl sm:text-[2.5rem] leading-tight tracking-[-0.025em]">
+                We are here to help.
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed mt-3" style={{ color: 'var(--text-muted)' }}>
+                For a payment question, include your order code. For artist or business inquiries, tell us what you are building.
+              </p>
             </div>
             <div className="flex w-full flex-col sm:w-auto sm:flex-row gap-3 flex-shrink-0">
-              <Link href="/contact" className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-11 px-5 py-3 bg-gold text-black font-bold uppercase tracking-wider text-xs hover:bg-[#e6c76a] transition-colors">
+              <Link href="/contact" className="btn-gold w-full sm:w-auto">
                 <Mail size={15} /> Contact support
               </Link>
-              <Link href="/support/history" className="inline-flex w-full sm:w-auto items-center justify-center gap-2 min-h-11 px-5 py-3 border border-white/20 text-white/75 font-semibold uppercase tracking-wider text-xs hover:border-gold hover:text-gold transition-colors">
+              <Link href="/support/history" className="btn-outline w-full sm:w-auto">
                 <ReceiptText size={15} /> View my receipts
               </Link>
             </div>

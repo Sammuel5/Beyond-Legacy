@@ -20,7 +20,7 @@
 // is idempotent (installs exactly once per process).
 //
 // No NODE_OPTIONS --require trickery (which fails on Windows when the
-// project path has spaces — e.g. "Do Life Electric Arena").
+// project path has spaces — e.g. "Beyond Legacy Arena").
 // This file contains no credentials, no hostnames, no cluster data.
 
 const path = require('path');

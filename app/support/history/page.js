@@ -38,17 +38,29 @@ function formatDate(value) {
 
 function statusClass(status) {
   return {
-    completed: 'border-green-400/40 bg-green-400/10 text-green-300',
-    pending: 'border-amber-400/40 bg-amber-400/10 text-amber-200',
-    failed: 'border-red-400/40 bg-red-400/10 text-red-300',
-    refunded: 'border-blue-400/40 bg-blue-400/10 text-blue-300',
-  }[status] || 'border-white/20 bg-white/5 text-white/60'
+    completed: 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
+    pending: 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-200',
+    failed: 'border-red-500/40 bg-red-500/10 text-red-700 dark:text-red-300',
+    refunded: 'border-blue-500/40 bg-blue-500/10 text-blue-700 dark:text-blue-300',
+  }[status] || ''
+}
+
+function StatusPill({ status }) {
+  const cls = statusClass(status)
+  return (
+    <span
+      className={`border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] font-semibold rounded-[2px] whitespace-nowrap ${cls}`}
+      style={cls ? undefined : { borderColor: 'var(--border-strong)', background: 'var(--bg-elev)', color: 'var(--text-muted)' }}
+    >
+      {status}
+    </span>
+  )
 }
 
 function recordTitle(record) {
   if (record.productName) return record.productName
   if (record.artistName && !/general/i.test(record.artistName)) return `Support for ${record.artistName}`
-  return 'Blacklist Studios Support Gift'
+  return 'Beyond Legacy Support Gift'
 }
 
 function paymentLabel(record) {
@@ -143,20 +155,39 @@ export default function GiftHistoryPage() {
     window.setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 0)
   }
 
+  // Keep the toast import available for existing error handling hooks.
+  void toast
+
   const renderPage = () => {
     if (sessionStatus === 'loading') {
-      return <div className="text-center py-20 text-white/50 text-sm uppercase tracking-widest">Checking your account…</div>
+      return (
+        <div className="text-center py-20 font-script text-lg" style={{ color: 'var(--text-muted)' }}>
+          Checking your account…
+        </div>
+      )
     }
 
     if (!session) {
       return (
-        <div className="max-w-lg mx-auto border border-gold/30 bg-black/30 p-7 sm:p-10 text-center">
-          <Lock size={28} className="mx-auto text-gold mb-4" />
-          <h2 className="font-display text-2xl sm:text-3xl text-white uppercase">Sign in to view history</h2>
-          <p className="text-white/55 text-sm leading-relaxed mt-3 mb-6">
+        <div className="surface-card max-w-lg mx-auto p-7 sm:p-10 text-center">
+          <span
+            className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center"
+            style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border)' }}
+          >
+            <Lock size={22} />
+          </span>
+          <p className="kicker mb-2">Private records</p>
+          <h2 className="font-display text-2xl sm:text-[2rem] leading-tight" style={{ color: 'var(--text)' }}>
+            Sign in to view history
+          </h2>
+          <p className="text-sm leading-relaxed mt-3 mb-6" style={{ color: 'var(--text-muted)' }}>
             Your paid gifts and official receipts are private and available only to your signed-in account.
           </p>
-          <button type="button" onClick={() => signIn('google', { callbackUrl: '/support/history' })} className="btn-gold px-6 py-3 text-sm uppercase tracking-wider font-semibold">
+          <button
+            type="button"
+            onClick={() => signIn('google', { callbackUrl: '/support/history' })}
+            className="btn-gold"
+          >
             Sign in with Google
           </button>
         </div>
@@ -164,14 +195,39 @@ export default function GiftHistoryPage() {
     }
 
     if (loading && records.length === 0) {
-      return <div className="text-center py-20 text-white/50 text-sm uppercase tracking-widest">Loading your gift history…</div>
+      return (
+        <div>
+          <div className="text-center pb-5 font-script text-lg" style={{ color: 'var(--text-muted)' }}>
+            Loading your gift history…
+          </div>
+          <div className="space-y-3" aria-hidden="true">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="surface-card p-4 sm:p-5 flex items-start gap-4 animate-pulse">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 sleeve" style={{ background: 'var(--bg-elev)' }} />
+                <div className="flex-1 space-y-2.5 py-1">
+                  <div className="h-3 w-24 rounded-sm" style={{ background: 'var(--bg-elev)' }} />
+                  <div className="h-5 w-2/3 rounded-sm" style={{ background: 'var(--bg-elev)' }} />
+                  <div className="h-3 w-1/2 rounded-sm" style={{ background: 'var(--bg-elev)' }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )
     }
 
     if (error && records.length === 0) {
       return (
-        <div className="max-w-lg mx-auto border border-red-400/30 bg-red-400/5 p-7 text-center">
-          <p className="text-red-200 text-sm">{error}</p>
-          <button type="button" onClick={() => fetchHistory(page)} className="mt-5 inline-flex items-center gap-2 border border-white/20 text-white/75 px-4 py-2 text-xs uppercase tracking-widest hover:border-gold hover:text-gold">
+        <div
+          className="surface-card max-w-lg mx-auto p-7 text-center"
+          style={{ borderColor: 'rgba(239, 68, 68, 0.4)' }}
+        >
+          <p className="text-sm font-medium text-red-600 dark:text-red-300">{error}</p>
+          <button
+            type="button"
+            onClick={() => fetchHistory(page)}
+            className="btn-outline mt-5 !min-h-[42px] !px-4 !py-2 text-[13px]"
+          >
             <RefreshCw size={14} /> Try again
           </button>
         </div>
@@ -180,54 +236,92 @@ export default function GiftHistoryPage() {
 
     if (records.length === 0) {
       return (
-        <div className="max-w-lg mx-auto border border-white/10 bg-black/25 p-8 sm:p-12 text-center">
-          <History size={32} className="mx-auto text-gold/70 mb-4" />
-          <h2 className="font-display text-2xl text-white uppercase">No gifts yet</h2>
-          <p className="text-white/50 text-sm mt-3 mb-6">Your completed and pending gifts will appear here after checkout.</p>
-          <Link href="/support" className="btn-gold inline-flex items-center gap-2 px-5 py-3 text-xs uppercase tracking-wider font-semibold">Browse gifts</Link>
+        <div className="surface-card max-w-lg mx-auto p-8 sm:p-12 text-center">
+          <span
+            className="w-14 h-14 rounded-full mx-auto mb-4 flex items-center justify-center"
+            style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--border)' }}
+          >
+            <History size={23} />
+          </span>
+          <h2 className="font-display text-2xl sm:text-[2rem] leading-tight" style={{ color: 'var(--text)' }}>
+            No gifts yet
+          </h2>
+          <p className="text-sm leading-relaxed mt-3 mb-6" style={{ color: 'var(--text-muted)' }}>
+            Your completed and pending gifts will appear here after checkout.
+          </p>
+          <Link href="/support" className="btn-gold">
+            Browse gifts
+          </Link>
         </div>
       )
     }
 
     return (
       <>
-        <div className="flex items-center justify-between gap-3 mb-4 text-white/45 text-[10px] sm:text-xs uppercase tracking-widest">
+        <div className="flex items-center justify-between gap-3 mb-4 text-[12.5px]" style={{ color: 'var(--text-dim)' }}>
           <span>{pagination.total.toLocaleString()} record{pagination.total === 1 ? '' : 's'}</span>
-          <span>Newest first</span>
+          <span className="font-script text-[15px]">Newest first</span>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-3 sm:space-y-4">
           {records.map(record => (
-            <article key={record._id} className="border border-white/10 bg-black/30 p-4 sm:p-5">
+            <article key={record._id} className="surface-card p-4 sm:p-5">
               <div className="flex items-start gap-3 sm:gap-4">
                 {record.productImageUrl ? (
-                  <img src={record.productImageUrl} alt="" className="w-16 h-16 sm:w-20 sm:h-20 object-cover border border-gold/30 bg-black/30 flex-shrink-0" />
+                  <img
+                    src={record.productImageUrl}
+                    alt=""
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover sleeve flex-shrink-0"
+                    style={{ border: '1px solid var(--border)', background: 'var(--bg-elev)' }}
+                  />
                 ) : (
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center border border-gold/30 bg-gold/5 text-2xl flex-shrink-0">🎁</div>
+                  <div
+                    className="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center text-2xl flex-shrink-0 sleeve"
+                    style={{ border: '1px solid var(--border)', background: 'var(--bg-elev)' }}
+                  >
+                    🎁
+                  </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-gold text-[10px] uppercase tracking-[0.18em]">{record.productName ? 'Virtual TikTok Live Gift' : giftLabel(record)}</p>
-                      <h2 className="font-display text-lg sm:text-xl text-white uppercase leading-tight mt-1 break-words">{recordTitle(record)}</h2>
+                      <p className="font-script text-[13px] leading-none" style={{ color: 'var(--gold)' }}>
+                        {record.productName ? 'Virtual TikTok Live Gift' : giftLabel(record)}
+                      </p>
+                      <h2 className="font-display font-medium text-lg sm:text-xl leading-tight mt-1.5 break-words" style={{ color: 'var(--text)' }}>
+                        {recordTitle(record)}
+                      </h2>
                     </div>
-                    <span className={`border px-2 py-1 text-[9px] uppercase tracking-widest font-semibold ${statusClass(record.status)}`}>{record.status}</span>
+                    <StatusPill status={record.status} />
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-white/45 text-[10px] sm:text-xs">
+
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2.5 text-[11.5px] sm:text-xs" style={{ color: 'var(--text-muted)' }}>
                     <span className="inline-flex items-center gap-1"><CalendarDays size={12} /> {formatDate(record.createdAt)}</span>
                     <span>{paymentLabel(record)}</span>
-                    {record.shortCode && <span className="font-mono text-gold/80">{record.shortCode}</span>}
+                    {record.shortCode && <span className="font-mono" style={{ color: 'var(--gold)' }}>{record.shortCode}</span>}
                     {record.provider === 'cashapp' && record.cashAppReviewStatus && (
-                      <span className={record.cashAppReviewStatus === 'approved' ? 'text-emerald-300' : ['rejected', 'failed'].includes(record.cashAppReviewStatus) ? 'text-red-300' : 'text-amber-200'}>
+                      <span className={record.cashAppReviewStatus === 'approved' ? 'text-emerald-700 dark:text-emerald-300' : ['rejected', 'failed'].includes(record.cashAppReviewStatus) ? 'text-red-700 dark:text-red-300' : 'text-amber-700 dark:text-amber-200'}>
                         Proof: {record.cashAppReviewStatus.replace('_', ' ')}
                       </span>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-end justify-between gap-3 mt-4">
+
+                  <div
+                    className="flex flex-wrap items-end justify-between gap-3 mt-4 pt-3.5"
+                    style={{ borderTop: '1px solid var(--border)' }}
+                  >
                     <div>
-                      <p className="font-display text-xl sm:text-2xl gold-text">{formatUSD(record.amountUsd)} · {formatPHP(record.amountPhp)}</p>
-                      <p className="text-white/35 text-[10px] mt-1">FX rate: $1 ≈ ₱{Number(record.exchangeRate || 0).toFixed(4)}</p>
+                      <p className="font-display font-semibold text-xl sm:text-2xl leading-none" style={{ color: 'var(--gold)' }}>
+                        {formatUSD(record.amountUsd)} · {formatPHP(record.amountPhp)}
+                      </p>
+                      <p className="text-[11px] mt-1.5" style={{ color: 'var(--text-dim)' }}>
+                        FX rate: $1 ≈ ₱{Number(record.exchangeRate || 0).toFixed(4)}
+                      </p>
                     </div>
-                    <button type="button" onClick={() => openReceipt(record)} className="inline-flex items-center justify-center gap-2 border border-gold/50 text-gold hover:bg-gold/10 px-3.5 py-2.5 text-[10px] uppercase tracking-widest font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => openReceipt(record)}
+                      className="btn-outline !min-h-[40px] !px-4 !py-2 text-[12.5px]"
+                    >
                       <FileText size={14} /> View receipt
                     </button>
                   </div>
@@ -238,12 +332,24 @@ export default function GiftHistoryPage() {
         </div>
 
         {pagination.totalPages > 1 && (
-          <nav aria-label="Gift history pages" className="flex items-center justify-center gap-3 mt-7">
-            <button type="button" onClick={() => changePage(page - 1)} disabled={page <= 1 || loading} className="inline-flex items-center gap-1 border border-white/15 text-white/70 px-3 py-2 text-[10px] uppercase tracking-widest disabled:opacity-30">
+          <nav aria-label="Gift history pages" className="flex items-center justify-center gap-3 mt-8">
+            <button
+              type="button"
+              onClick={() => changePage(page - 1)}
+              disabled={page <= 1 || loading}
+              className="btn-outline !min-h-[40px] !px-4 !py-2 text-[12.5px] disabled:opacity-35"
+            >
               <ChevronLeft size={14} /> Previous
             </button>
-            <span className="text-white/50 text-[10px] uppercase tracking-widest">Page {page} of {pagination.totalPages}</span>
-            <button type="button" onClick={() => changePage(page + 1)} disabled={page >= pagination.totalPages || loading} className="inline-flex items-center gap-1 border border-white/15 text-white/70 px-3 py-2 text-[10px] uppercase tracking-widest disabled:opacity-30">
+            <span className="font-script text-[15px]" style={{ color: 'var(--text-muted)' }}>
+              Page {page} of {pagination.totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => changePage(page + 1)}
+              disabled={page >= pagination.totalPages || loading}
+              className="btn-outline !min-h-[40px] !px-4 !py-2 text-[12.5px] disabled:opacity-35"
+            >
               Next <ChevronRight size={14} />
             </button>
           </nav>
@@ -253,28 +359,45 @@ export default function GiftHistoryPage() {
   }
 
   return (
-    <div className="relative overflow-hidden cinematic-dark min-h-[70vh]" style={{ background: 'radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.16) 0%, rgba(0,0,0,0) 42%), #0A0806' }}>
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-18 lg:py-24">
-        <div className="flex items-center justify-between gap-4 mb-8">
-          <Link href="/support" className="inline-flex items-center gap-2 text-white/60 hover:text-gold text-xs uppercase tracking-widest">
-            <ArrowLeft size={15} /> Back to Support
-          </Link>
-          {session && <span className="text-white/40 text-[10px] uppercase tracking-widest truncate">{session.user?.email}</span>}
-        </div>
+    <div className="relative overflow-hidden min-h-[70vh]" style={{ background: 'var(--bg)' }}>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+        style={{ background: 'radial-gradient(ellipse 58% 70% at 82% 0%, rgb(var(--accent-rgb) / 0.09), transparent 70%)' }}
+      />
 
-        <header className="text-center mb-9 sm:mb-12">
-          <div className="inline-flex items-center gap-2 border border-gold/40 bg-black/30 px-4 py-2 text-gold text-[10px] sm:text-xs uppercase tracking-[0.28em] font-semibold">
-            <History size={14} /> Your account
+      <div className="shell relative z-10 py-10 sm:py-14 lg:py-20">
+        <div className="max-w-4xl mx-auto">
+          <div className="flex items-center justify-between gap-4 mb-8">
+            <Link
+              href="/support"
+              className="inline-flex items-center gap-2 text-[13px] transition-colors hover:!text-[var(--gold)]"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              <ArrowLeft size={15} /> Back to support
+            </Link>
+            {session && (
+              <span className="text-[12px] truncate" style={{ color: 'var(--text-dim)' }}>{session.user?.email}</span>
+            )}
           </div>
-          <h1 className="font-display font-bold uppercase gold-text leading-[0.9] mt-6" style={{ fontSize: 'clamp(42px, 9vw, 86px)', letterSpacing: '0.03em' }}>
-            Gift History
-          </h1>
-          <p className="text-white/65 max-w-xl mx-auto mt-5 leading-relaxed text-sm sm:text-base">
-            Find your previous gift payments and reopen the official receipt anytime.
-          </p>
-        </header>
 
-        {renderPage()}
+          <header className="text-center mb-9 sm:mb-12">
+            <p className="kicker mb-3 inline-flex items-center gap-2">
+              <History size={15} /> Your account
+            </p>
+            <h1
+              className="font-display font-medium tracking-[-0.03em]"
+              style={{ color: 'var(--text)', fontSize: 'clamp(2.7rem, 8vw, 4.9rem)', lineHeight: 0.95 }}
+            >
+              Gift <span className="font-script" style={{ color: 'var(--gold)', fontWeight: 420 }}>history</span>
+            </h1>
+            <p className="max-w-xl mx-auto mt-5 leading-relaxed text-[15px] sm:text-base" style={{ color: 'var(--text-muted)' }}>
+              Find your previous gift payments and reopen the official receipt anytime.
+            </p>
+          </header>
+
+          {renderPage()}
+        </div>
       </div>
 
       {receiptOpen && (
@@ -283,7 +406,7 @@ export default function GiftHistoryPage() {
           loading={receiptLoading}
           error={receiptError}
           fallback={{
-            artistName: selectedRecord?.artistName || 'Blacklist Studios',
+            artistName: selectedRecord?.artistName || 'Beyond Legacy',
             giftType: selectedRecord?.giftType || 'gift',
             amountPesos: selectedRecord?.amountPhp || 0,
           }}

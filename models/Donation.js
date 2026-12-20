@@ -37,7 +37,7 @@ const DonationSchema = new mongoose.Schema({
   paymongoPaymentId: { type: String, default: '' },    // PayMongo Payment ID (pay_xxx)
   paymongoReferenceNo: { type: String, default: '' },  // dle_<donationId> reference
   checkoutUrl: { type: String, default: '' },          // PayMongo hosted checkout URL
-  // Human-friendly order code quoted by buyers in TikTok live chat (e.g. BLS-7K29FX).
+  // Human-friendly order code quoted by buyers in TikTok live chat (e.g. BL-7K29FX).
   // Generated at donation creation; unique index prevents collisions.
   // Omit until assigned: an empty-string default would still be indexed by MongoDB
   // and would make the second pending donation collide on the unique sparse index.
@@ -72,7 +72,7 @@ const DonationSchema = new mongoose.Schema({
   adminCompletionNotificationLastError: { type: String, default: '' },
 }, { timestamps: true })
 
-// All money goes to DLE Entertainment's single company account via PayMongo.
+// All money goes to Beyond Legacy's single company account via PayMongo.
 // Separation to artists is handled manually by management.
 
 const ExistingDonation = mongoose.models.Donation

@@ -1,7 +1,7 @@
 'use client'
 /**
  * ============================================================================
- *  DLE ENTERTAINMENT — HOMEPAGE (Figma pixel-perfect port)
+ *  BEYOND LEGACY — HOMEPAGE (Figma pixel-perfect port)
  *  Source of truth: Index.txt (Figma-to-code export)
  *  Filename intentionally kept as "Index" to match the Figma export
  * ============================================================================
@@ -11,11 +11,11 @@
  *
  *  Image files expected in /public/figma/ (use the exact Figma filenames —
  *  do NOT rename them):
- *    3d-LOGO-FRONT-DLE-2026-1.png        – big DLE logo in hero (silver area)
- *    3d-LOGO-FRONT-DLE-2026-2.png        – small DLE shield in header
- *    3d-LOGO-FRONT-DLE-2026-3.png        – DLE watermark behind talents
- *    3d-LOGO-FRONT-DLE-2026-4.png        – DLE logo inside ABOUT card
- *    3d-LOGO-FRONT-DLE-2026-5.png        – big DLE logo in footer
+ *    /beyond-legacy/logo-white.png       – official Beyond Legacy logo in hero (silver area)
+ *    /beyond-legacy/logo-sm-white.png    – small official Beyond Legacy logo in header
+ *    /beyond-legacy/logo-white.png       – Beyond Legacy watermark behind talents
+ *    /beyond-legacy/logo-white.png       – Beyond Legacy logo inside ABOUT card
+ *    /beyond-legacy/logo-white.png       – official Beyond Legacy logo in footer
  *    201440220-db7d4816-933c-40a5-8451-606d817bde5f-1.png – header grunge
  *    google-2991148-1.png                – Google "G" logo for Sign in button
  *    image.png                           – music logo / artwork behind Talents
@@ -37,11 +37,11 @@ import Link from 'next/link'
 
 /* ------------------------------- image paths ------------------------------ */
 const IMG = {
-  logo1:      '/figma/3d-LOGO-FRONT-DLE-2026-1.png',
-  logo2:      '/figma/3d-LOGO-FRONT-DLE-2026-2.png',
-  logo3:      '/figma/3d-LOGO-FRONT-DLE-2026-3.png',
-  logo4:      '/figma/3d-LOGO-FRONT-DLE-2026-4.png',
-  logo5:      '/figma/3d-LOGO-FRONT-DLE-2026-5.png',
+  logo1:      '/beyond-legacy/logo-white.png',
+  logo2:      '/beyond-legacy/logo-sm-white.png',
+  logo3:      '/beyond-legacy/logo-white.png',
+  logo4:      '/beyond-legacy/logo-white.png',
+  logo5:      '/beyond-legacy/logo-white.png',
   headerTex:  '/figma/201440220-db7d4816-933c-40a5-8451-606d817bde5f-1.png',
   google:     '/figma/google-2991148-1.png',
   musicLogo:  '/figma/image.png',
@@ -77,19 +77,19 @@ const faqItems = [
   ['WHAT PAYMENT METHODS DO YOU ACCEPT?',
    'Available payment options (QR Ph, GCash, Maya, cards, online banking, 7-Eleven) are shown securely during checkout.'],
   ['HOW DOES THE MONEY REACH THE ARTIST?',
-   'Funds are routed through official DLE PayMongo accounts and distributed according to artist contracts.'],
+   'Funds are routed through official Beyond Legacy PayMongo accounts and distributed according to artist contracts.'],
   ['CAN I GET A REFUND?',
-   'For urgent donation or refund support, contact DLE at info@dle-entertainment.com with your PayMongo reference number.'],
+   'For urgent donation or refund support, contact Beyond Legacy at info@beyondlegacy.com with your PayMongo reference number.'],
   ['HOW DO I DOWNLOAD MUSIC?',
    'Sign in with Google, then select a track or album download.'],
-  ['CAN I AUDITION OR JOIN DLE?',
+  ['CAN I AUDITION OR JOIN BEYOND LEGACY?',
    'Use the contact form to submit a business or artist inquiry.'],
 ]
 
 const footerColumns = [
   ['QUICK LINKS', ['About Us', 'FAQ', 'Contact', 'Music', 'Artists']],
   ['LEGAL',       ['Terms of Service', 'Privacy Policy', 'Support']],
-  ['CONNECT',     ['info@dle-entertainment.com', 'dle-entertainment.com']],
+  ['CONNECT',     ['info@beyondlegacy.com', 'beyondlegacy.com']],
 ]
 
 const PLACEHOLDER_CARDS = [
@@ -196,7 +196,7 @@ export default function Frame() {
 
         {/* ========================= HERO ========================= */}
         <section id="hero" className="relative h-[1037px] bg-[#ababab]">
-          <header className="absolute inset-x-0 top-0 z-20 h-[150px] bg-[#726a56]">
+          <header className="absolute inset-x-0 top-0 z-20 h-[150px] bg-[#1A1A1A]">
             <img
               className="absolute inset-0 h-[150px] w-[1920px] object-cover mix-blend-soft-light"
               src={IMG.headerTex} alt=""
@@ -214,26 +214,26 @@ export default function Frame() {
                     type="button"
                     onClick={() => scrollToSection(target)}
                     className={`absolute top-[50px] ${positions[index]} h-[51px] px-[33px] text-[25px] font-medium leading-[51px] text-white transition-colors hover:opacity-80 ${index === 0 ? 'rounded-[100px] bg-[#141414]' : ''}`}
-                    style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}
+                    style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}
                   >
                     {label}
                   </button>
                 )
               })}
             </nav>
-            <Link href="/" aria-label="DLE Home">
+            <Link href="/" aria-label="Beyond Legacy Home">
               <img
                 className="absolute left-[891px] top-6 h-[103px] w-[138px] object-contain"
                 src={IMG.logo2}
-                alt="DLE Entertainment"
-                onError={(e) => { e.currentTarget.src = '/dlelogo/dle-logo-sm.png' }}
+                alt="Beyond Legacy"
+                onError={(e) => { e.currentTarget.src = '/beyond-legacy/logo-sm-white.png' }}
               />
             </Link>
             <button
               type="button"
               onClick={() => signedIn ? null : signIn('google')}
               className="absolute left-[1627px] top-9 h-[79px] w-[267px] rounded-[10px] bg-[linear-gradient(90deg,#141414_0%,#2b2b2b_100%)] text-[25px] font-medium text-white transition-opacity hover:opacity-90"
-              style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}
+              style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}
             >
               {signedIn ? (session?.user?.name?.split(' ')[0]?.toUpperCase() || 'SIGNED IN') : 'SIGN IN'}
             </button>
@@ -242,13 +242,13 @@ export default function Frame() {
           <img
             className="absolute left-[332px] top-[244px] h-[191px] w-[257px] object-contain"
             src={IMG.logo1}
-            alt="DLE Entertainment"
-            onError={(e) => { e.currentTarget.src = '/dlelogo/dle-logo.png' }}
+            alt="Beyond Legacy"
+            onError={(e) => { e.currentTarget.src = '/beyond-legacy/logo-white.png' }}
           />
           <img
             className="absolute left-[1266px] top-[231px] h-[806px] w-[654px] object-contain object-bottom"
             src={IMG.heroArtist}
-            alt="DLE featured artist"
+            alt="Beyond Legacy featured artist"
             onError={(e) => {
               e.currentTarget.src = '/uploads/images/home/hero-artist-2.png'
               e.currentTarget.onerror = () => { e.currentTarget.src = '/uploads/character 2.png' }
@@ -256,30 +256,30 @@ export default function Frame() {
           />
 
           <div className="absolute left-[171px] top-[455px] text-center text-[130px] leading-[104px] text-black"
-               style={{ fontFamily: "'Imperial Script', 'Great Vibes', 'Brush Script MT', cursive" }}>
+               style={{ fontFamily: "Cormorant Garamond, Georgia, serif" }}>
             R
           </div>
           <div className="absolute left-[256px] top-[492px] text-6xl leading-[48px] text-black"
-               style={{ fontFamily: "'Imperial Script', 'Great Vibes', 'Brush Script MT', cursive" }}>
+               style={{ fontFamily: "Cormorant Garamond, Georgia, serif" }}>
             edifining The
           </div>
-          <h1 className="absolute left-[188px] top-[524px] text-center text-[200px] font-black uppercase leading-[160px] text-[#4d3c13]"
-              style={{ fontFamily: "'Helvetica Neue Condensed Black', 'Oswald', 'Impact', 'Arial Narrow', sans-serif", letterSpacing: '-0.02em' }}>
+          <h1 className="absolute left-[188px] top-[524px] text-center text-[200px] font-black uppercase leading-[160px] text-[#111111]"
+              style={{ fontFamily: "Bodoni Moda, Georgia, serif", letterSpacing: '-0.02em' }}>
             VISION
           </h1>
           <p className="absolute left-[267px] top-[721px] w-[410px] text-center text-xl leading-[22.8px] text-black"
-             style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}>
-            Elite infrastructure for artists who choose to Do Life Electric.
+             style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}>
+            Elite infrastructure for artists who choose to Beyond Legacy.
           </p>
           <p className="absolute left-[823px] top-[564px] text-3xl leading-[30px] text-black"
-             style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
-            {'{{ DLE montage home video }}'}
+             style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
+            {'{{ Beyond Legacy montage home video }}'}
           </p>
           <button
             type="button"
             onClick={() => scrollToSection('talents')}
-            className="absolute left-[284px] top-[791px] h-[65px] w-[354px] rounded-[10px] bg-[linear-gradient(90deg,#4d3c14_0%,#7d642b_100%)] text-xl font-bold text-white transition-opacity hover:opacity-90"
-            style={{ fontFamily: "'Montserrat', 'Helvetica Neue', sans-serif", fontWeight: 700 }}
+            className="absolute left-[284px] top-[791px] h-[65px] w-[354px] rounded-[10px] bg-[linear-gradient(90deg,#111111_0%,#2B2B2B_100%)] text-xl font-bold text-white transition-opacity hover:opacity-90"
+            style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}
           >
             EXPLORE THE ROSTER
           </button>
@@ -287,7 +287,7 @@ export default function Frame() {
             type="button"
             onClick={() => scrollToSection('about')}
             className="absolute left-[284px] top-[871px] h-[65px] w-[354px] rounded-[10px] bg-[linear-gradient(90deg,#141414_0%,#2b2b2b_100%)] text-xl font-bold text-white transition-opacity hover:opacity-90"
-            style={{ fontFamily: "'Montserrat', 'Helvetica Neue', sans-serif", fontWeight: 700 }}
+            style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}
           >
             OUR STORY
           </button>
@@ -305,23 +305,23 @@ export default function Frame() {
           />
           <img
             className="absolute left-[610px] top-[83px] h-[1120px] w-[1896px] object-contain opacity-15"
-            src={IMG.musicLogo} alt="DLE visual artwork"
+            src={IMG.musicLogo} alt="Beyond Legacy visual artwork"
             onError={(e) => { e.currentTarget.style.display = 'none' }}
           />
           <img
             className="absolute left-[14px] top-[1114px] h-[1120px] w-[1896px] object-contain opacity-10"
-            src={IMG.logo3} alt="DLE visual artwork"
-            onError={(e) => { e.currentTarget.src = '/dlelogo/dle-logo.png' }}
+            src={IMG.logo3} alt="Beyond Legacy visual artwork"
+            onError={(e) => { e.currentTarget.src = '/beyond-legacy/logo-white.png' }}
           />
           <div className="absolute left-[-453px] top-[198px] h-[949px] w-[651px] rounded-full bg-[#141414] blur-[250px]" />
           <div className="absolute left-[1714px] top-[198px] h-[949px] w-[651px] rounded-full bg-[#141414] blur-[250px]" />
 
-          <h2 className="absolute left-[610px] top-[83px] text-[100px] font-bold leading-[92px] text-[#967625]"
-              style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+          <h2 className="absolute left-[610px] top-[83px] text-[100px] font-bold leading-[92px] text-[#FFFFFF]"
+              style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
             OUR TALENTS
           </h2>
           <p className="absolute left-[251px] top-[209px] w-[1418px] text-xl font-bold leading-[24px] text-white/90"
-             style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+             style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
             Browse all groups and artists. Click any card or member name to watch their video and send gifts.
             Every artist — solo or in a group — is listed below.
           </p>
@@ -339,7 +339,7 @@ export default function Frame() {
               onChange={(event) => setTalentQuery(event.target.value)}
               placeholder="Search artists by name, title..."
               className="relative h-full w-full bg-transparent px-[74px] text-xl text-[#ababab] placeholder:text-[#ababab]/60 focus:outline-none"
-              style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+              style={{ fontFamily: "Manrope, system-ui, sans-serif" }}
             />
           </div>
 
@@ -352,10 +352,10 @@ export default function Frame() {
                 onClick={() => setTalentFilter(filter)}
                 className={`h-[65px] w-[143px] border text-[25px] font-medium transition-colors ${
                   talentFilter === filter
-                    ? 'border-[#4d3c13] bg-[#4d3c13] text-white'
+                    ? 'border-[#111111] bg-[#111111] text-white'
                     : 'border-white text-white hover:bg-white/10'
                 }`}
-                style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}
+                style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}
               >
                 {filter}
               </button>
@@ -367,7 +367,7 @@ export default function Frame() {
                style={{ overflowX: 'auto' }}>
             {filteredCards.length === 0 && (
               <p className="w-full text-center text-white/60 text-2xl pt-20"
-                 style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+                 style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
                 No artists match your search.
               </p>
             )}
@@ -390,17 +390,17 @@ export default function Frame() {
                     <div className="absolute inset-0 bg-gradient-to-br from-[#3d3c3c] to-[#141414]" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-0 h-[205px] w-full rounded-b-[30px] border border-black bg-[linear-gradient(99deg,#4d3c14_0%,#a17e27_100%)] p-[25px]">
+                  <div className="absolute bottom-0 h-[205px] w-full rounded-b-[30px] border border-black bg-[linear-gradient(99deg,#111111_0%,#333333_100%)] p-[25px]">
                     <h3 className="text-[35px] font-bold leading-none text-white"
-                        style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+                        style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
                       {card.name}
                     </h3>
                     <p className="mt-3 text-xl leading-snug text-white/90"
-                       style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+                       style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
                       {card.bio}
                     </p>
                     <strong className="absolute bottom-6 right-6 text-[35px] text-white/95"
-                            style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+                            style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
                       {card.group}
                     </strong>
                   </div>
@@ -415,12 +415,12 @@ export default function Frame() {
           id="music"
           className="relative h-[996px] bg-[linear-gradient(180deg,#141414_0%,#3d3c3c_50%,#141414_100%)]"
         >
-          <h2 className="absolute left-[666px] top-[60px] text-[100px] font-bold leading-[92px] text-[#977725]"
-              style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+          <h2 className="absolute left-[666px] top-[60px] text-[100px] font-bold leading-[92px] text-[#FFFFFF]"
+              style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
             OUR MUSIC
           </h2>
           <p className="absolute left-[725px] top-[186px] text-xl font-bold text-white/90"
-             style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+             style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
             Pick an album to listen to — tap any song to play.
           </p>
 
@@ -436,7 +436,7 @@ export default function Frame() {
               onChange={(event) => setMusicQuery(event.target.value)}
               placeholder="Search songs, artists, albums..."
               className="relative h-full w-full bg-transparent px-[68px] text-xl text-[#ababab] placeholder:text-[#ababab]/60 focus:outline-none"
-              style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+              style={{ fontFamily: "Manrope, system-ui, sans-serif" }}
             />
           </div>
 
@@ -447,34 +447,34 @@ export default function Frame() {
                 type="button"
                 onClick={() => setPlayingTrack(playingTrack === index ? null : index)}
                 className={`relative h-[121px] w-[370px] flex-shrink-0 rounded-[20px] border-2 text-left transition-colors ${
-                  playingTrack === index ? 'border-[#a17e27]' : 'border-[#553d03] hover:border-[#a17e27]/70'
-                } bg-[linear-gradient(133deg,#4d3d15_0%,#7d642b_100%)]`}
+                  playingTrack === index ? 'border-[#333333]' : 'border-[#333333] hover:border-[#333333]/70'
+                } bg-[linear-gradient(133deg,#111111_0%,#2B2B2B_100%)]`}
               >
                 <span className="absolute left-3.5 top-2.5 flex h-[102px] w-[104px] items-center justify-center rounded-[20px] bg-white">
-                  <span className="text-3xl text-[#4d3d15]">♪</span>
+                  <span className="text-3xl text-[#111111]">♪</span>
                 </span>
                 <span className="absolute left-32 top-7 truncate pr-3 text-[35px] font-bold leading-[32px] text-white"
-                      style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700, maxWidth: '220px' }}>
+                      style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700, maxWidth: '220px' }}>
                   {title}
                 </span>
                 <span className="absolute left-32 top-[61px] truncate pr-3 text-xl text-white/85"
-                      style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", maxWidth: '220px' }}>
+                      style={{ fontFamily: "Manrope, system-ui, sans-serif", maxWidth: '220px' }}>
                   {composer}
                 </span>
               </button>
             ))}
           </div>
 
-          <div className="absolute left-[496px] top-[751px] h-[175px] w-[919px] rounded-[20px] bg-[#7a622a45]" />
+          <div className="absolute left-[496px] top-[751px] h-[175px] w-[919px] rounded-[20px] bg-[#2B2B2B45]" />
           <p className="absolute left-[538px] top-[784px] w-[835px] text-center text-[25px] font-medium text-white/95"
-             style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}>
+             style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}>
             Streaming is free for everyone — sign in with Google to download tracks.
           </p>
           <button
             type="button"
             onClick={() => signedIn ? (window.location.href = '/music') : signIn('google')}
-            className="absolute left-[785px] top-[831px] h-[65px] w-[354px] rounded-[10px] bg-[linear-gradient(90deg,#4d3c14_0%,#7d642b_100%)] text-xl font-bold text-white transition-opacity hover:opacity-90"
-            style={{ fontFamily: "'Montserrat', 'Helvetica Neue', sans-serif", fontWeight: 700 }}
+            className="absolute left-[785px] top-[831px] h-[65px] w-[354px] rounded-[10px] bg-[linear-gradient(90deg,#111111_0%,#2B2B2B_100%)] text-xl font-bold text-white transition-opacity hover:opacity-90"
+            style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}
           >
             {signedIn ? 'GO TO MUSIC' : 'SIGN IN TO DOWNLOAD'}
           </button>
@@ -483,7 +483,7 @@ export default function Frame() {
         {/* ========================= ABOUT ========================= */}
         <section
           id="about"
-          className="relative h-[1151px] overflow-hidden bg-[linear-gradient(180deg,#7b632a_0%,#514017_100%)]"
+          className="relative h-[1151px] overflow-hidden bg-[linear-gradient(180deg,#1A1A1A_0%,#111111_100%)]"
         >
           <img
             className="absolute inset-0 h-full w-full object-cover mix-blend-overlay opacity-60"
@@ -492,45 +492,45 @@ export default function Frame() {
           />
           <img
             className="absolute left-0 top-0 h-[1153px] w-[1359px] object-cover opacity-60"
-            src={IMG.storyBg} alt="DLE artist story background"
+            src={IMG.storyBg} alt="Beyond Legacy artist story background"
             onError={(e) => { e.currentTarget.style.display = 'none' }}
           />
           <img
             className="absolute left-11 top-0 h-[1165px] w-[944px] object-contain object-left-bottom"
-            src={IMG.storyLeft} alt="DLE artist"
+            src={IMG.storyLeft} alt="Beyond Legacy artist"
             onError={(e) => {
               e.currentTarget.src = '/uploads/images/home/about-artist.png'
               e.currentTarget.onerror = () => { e.currentTarget.src = '/uploads/character.png' }
             }}
           />
 
-          <article className="absolute left-[524px] top-[68px] h-[979px] w-[1190px] rounded-[30px] border-[10px] border-[#7a6431] bg-[#534831]/95 backdrop-blur-[2px]">
+          <article className="absolute left-[524px] top-[68px] h-[979px] w-[1190px] rounded-[30px] border-[10px] border-[#2B2B2B] bg-[#1A1A1A]/95 backdrop-blur-[2px]">
             <img
               className="absolute left-[587px] top-[51px] h-[161px] w-[268px] object-contain"
               src={IMG.logo4}
-              alt="DLE Entertainment"
-              onError={(e) => { e.currentTarget.src = '/dlelogo/dle-logo-sm.png' }}
+              alt="Beyond Legacy"
+              onError={(e) => { e.currentTarget.src = '/beyond-legacy/logo-sm-white.png' }}
             />
             <h2 className="absolute left-[630px] top-[218px] w-[268px] text-center text-xl font-bold text-white"
-                style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
-              DO LIFE ELECTRIC
+                style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
+              BEYOND LEGACY
             </h2>
             <p className="absolute left-[329px] top-[280px] w-[785px] text-center text-xl font-medium leading-[28px] text-white"
-               style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}>
+               style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}>
               IS AN ELITE ENTERTAINMENT COMPANY PROVIDING INFRASTRUCTURE FOR
               ARTISTS WHO CHOOSE TO LIGHT UP THE WORLD.
             </p>
             <p className="absolute left-[342px] top-[375px] w-[757px] text-center text-xl leading-[26px] text-white/90"
-               style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+               style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
               We build platforms, create opportunities, and power the careers of
               tomorrow&apos;s most compelling talents. From vocal powerhouses to
-              master producers, DLE is the home for artists who refuse to dim their
+              master producers, Beyond Legacy is the home for artists who refuse to dim their
               light.
               <br /><br />
               Our fan support platform allows supporters worldwide to send gifts,
               food, clothing, and direct financial support to their favorite
               artists — securely, transparently, and with 100% of funds routed
-              through DLE&apos;s official PayMongo accounts before being distributed
+              through Beyond Legacy&apos;s official PayMongo accounts before being distributed
               to artists according to their contracts.
               <br /><br />
               Every play. Every download. Every gift. Every show. We turn voltage
@@ -545,16 +545,16 @@ export default function Frame() {
               ].map(([title, body]) => (
                 <div
                   key={title}
-                  className="h-[215px] w-[232px] rounded-[10px] border-[3px] border-black bg-[linear-gradient(180deg,#fff_0%,#d7d7d7_100%)] p-4 text-center text-[#4d3d15]"
+                  className="h-[215px] w-[232px] rounded-[10px] border-[3px] border-black bg-[linear-gradient(180deg,#fff_0%,#d7d7d7_100%)] p-4 text-center text-[#111111]"
                 >
                   <strong
                     className={`block font-bold leading-none ${title === 'GLOBAL' ? 'text-[50px]' : 'text-[70px]'}`}
-                    style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}
+                    style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}
                   >
                     {title}
                   </strong>
-                  <p className="mt-4 text-xl font-medium leading-[24px] text-[#4d3d15]"
-                     style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}>
+                  <p className="mt-4 text-xl font-medium leading-[24px] text-[#111111]"
+                     style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}>
                     {body}
                   </p>
                 </div>
@@ -570,10 +570,10 @@ export default function Frame() {
             src={IMG.faqTex} alt=""
             onError={(e) => { e.currentTarget.style.display = 'none' }}
           />
-          <div className="absolute left-[172px] top-[150px] h-[1142px] w-[1575px] rounded-[20px] border-[10px] border-[#4d3c13] bg-[#ae955c4d]" />
-          <div className="absolute left-[264px] top-[64px] h-[137px] w-[1396px] rounded-[20px] border-[5px] border-[#5b4d2a] bg-[#4d3c13]" />
+          <div className="absolute left-[172px] top-[150px] h-[1142px] w-[1575px] rounded-[20px] border-[10px] border-[#111111] bg-[#3333334D]" />
+          <div className="absolute left-[264px] top-[64px] h-[137px] w-[1396px] rounded-[20px] border-[5px] border-[#333333] bg-[#111111]" />
           <h2 className="absolute left-[421px] top-[117px] w-[1080px] text-center text-[50px] font-bold leading-[50px] text-white"
-              style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+              style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
             SUPPORT FREQUENTLY ASKED QUESTIONS
           </h2>
 
@@ -584,27 +584,27 @@ export default function Frame() {
                   type="button"
                   onClick={() => setActiveFaq(activeFaq === index ? null : index)}
                   aria-expanded={activeFaq === index}
-                  className="flex min-h-[107px] w-full items-center justify-center px-6 text-center text-3xl text-white transition-colors hover:text-[#e6cc7a]"
-                  style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+                  className="flex min-h-[107px] w-full items-center justify-center px-6 text-center text-3xl text-white transition-colors hover:text-[#FFFFFF]"
+                  style={{ fontFamily: "Manrope, system-ui, sans-serif" }}
                 >
                   {question}
                 </button>
                 {activeFaq === index && (
                   <p className="px-6 pb-6 text-center text-xl leading-relaxed text-white/90"
-                     style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+                     style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
                     {answer}
                   </p>
                 )}
               </div>
             ))}
             <div className="border-t-[3px] border-white pt-16 text-center text-[40px] text-white"
-                 style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+                 style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
               Still have questions?{' '}
               <button
                 type="button"
                 onClick={() => scrollToSection('contact')}
-                className="font-bold underline hover:text-[#e6cc7a]"
-                style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}
+                className="font-bold underline hover:text-[#FFFFFF]"
+                style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}
               >
                 Contact us.
               </button>
@@ -614,7 +614,7 @@ export default function Frame() {
 
         {/* ========================= CONTACT ========================= */}
         <section id="contact" className="relative h-[747px] bg-[#141414]">
-          <div className="absolute left-[198px] top-[77px] h-[568px] w-[1548px] overflow-hidden rounded-[240px_0px_240px_0px] border-[10px] border-[#4f3e17] bg-[#7d642b]">
+          <div className="absolute left-[198px] top-[77px] h-[568px] w-[1548px] overflow-hidden rounded-[240px_0px_240px_0px] border-[10px] border-[#333333] bg-[#2B2B2B]">
             <img
               className="absolute -left-[30px] -top-[30px] h-[628px] w-[1608px] object-cover mix-blend-overlay opacity-80"
               src={IMG.mask} alt=""
@@ -626,34 +626,34 @@ export default function Frame() {
           </div>
 
           <div className="absolute left-[361px] top-[140px] w-[700px] text-white">
-            <p className="text-xl leading-4" style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+            <p className="text-xl leading-4" style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
               GET IN TOUCH
             </p>
             <h2 className="mt-[35px] text-[50px] font-bold leading-[50px]"
-                style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+                style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
               CONTACT US
             </h2>
             <p className="mt-4 text-[15px] text-white/85"
-               style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+               style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
               Sign in with Google required to send messages (prevents spam)
             </p>
             <a
-              href="mailto:info@dle-entertainment.com"
+              href="mailto:info@beyondlegacy.com"
               className="mt-7 flex h-[50px] w-[207px] items-center justify-center rounded-[50px] bg-white text-center text-[25px] text-black transition-opacity hover:opacity-90"
-              style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}
+              style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}
             >
               DIRECT EMAIL
             </a>
             <p className="mt-3 text-[25px]"
-               style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
-              info@dle-entertainment.com
+               style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
+              info@beyondlegacy.com
             </p>
             <p className="mt-3 text-[25px]"
-               style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
-              dle-entertainment.com
+               style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
+              beyondlegacy.com
             </p>
             <p className="mt-12 w-[658px] text-[25px] leading-[32px]"
-               style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+               style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
               For business inquiries, artist submissions, or fan support questions
               — sign in and send us a message using the form, or email us directly.
               <br />
@@ -662,27 +662,27 @@ export default function Frame() {
             </p>
           </div>
 
-          <div className="absolute left-[1094px] top-[105px] h-[470px] w-[584px] rounded-[50px] border-[5px] border-[#4f3e17] bg-black">
+          <div className="absolute left-[1094px] top-[105px] h-[470px] w-[584px] rounded-[50px] border-[5px] border-[#333333] bg-black">
             <img
               className="absolute left-0 top-[56px] h-[178px] w-[556px] object-contain opacity-30"
               src={IMG.vector2} alt=""
               onError={(e) => { e.currentTarget.style.display = 'none' }}
             />
             <h3 className="absolute left-[147px] top-[105px] w-[300px] text-center text-3xl font-bold text-white"
-                style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+                style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
               {signedIn ? 'SIGNED IN' : 'SIGN IN REQUIRED'}
             </h3>
             <p className="absolute left-[45px] top-[160px] w-[484px] text-center text-xl leading-[26px] text-white/90"
-               style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+               style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
               {signedIn
-                ? 'You are ready to send a message to DLE Entertainment.'
+                ? 'You are ready to send a message to Beyond Legacy.'
                 : 'To help prevent spam and protect our inbox, please sign in with your Google account before sending a message. It only takes a second — we never post anything to your account.'}
             </p>
             <button
               type="button"
               onClick={() => signedIn ? (window.location.href = '/contact') : signIn('google')}
-              className="absolute bottom-[75px] left-[67px] flex h-20 w-[439px] items-center justify-center gap-3 rounded-[10px] bg-[linear-gradient(90deg,#4d3c14_0%,#7d642b_100%)] text-xl font-bold text-white transition-opacity hover:opacity-90"
-              style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}
+              className="absolute bottom-[75px] left-[67px] flex h-20 w-[439px] items-center justify-center gap-3 rounded-[10px] bg-[linear-gradient(90deg,#111111_0%,#2B2B2B_100%)] text-xl font-bold text-white transition-opacity hover:opacity-90"
+              style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}
             >
               <img
                 className="h-[41px] w-[41px] object-contain"
@@ -700,33 +700,33 @@ export default function Frame() {
         </section>
 
         {/* ========================= FOOTER ========================= */}
-        <footer className="relative h-[1193px] border-[5px] border-[#7d642b] bg-[#141414]">
+        <footer className="relative h-[1193px] border-[5px] border-[#2B2B2B] bg-[#141414]">
           <img
             className="absolute left-[825px] top-[55px] h-[191px] w-[257px] object-contain"
             src={IMG.logo5}
-            alt="DLE Entertainment"
-            onError={(e) => { e.currentTarget.src = '/dlelogo/dle-logo.png' }}
+            alt="Beyond Legacy"
+            onError={(e) => { e.currentTarget.src = '/beyond-legacy/logo-white.png' }}
           />
           <p className="absolute left-[403px] top-[291px] w-[1114px] text-center text-3xl text-white/95"
-             style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontWeight: 500 }}>
-            Do Life Electric — Elite infrastructure for those who choose to light up the world.
+             style={{ fontFamily: "Manrope, system-ui, sans-serif", fontWeight: 500 }}>
+            Beyond Legacy — Elite infrastructure for those who choose to light up the world.
           </p>
           <div className="absolute left-32 top-[432px] h-[3px] w-[1651px] bg-white" />
           <div className="absolute left-[183px] top-[514px] grid grid-cols-3 gap-x-[360px] text-white">
             {footerColumns.map(([heading, links]) => (
               <section key={heading} className="w-[230px] text-3xl leading-[38.4px]">
                 <h2 className="mb-[30px] font-bold"
-                    style={{ fontFamily: "'Helvetica Neue', 'Montserrat', sans-serif", fontWeight: 700 }}>
+                    style={{ fontFamily: "Bodoni Moda, Georgia, serif", fontWeight: 700 }}>
                   {heading}
                 </h2>
                 {links.map((link) => {
-                  const isExternal = /@|dle-entertainment\.com$/.test(link)
+                  const isExternal = /@|beyondlegacy\.com$/.test(link)
                   if (isExternal) {
                     const href = link.includes('@') ? `mailto:${link}` : `https://${link}`
                     return (
                       <a key={link} href={href}
-                         className="block text-left text-white/90 hover:text-[#e6cc7a] transition-colors"
-                         style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
+                         className="block text-left text-white/90 hover:text-[#FFFFFF] transition-colors"
+                         style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
                         {link}
                       </a>
                     )
@@ -739,8 +739,8 @@ export default function Frame() {
                         const map = { FAQ: 'faq', Contact: 'contact', Support: 'contact', Music: 'music', Artists: 'talents', 'About Us': 'about' }
                         scrollToSection(map[link] || 'about')
                       }}
-                      className="block text-left text-white/90 hover:text-[#e6cc7a] transition-colors"
-                      style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}
+                      className="block text-left text-white/90 hover:text-[#FFFFFF] transition-colors"
+                      style={{ fontFamily: "Manrope, system-ui, sans-serif" }}
                     >
                       {link}
                     </button>
@@ -751,12 +751,12 @@ export default function Frame() {
           </div>
           <div className="absolute left-32 top-[849px] h-[3px] w-[1651px] bg-white" />
           <p className="absolute left-[575px] top-[925px] w-[770px] text-center text-3xl text-white/95"
-             style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
-            © 2026 DLE ENTERTAINMENT. ALL RIGHTS RESERVED.
+             style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
+            © 2026 BEYOND LEGACY. ALL RIGHTS RESERVED.
           </p>
           <p className="absolute left-[858px] top-[1030px] text-3xl text-white/95"
-             style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif" }}>
-            Do Life Electric
+             style={{ fontFamily: "Manrope, system-ui, sans-serif" }}>
+            Beyond Legacy
           </p>
         </footer>
 

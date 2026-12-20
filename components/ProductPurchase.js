@@ -60,38 +60,69 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
   }
 
   return (
-    <div className="bg-dark-card p-4 sm:p-6">
+    <div className="p-4 sm:p-6" style={{ color: 'var(--text)' }}>
       {onBack && (
-        <button type="button" onClick={onBack} className="flex items-center gap-2 text-white/60 hover:text-gold text-xs uppercase tracking-wider mb-5">
+        <button
+          type="button"
+          onClick={onBack}
+          className="flex items-center gap-2 text-[13px] mb-5 transition-colors hover:!text-[var(--gold)]"
+          style={{ color: 'var(--text-muted)' }}
+        >
           <ArrowLeft size={15} /> Back to product details
         </button>
       )}
 
-      <div className="flex items-start gap-3 mb-5">
-        <div className="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 border border-gold/30 bg-black/30 overflow-hidden">
-          <img src={product.imageUrl} alt="" className="w-full h-full object-cover" />
+      <div className="flex items-start gap-4 mb-5">
+        <div
+          className="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 overflow-hidden sleeve"
+          style={{ border: '1px solid var(--border)', background: 'var(--bg-elev)' }}
+        >
+          <img src={product.imageUrl} alt="" className="mono-art w-full h-full object-cover" />
         </div>
         <div className="min-w-0">
-          <p className="text-gold text-[10px] uppercase tracking-[0.2em] font-semibold">Virtual TikTok Live Gift</p>
-          <h3 className="font-display text-xl sm:text-2xl text-white uppercase leading-tight mt-1">{product.name}</h3>
-          <p className="font-display text-lg gold-text mt-1">{formattedAmount}</p>
-          {product.fxRate && <p className="text-white/35 text-[10px] mt-0.5">Live rate: $1 ≈ ₱{Number(product.fxRate).toFixed(2)}</p>}
+          <p className="font-script text-[14px] leading-none" style={{ color: 'var(--gold)' }}>Virtual TikTok Live Gift</p>
+          <h3 className="font-display font-medium text-xl sm:text-2xl leading-tight mt-1.5 tracking-[-0.02em]" style={{ color: 'var(--text)' }}>
+            {product.name}
+          </h3>
+          <p className="font-display font-semibold text-lg mt-1.5" style={{ color: 'var(--gold)' }}>{formattedAmount}</p>
+          {product.fxRate && (
+            <p className="text-[11px] mt-0.5" style={{ color: 'var(--text-dim)' }}>
+              Live rate: $1 ≈ ₱{Number(product.fxRate).toFixed(2)}
+            </p>
+          )}
         </div>
       </div>
 
       <div className="mb-5">
         {hasLockedArtist && !recipientChangeEnabled ? (
-          <div className="border border-gold/45 bg-gold/[0.08] p-3.5 sm:p-4">
-            <p className="text-gold text-[10px] uppercase tracking-[0.2em] font-semibold">Recipient selected from artist page</p>
-            <div className="mt-1 flex items-center gap-2 text-white">
-              <span className="font-display text-lg sm:text-xl uppercase leading-tight">{contextArtist.name}</span>
-              {contextArtist.isGroup && <span className="text-[10px] uppercase tracking-widest text-gold/80">Group</span>}
+          <div
+            className="p-3.5 sm:p-4"
+            style={{
+              background: 'var(--bg-elev)',
+              border: '1px solid var(--border)',
+              borderLeft: '3px solid var(--gold)',
+              borderRadius: 3,
+            }}
+          >
+            <p className="font-script text-[14px] leading-none" style={{ color: 'var(--gold)' }}>Recipient selected from artist page</p>
+            <div className="mt-2 flex items-center flex-wrap gap-2">
+              <span className="font-display font-medium text-lg sm:text-xl leading-tight" style={{ color: 'var(--text)' }}>{contextArtist.name}</span>
+              {contextArtist.isGroup && (
+                <span
+                  className="font-script text-[13px] px-2 py-0.5"
+                  style={{ color: 'var(--gold)', border: '1px solid var(--border)', borderRadius: 2 }}
+                >
+                  Group
+                </span>
+              )}
             </div>
-            <p className="text-white/45 text-[11px] leading-relaxed mt-1.5">This gift will be recorded for {contextArtist.name}.</p>
+            <p className="text-xs leading-relaxed mt-1.5" style={{ color: 'var(--text-muted)' }}>
+              This gift will be recorded for {contextArtist.name}.
+            </p>
             <button
               type="button"
               onClick={() => setRecipientChangeEnabled(true)}
-              className="mt-3 inline-flex items-center justify-center border border-gold/50 px-3 py-2 text-[10px] uppercase tracking-widest font-semibold text-gold hover:bg-gold hover:text-dark"
+              className="btn-outline mt-3 !min-h-[38px] !px-3.5 !py-2 text-xs"
             >
               Change artist or group
             </button>
@@ -100,14 +131,21 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
           <>
             <label
               htmlFor="support-recipient"
-              className="mb-2 block text-xs font-extrabold uppercase tracking-widest"
-              style={{ color: '#FFFF00', textShadow: '0 0 10px rgba(255,255,0,0.28)' }}
+              className="mb-2 block text-[12.5px] font-semibold"
+              style={{ color: 'var(--text)' }}
             >
-              Who is this gift for? <span style={{ color: '#FFD700' }}>*</span>
+              Who is this gift for? <span style={{ color: 'var(--gold)' }}>*</span>
             </label>
-            <p className="text-white/45 text-[11px] leading-relaxed mb-2">Choose the artist or group who will receive this support. This name will be recorded in Admin → Gifts.</p>
+            <p className="text-xs leading-relaxed mb-2" style={{ color: 'var(--text-muted)' }}>
+              Choose the artist or group who will receive this support. This name will be recorded in Admin → Gifts.
+            </p>
             {initialArtistId && !artistsLoading && (
-              <p className="text-amber-200 text-[11px] leading-relaxed mb-2">That artist or group is no longer available. Please choose another recipient.</p>
+              <p
+                className="text-xs leading-relaxed mb-2 p-2.5"
+                style={{ color: 'var(--text)', background: 'rgba(217,119,6,0.10)', border: '1px solid rgba(217,119,6,0.32)', borderRadius: 2 }}
+              >
+                That artist or group is no longer available. Please choose another recipient.
+              </p>
             )}
             <select
               id="support-recipient"
@@ -115,44 +153,57 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
               onChange={event => setArtistId(event.target.value)}
               disabled={artistsLoading}
               required
-              className="form-input w-full uppercase tracking-wider text-xs transition-shadow focus:shadow-[0_0_0_3px_rgba(255,215,0,0.22),0_0_20px_rgba(255,255,0,0.18)]"
-              style={{
-                backgroundColor: '#FFFF00',
-                color: '#000000',
-                border: '2px solid #FFD700',
-                fontWeight: 'bold',
-                boxShadow: '0 0 0 3px rgba(255,215,0,0.18), 0 0 20px rgba(255,255,0,0.16)',
-              }}
+              className="form-input w-full text-sm"
+              style={{ color: 'var(--text)' }}
             >
-              <option value="" style={{ backgroundColor: '#161616', color: '#FFFFFF', fontWeight: '600' }}>
+              <option value="" style={{ backgroundColor: 'var(--input-bg)', color: 'var(--text)', fontWeight: '600' }}>
                 {artistsLoading ? 'Loading artists…' : 'Select an artist or group'}
               </option>
               {artists.map(artist => (
                 <option
                   key={artist._id}
                   value={artist._id}
-                  style={{ backgroundColor: '#161616', color: '#FFFFFF', fontWeight: '600' }}
+                  style={{ backgroundColor: 'var(--input-bg)', color: 'var(--text)', fontWeight: '600' }}
                 >
                   {artist.name}{artist.isGroup ? ' · Group' : ''}
                 </option>
               ))}
             </select>
             {!artistsLoading && artists.length === 0 && (
-              <p className="text-red-200 text-[11px] mt-2">No active artists are available right now. Please try again later.</p>
+              <p
+                className="text-xs mt-2 p-2.5"
+                style={{ color: 'var(--text)', background: 'rgba(239,68,68,0.10)', border: '1px solid rgba(239,68,68,0.35)', borderRadius: 2 }}
+              >
+                No active artists are available right now. Please try again later.
+              </p>
             )}
           </>
         )}
       </div>
 
       {!session && (
-        <div className="bg-gold/10 border border-gold/30 p-4 mb-5">
-          <p className="text-gold text-sm mb-3">🔒 Sign in is required so your order and live-gift receipt can be verified.</p>
-          <button type="button" onClick={() => signIn('google', { callbackUrl: window.location.href })} className="btn-gold text-xs">Sign in with Google</button>
+        <div
+          className="p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+          style={{ background: 'var(--gold-dim)', border: '1px solid var(--border)', borderRadius: 3 }}
+        >
+          <p className="text-[13px] leading-relaxed flex items-start gap-2" style={{ color: 'var(--text)' }}>
+            <Lock size={15} className="flex-shrink-0 mt-0.5" style={{ color: 'var(--gold)' }} />
+            <span>Sign in is required so your order and live-gift receipt can be verified.</span>
+          </p>
+          <button
+            type="button"
+            onClick={() => signIn('google', { callbackUrl: window.location.href })}
+            className="btn-gold !min-h-[40px] !px-3.5 !py-2 text-xs self-start sm:self-auto"
+          >
+            Sign in with Google
+          </button>
         </div>
       )}
 
       <div className="mb-5">
-        <label className="text-xs uppercase tracking-widest text-white/60 mb-2 block">Message for the live host (optional)</label>
+        <label className="text-[12.5px] font-semibold mb-2 block" style={{ color: 'var(--text-muted)' }}>
+          Message for the live host (optional)
+        </label>
         <textarea
           value={message}
           onChange={e => setMessage(e.target.value)}
@@ -164,28 +215,42 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
       </div>
 
       <div className="mb-5">
-        <label className="text-xs uppercase tracking-widest text-white/60 mb-2 block">Payment Method</label>
+        <label className="text-[12.5px] font-semibold mb-2 block" style={{ color: 'var(--text-muted)' }}>Payment Method</label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setPaymentMethod('instapay')}
-            className={`p-3 text-center transition-all border-2 ${paymentMethod === 'instapay' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
+            className="p-3 text-center transition-all hover:!border-[#00D64F]/60"
+            style={{
+              border: `2px solid ${paymentMethod === 'instapay' ? '#00D64F' : 'var(--border)'}`,
+              background: paymentMethod === 'instapay' ? 'rgba(0, 214, 79, 0.10)' : 'transparent',
+              color: paymentMethod === 'instapay' ? 'var(--text)' : 'var(--text-muted)',
+              borderRadius: 3,
+            }}
           >
             <div className="text-lg mb-0.5">📱</div>
-            <div className="text-[10px] sm:text-xs font-semibold tracking-wide">GCash / InstaPay QR</div>
-            <div className="text-[9px] mt-0.5 opacity-70">GCash · Banks · Scan QR</div>
+            <div className="text-[11px] sm:text-xs font-semibold tracking-wide">GCash / InstaPay QR</div>
+            <div className="text-[10px] mt-0.5 opacity-70">GCash · Banks · Scan QR</div>
           </button>
           <button
             type="button"
             onClick={() => setPaymentMethod('cashapp')}
-            className={`p-3 text-center transition-all border-2 ${paymentMethod === 'cashapp' ? 'border-[#00D64F] bg-[#00D64F]/10 text-[#00D64F]' : 'border-white/10 hover:border-[#00D64F]/60 text-white/70'}`}
+            className="p-3 text-center transition-all hover:!border-[#00D64F]/60"
+            style={{
+              border: `2px solid ${paymentMethod === 'cashapp' ? '#00D64F' : 'var(--border)'}`,
+              background: paymentMethod === 'cashapp' ? 'rgba(0, 214, 79, 0.10)' : 'transparent',
+              color: paymentMethod === 'cashapp' ? 'var(--text)' : 'var(--text-muted)',
+              borderRadius: 3,
+            }}
           >
             <div className="text-lg mb-0.5">💵</div>
-            <div className="text-[10px] sm:text-xs font-semibold tracking-wide">Cash App</div>
-            <div className="text-[9px] mt-0.5 opacity-70">Scan QR · Open link</div>
+            <div className="text-[11px] sm:text-xs font-semibold tracking-wide">Cash App</div>
+            <div className="text-[10px] mt-0.5 opacity-70">Scan QR · Open link</div>
           </button>
         </div>
-        <p className="text-white/40 text-[11px] mt-2 leading-relaxed">Both options use a manual payment screenshot. PayMongo is temporarily unavailable.</p>
+        <p className="text-[11px] mt-2 leading-relaxed" style={{ color: 'var(--text-dim)' }}>
+          Both options use a manual payment screenshot. PayMongo is temporarily unavailable.
+        </p>
       </div>
 
       <CashAppPayment
@@ -199,7 +264,7 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
         paymentMode={paymentMethod}
       />
 
-      <div className="flex items-center justify-center gap-3 text-white/30 text-[10px] sm:text-xs flex-wrap pt-4">
+      <div className="flex items-center justify-center gap-3 text-[10.5px] sm:text-xs flex-wrap pt-4" style={{ color: 'var(--text-dim)' }}>
         <span className="flex items-center gap-1"><Lock size={11} /> 256-bit SSL</span>
         <span className="flex items-center gap-1"><Shield size={11} /> Secure checkout</span>
         <span className="flex items-center gap-1"><Heart size={11} /> Receipt included</span>

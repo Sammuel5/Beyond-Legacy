@@ -69,7 +69,7 @@ function verifySignature(rawBody, signatureHeader) {
       'timestamp:', timestamp,
       'tried sig keys:', sigKeys,
       'secret length:', WEBHOOK_SECRET.length,
-      '(make sure PAYMONGO_WEBHOOK_SECRET starts with whsk_ and matches PayMongo Dashboard → Developers → Webhooks for URL https://dle-entertainment.com/api/webhooks/paymongo)')
+      '(make sure PAYMONGO_WEBHOOK_SECRET starts with whsk_ and matches PayMongo Dashboard → Developers → Webhooks for URL https://beyondlegacy.com/api/webhooks/paymongo)')
     return false
   } catch (e) {
     console.error('[paymongo-webhook] signature verify error:', e.message)

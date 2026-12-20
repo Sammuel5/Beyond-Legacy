@@ -1,54 +1,68 @@
 'use client'
 import { useEffect, useState, useMemo } from 'react'
-import { Search } from 'lucide-react'
+import { Play, Search } from 'lucide-react'
 import toast from 'react-hot-toast'
 import VideoModal from '@/components/VideoModal'
 import SmartImage from '@/components/SmartImage'
 import { MobileSwipeRow } from '@/components/TalentCarousel'
 
 /*
- * TalentCard — same cinematic card used on the homepage Our Talents section.
+ * TalentCard — editorial "sleeve" card mirrored from the homepage roster:
+ * arched full-colour portrait on a hairline frame, serif name + role below.
  */
 function TalentCard({ artist, onClick }) {
+  const handleKey = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onClick?.()
+    }
+  }
   return (
     <div
-      className="relative overflow-hidden cursor-pointer group rounded-t-[18px] rounded-b-[14px] transition-transform duration-300 hover:scale-[1.03] active:scale-95 flex-shrink-0"
+      role="button"
+      tabIndex={0}
       onClick={onClick}
-      style={{ aspectRatio: '3/4', minWidth: 0 }}
+      onKeyDown={handleKey}
+      className="group cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-gold/60 rounded-b-[4px]"
+      style={{ minWidth: 0 }}
     >
-      <SmartImage
-        src={artist.image}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        width={400}
-        height={533}
-      />
       <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 50%, rgba(90,74,34,0.85) 78%, rgba(60,48,18,0.95) 100%)',
-        }}
-      />
-      <div className="absolute inset-x-0 bottom-0 p-3 md:p-4 flex flex-col justify-end pointer-events-none">
+        className="relative overflow-hidden arch-top transition-shadow duration-300"
+        style={{ aspectRatio: '3/4', background: 'var(--bg-elev)', border: '1px solid var(--border)', boxShadow: 'var(--shadow)' }}
+      >
+        <SmartImage
+          src={artist.image}
+          alt={artist.name || ''}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+          width={400}
+          height={533}
+        />
+        <div
+          className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          style={{ background: 'linear-gradient(to top, rgba(20,13,10,0.55) 0%, rgba(20,13,10,0) 48%)' }}
+        />
+        <span
+          className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+          style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}
+          aria-hidden="true"
+        >
+          <Play size={14} fill="currentColor" />
+        </span>
+      </div>
+      <div className="pt-3 px-0.5">
         <h3
-          className="font-display text-white uppercase leading-[1.0] tracking-wide"
-          style={{
-            fontSize: 'clamp(1rem, 1.5vw, 1.5rem)',
-            textShadow: '0 2px 10px rgba(0,0,0,0.7)',
-          }}
+          className="font-display leading-[1.12] break-words"
+          style={{ color: 'var(--text)', fontSize: 'clamp(1.05rem, 1.6vw, 1.22rem)' }}
         >
           {artist.name}
         </h3>
         {artist.title && (
-          <p className="text-white/85 text-[10px] md:text-xs uppercase tracking-widest mt-1 truncate">
+          <p className="text-[12.5px] mt-0.5 truncate" style={{ color: 'var(--text-muted)' }}>
             {artist.title}
           </p>
         )}
         {artist.isGroup && (
-          <span className="mt-1.5 self-end text-white/90 text-xs md:text-sm font-display uppercase tracking-wider">
-            Group
-          </span>
+          <p className="font-script text-[13px] mt-0.5" style={{ color: 'var(--gold)' }}>Group</p>
         )}
       </div>
     </div>
@@ -148,163 +162,177 @@ export default function ArtistsPage() {
     return artists.find(g => g.isGroup && String(g._id) === String(artist.groupId)) || null
   }
 
-  const renderCard = (a) => {
+  const renderGroupCaption = (a) => {
     const g = parentGroup(a)
+    if (!g) return null
     return (
-      <div key={a._id}>
-        <TalentCard artist={a} onClick={() => setSelected(a)} />
-        {!a.isGroup && g && (
-          <p className="text-[10px] sm:text-xs text-gold/60 text-center px-1 truncate mt-1.5">
-            of <span className="text-gold/90 font-semibold">{g.name}</span>
-          </p>
-        )}
-      </div>
+      <p className="font-script text-[13px] text-center px-1 truncate mt-1.5" style={{ color: 'var(--text-muted)' }}>
+        with <span style={{ color: 'var(--gold)' }}>{g.name}</span>
+      </p>
     )
   }
 
+  const renderCard = (a) => (
+    <div key={a._id} style={{ minWidth: 0 }}>
+      <TalentCard artist={a} onClick={() => setSelected(a)} />
+      {!a.isGroup && renderGroupCaption(a)}
+    </div>
+  )
+
+  const filterButtons = [
+    { id: 'all', label: 'All' },
+    { id: 'group', label: 'Groups' },
+    { id: 'solo', label: 'Artists' },
+  ]
+
   return (
-    <div
-      className="relative w-full overflow-hidden py-12 md:py-20 px-0 cinematic-dark"
-      style={{
-        background: 'radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.10) 0%, rgba(0,0,0,0) 45%), #0A0806',
-      }}
-    >
-      {/* BL watermark */}
-      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 opacity-[0.05] z-0" aria-hidden="true">
-        <img src="/bl/bl-logo.webp" alt="" className="w-[700px] max-w-none select-none" />
-      </div>
-      {/* Noise */}
+    <div className="relative w-full" style={{ background: 'var(--bg)' }}>
+      {/* Decorative warm glow */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay z-0"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-        }}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+        style={{ background: 'radial-gradient(ellipse 60% 70% at 82% 0%, rgb(var(--accent-rgb) / 0.09), transparent 70%)' }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6">
-        {/* Heading */}
-        <div className="text-center mb-8 md:mb-12">
-          <h2
-            className="font-display font-bold uppercase tracking-[0.03em] leading-none gold-text"
-            style={{ fontSize: 'clamp(42px, 12vw, 120px)' }}
-          >
-            Our Talents
-          </h2>
-          <p className="text-white/85 max-w-4xl mx-auto mt-3 md:mt-4 leading-relaxed font-medium" style={{ fontSize: 'clamp(13px, 3.2vw, 17px)' }}>
-            Browse all groups and artists. Tap or click any card to watch their video and send gifts.
-          </p>
+      <div className="shell relative z-10 pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-20 lg:pb-24">
+        {/* Editorial heading */}
+        <div
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end pb-8 mb-8 md:mb-10"
+          style={{ borderBottom: '1px solid var(--border)' }}
+        >
+          <div className="lg:col-span-7">
+            <p className="kicker mb-3">The roster</p>
+            <h1
+              className="font-display font-medium tracking-[-0.03em]"
+              style={{ color: 'var(--text)', fontSize: 'clamp(2.6rem, 7.2vw, 5.8rem)', lineHeight: 0.95 }}
+            >
+              Our talents
+            </h1>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-[15px] leading-relaxed max-w-xl" style={{ color: 'var(--text-muted)' }}>
+              Browse all groups and artists. Open any card to watch their video and send gifts — every artist, solo or in a group, is listed here.
+            </p>
+          </div>
         </div>
 
         {/* Search + filters */}
-        <div className="flex flex-col sm:flex-row gap-3 mb-10 md:mb-12 max-w-6xl mx-auto">
-          <div className="relative flex-1">
-            <Search size={17} className="absolute pointer-events-none text-white/50" style={{ left: 14, top: '50%', transform: 'translateY(-50%)' }} />
+        <div className="flex flex-col md:flex-row gap-3 md:items-center mb-8 md:mb-12">
+          <div className="relative flex-1 max-w-xl">
+            <Search size={17} className="absolute pointer-events-none" style={{ left: 15, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
             <input
               type="text"
               value={query}
               onChange={e => setQuery(e.target.value)}
-              placeholder="Search artists by name, title..."
-              className="form-input w-full !bg-black/40 !border-white/20 focus:!border-gold rounded-none"
+              placeholder="Search artists by name, title…"
+              aria-label="Search artists"
+              className="form-input w-full"
               style={{ paddingLeft: 44 }}
             />
           </div>
-          <div className="flex gap-2">
-            {[
-              { id: 'all', label: 'ALL' },
-              { id: 'group', label: 'GROUP' },
-              { id: 'solo', label: 'ARTIST' },
-            ].map(f => (
-              <button
-                key={f.id}
-                onClick={() => setFilter(f.id)}
-                className={`px-5 md:px-7 py-3 text-sm md:text-base uppercase tracking-widest font-semibold transition-colors border-2 flex-shrink-0 ${
-                  filter === f.id
-                    ? 'bg-gold text-dark border-gold'
-                    : 'bg-transparent text-white border-white/40 hover:border-gold hover:text-gold'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
+          <div className="flex gap-2 flex-wrap md:ml-auto">
+            {filterButtons.map(f => {
+              const active = filter === f.id
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setFilter(f.id)}
+                  aria-pressed={active}
+                  className={`px-5 py-2.5 text-sm font-medium rounded-full transition-colors ${active ? '' : 'hover:text-gold'}`}
+                  style={active
+                    ? { background: 'var(--gold)', color: 'var(--on-accent)', border: '1px solid var(--gold)' }
+                    : { background: 'transparent', color: 'var(--text-muted)', border: '1px solid var(--border-strong)' }}
+                >
+                  {f.label}
+                </button>
+              )
+            })}
           </div>
         </div>
 
         {loading ? (
           <>
-            <div className="hidden md:grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
-              {[1,2,3,4,5,6,7,8,9,10].map(i => (
-                <div key={i} className="aspect-[3/4] rounded-t-[18px] rounded-b-[14px] bg-white/10 animate-pulse" />
+            <div className="hidden md:grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-6">
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => (
+                <div key={i} className="arch-top animate-pulse" style={{ aspectRatio: '3/4', background: 'var(--bg-elev)', border: '1px solid var(--border)' }} />
               ))}
             </div>
             <div className="md:hidden">
               <MobileSwipeRow>
-                {[1,2,3,4].map(i => (
-                  <div key={i} className="snap-start flex-shrink-0 aspect-[3/4] rounded-t-[18px] rounded-b-[14px] bg-white/10 animate-pulse" style={{ width: '44vw' }} />
+                {[1, 2, 3, 4].map(i => (
+                  <div key={i} className="snap-start flex-shrink-0 arch-top animate-pulse" style={{ width: '46vw', maxWidth: 190, aspectRatio: '3/4', background: 'var(--bg-elev)', border: '1px solid var(--border)' }} />
                 ))}
               </MobileSwipeRow>
             </div>
           </>
         ) : filtered.length === 0 ? (
-          <div className="border border-white/10 p-12 text-center">
-            <p className="text-white/40 font-display text-lg sm:text-xl uppercase tracking-widest">
+          <div className="surface-card p-10 sm:p-14 text-center">
+            <p className="font-display text-2xl sm:text-3xl" style={{ color: 'var(--text)' }}>
               No artists found
             </p>
-            {query && (
-              <button onClick={() => setQuery('')} className="mt-3 text-gold text-sm hover:underline">
+            <p className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>
+              Try a different name, or clear the search to see the whole roster.
+            </p>
+            {(query || filter !== 'all') && (
+              <button
+                type="button"
+                onClick={() => { setQuery(''); setFilter('all') }}
+                className="btn-outline mt-6"
+              >
                 Clear search
               </button>
             )}
           </div>
         ) : (
-          <div className="space-y-10 md:space-y-14">
-            {/* ======= DESKTOP (md+): fixed grid — no sideways scrolling ======= */}
+          <div>
+            {/* ======= DESKTOP (md+): editorial grid ======= */}
             <div className="hidden md:block">
               {filter === 'all' ? (
-                <>
+                <div className="space-y-12 md:space-y-16">
                   {groups.length > 0 && (
-                    <section className="mb-10 md:mb-14">
-                      <div className="flex items-baseline gap-3 mb-5 md:mb-6">
-                        <h3 className="font-display text-2xl md:text-3xl text-white uppercase leading-none">Groups</h3>
-                        <span className="text-white/40 text-base">({groups.length})</span>
+                    <section>
+                      <div className="flex items-baseline gap-3 mb-6">
+                        <h2 className="font-display text-2xl md:text-[1.8rem]" style={{ color: 'var(--text)' }}>Groups</h2>
+                        <span className="font-script text-base" style={{ color: 'var(--text-muted)' }}>{groups.length} on file</span>
                       </div>
-                      <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+                      <div className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-6">
                         {groups.map(g => renderCard(g))}
                       </div>
                     </section>
                   )}
                   {individuals.length > 0 && (
                     <section>
-                      <div className="flex items-baseline gap-3 mb-5 md:mb-6">
-                        <h3 className="font-display text-2xl md:text-3xl text-white uppercase leading-none">Artists</h3>
-                        <span className="text-white/40 text-base">({individuals.length})</span>
+                      <div className="flex items-baseline gap-3 mb-6">
+                        <h2 className="font-display text-2xl md:text-[1.8rem]" style={{ color: 'var(--text)' }}>Artists</h2>
+                        <span className="font-script text-base" style={{ color: 'var(--text-muted)' }}>{individuals.length} on file</span>
                       </div>
-                      <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+                      <div className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-6">
                         {individuals.map(a => renderCard(a))}
                       </div>
                     </section>
                   )}
-                </>
+                </div>
               ) : (
-                <div className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-5">
+                <div className="grid grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 md:gap-6">
                   {filtered.map(a => renderCard(a))}
                 </div>
               )}
             </div>
 
-            {/* ======= MOBILE (< md): swipeable horizontal carousel ======= */}
+            {/* ======= MOBILE (< md): swipeable editorial rows ======= */}
             <div className="md:hidden">
               {filter === 'all' ? (
-                <>
+                <div className="space-y-10">
                   {groups.length > 0 && (
-                    <section className="mb-8">
-                      <div className="flex items-baseline gap-2 mb-4 px-1">
-                        <h3 className="font-display text-xl text-white uppercase leading-none">Groups</h3>
-                        <span className="text-white/40 text-sm">({groups.length})</span>
+                    <section>
+                      <div className="flex items-baseline gap-2 mb-4 px-0.5">
+                        <h2 className="font-display text-[1.45rem]" style={{ color: 'var(--text)' }}>Groups</h2>
+                        <span className="font-script text-sm" style={{ color: 'var(--text-muted)' }}>{groups.length} on file</span>
                       </div>
                       <MobileSwipeRow>
                         {groups.map(g => (
-                          <div key={g._id} className="snap-start flex-shrink-0" style={{ width: '44vw' }}>
+                          <div key={g._id} className="snap-start flex-shrink-0" style={{ width: '46vw', maxWidth: 190 }}>
                             <TalentCard artist={g} onClick={() => setSelected(g)} />
                           </div>
                         ))}
@@ -313,42 +341,32 @@ export default function ArtistsPage() {
                   )}
                   {individuals.length > 0 && (
                     <section>
-                      <div className="flex items-baseline gap-2 mb-4 px-1">
-                        <h3 className="font-display text-xl text-white uppercase leading-none">Artists</h3>
-                        <span className="text-white/40 text-sm">({individuals.length})</span>
+                      <div className="flex items-baseline gap-2 mb-4 px-0.5">
+                        <h2 className="font-display text-[1.45rem]" style={{ color: 'var(--text)' }}>Artists</h2>
+                        <span className="font-script text-sm" style={{ color: 'var(--text-muted)' }}>{individuals.length} on file</span>
                       </div>
                       <MobileSwipeRow>
                         {individuals.map(a => (
-                          <div key={a._id} className="snap-start flex-shrink-0" style={{ width: '44vw' }}>
+                          <div key={a._id} className="snap-start flex-shrink-0" style={{ width: '46vw', maxWidth: 190 }}>
                             <TalentCard artist={a} onClick={() => setSelected(a)} />
-                            {parentGroup(a) && (
-                              <p className="text-[10px] text-gold/60 text-center px-1 truncate mt-1.5">
-                                of <span className="text-gold/90 font-semibold">{parentGroup(a).name}</span>
-                              </p>
-                            )}
+                            {renderGroupCaption(a)}
                           </div>
                         ))}
                       </MobileSwipeRow>
                     </section>
                   )}
-                </>
+                </div>
               ) : (
                 <MobileSwipeRow>
                   {filtered.map(a => (
-                    <div key={a._id} className="snap-start flex-shrink-0" style={{ width: '44vw' }}>
+                    <div key={a._id} className="snap-start flex-shrink-0" style={{ width: '46vw', maxWidth: 190 }}>
                       <TalentCard artist={a} onClick={() => setSelected(a)} />
-                      {!a.isGroup && parentGroup(a) && (
-                        <p className="text-[10px] text-gold/60 text-center px-1 truncate mt-1.5">
-                          of <span className="text-gold/90 font-semibold">{parentGroup(a).name}</span>
-                        </p>
-                      )}
+                      {!a.isGroup && renderGroupCaption(a)}
                     </div>
                   ))}
                 </MobileSwipeRow>
               )}
             </div>
-
-            {/* See all artists CTA when on /artists page — but that IS this page */}
           </div>
         )}
       </div>

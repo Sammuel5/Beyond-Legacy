@@ -9,30 +9,40 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Dark mode (cinematic gold/black)
-        gold: '#C9A84C',
-        'gold-dark': '#A8893A',
-        'gold-light': '#E6C76A',
-        'olive-gold': '#7A6428',
-        'hero-bg': '#A39B8E',
-        'hero-bg-dark': '#8F8779',
-        dark: '#0A0A0A',
-        'dark-light': '#141414',
-        'dark-card': '#1A1A1A',
-        // Light mode (warm ivory / parchment / charcoal)
-        'light-bg': '#F7F3EB',
-        'light-surface': '#FFFFFF',
-        'light-card': '#FBF8F2',
-        'light-border': '#E5DFD1',
-        'light-muted': '#6B6558',
-        'light-text': '#1A1713',
-        'light-subtle': '#8A8272',
-        'light-accent': '#8A7530',
+        // Theme-aware accent (internally still named `gold` for compatibility).
+        // Light mode -> oxblood, Dark mode -> burnished brass, via --accent-rgb.
+        gold: 'rgb(var(--accent-rgb) / <alpha-value>)',
+        'gold-dark': 'rgb(var(--accent-rgb) / <alpha-value>)',
+        'gold-light': 'rgb(var(--accent-rgb) / <alpha-value>)',
+        'olive-gold': 'rgb(var(--accent-rgb) / 0.75)',
+        // Foreground that sits on the accent (buttons, active tabs, selection)
+        ink: 'rgb(var(--on-accent-rgb) / <alpha-value>)',
+        // Warm espresso surfaces
+        'hero-bg': '#1E1713',
+        'hero-bg-dark': '#120D0A',
+        dark: '#17110E',
+        'dark-light': '#1E1713',
+        'dark-card': '#231B16',
+        // Warm paper (light)
+        'light-bg': '#F2EBDD',
+        'light-surface': '#F9F4E9',
+        'light-card': '#FBF6EC',
+        'light-border': '#DFD3BD',
+        'light-muted': '#5C4F44',
+        'light-text': '#221A16',
+        'light-subtle': '#8E7E6B',
+        'light-accent': '#7B2B26',
+        // Editorial anchors
+        paper: '#F2EBDD',
+        cream: '#FAF3E7',
+        espresso: '#1E1713',
+        oxblood: '#7B2B26',
+        brass: '#A2763C',
       },
       fontFamily: {
-        display: ['Oswald', 'Impact', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        script: ['"Pinyon Script"', '"Great Vibes"', '"Parisienne"', 'cursive'],
+        display: ['Fraunces', '"Iowan Old Style"', 'Georgia', '"Times New Roman"', 'serif'],
+        sans: ['"Schibsted Grotesk"', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        script: ['Fraunces', 'Georgia', '"Times New Roman"', 'serif'],
       },
       animation: {
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
@@ -42,16 +52,16 @@ module.exports = {
       },
       keyframes: {
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(201,168,76,0.3)' },
-          '50%': { boxShadow: '0 0 40px rgba(201,168,76,0.6)' },
+          '0%, 100%': { boxShadow: '0 0 20px rgba(123,43,38,0.22)' },
+          '50%': { boxShadow: '0 0 40px rgba(123,43,38,0.36)' },
         },
         'fade-in': { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
         'slide-up': { '0%': { opacity: 0, transform: 'translateY(20px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
       },
       boxShadow: {
-        'card-light': '0 1px 3px rgba(60,50,20,0.06), 0 8px 24px rgba(60,50,20,0.06)',
-        'card-dark': '0 4px 24px rgba(0,0,0,0.4)',
-        'gold-glow': '0 0 24px rgba(201,168,76,0.4)',
+        'card-light': '0 1px 2px rgba(34,26,22,0.05), 0 22px 45px -28px rgba(34,26,22,0.35)',
+        'card-dark': '0 18px 50px rgba(0,0,0,0.5)',
+        'gold-glow': '0 12px 32px rgba(34,26,22,0.22)',
       },
     },
   },

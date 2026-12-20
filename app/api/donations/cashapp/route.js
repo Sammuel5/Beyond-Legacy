@@ -104,7 +104,7 @@ export async function POST(req) {
 
     // Resolve the recipient artist/group for every support gift so
     // Admin → Gifts can show exactly who the support is for.
-    let artistName = product ? 'Blacklist Studios' : 'Blacklist Studios (General)'
+    let artistName = product ? 'Beyond Legacy' : 'Beyond Legacy (General)'
     let artistObjectId = null
     if (artistId && mongoose.Types.ObjectId.isValid(artistId)) {
       const artist = await Artist.findOne({ _id: artistId, active: true }).lean()

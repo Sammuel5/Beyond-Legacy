@@ -2,15 +2,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTheme } from './ThemeProvider'
 
-// Custom cursor: gold ring + mini BL logo in center + short fading particle trail.
+// Custom cursor: oxblood / brass ring + mini Beyond Legacy logo in center + short fading trail.
 // Desktop/laptop only — automatically hides on touch devices (mobile/tablet).
-// - Default: ring + gold BL logo (tinted from the real logo)
-// - Hover over clickables: logo grows slightly (subtle scale) + glows gold
-// - Click (mousedown): logo "pops" a little bigger, flashes bright gold glow
-// - Light mode: slightly deeper bronze ring for visibility on ivory/white.
+// - Default: ring + official Beyond Legacy logo (white in espresso mode, black in paper mode)
+// - Hover over clickables: logo grows slightly + soft accent glow
+// - Click (mousedown): logo "pops" a little bigger
 export default function CustomCursor() {
   const { theme, mounted } = useTheme()
-  const isDark = !mounted ? true : theme === 'dark'
+  const isDark = mounted ? theme === 'dark' : false
   const ringRef = useRef(null)
   const shieldRef = useRef(null)
   const trailRef = useRef(null)
@@ -159,13 +158,13 @@ export default function CustomCursor() {
       // Render particle trail
       if (trailRef.current) {
         particles.current = particles.current.filter(p => p.age < 1)
-        const particleRGB = isDarkRef.current ? '201,168,76' : '138,117,48'
+        const particleRGB = isDarkRef.current ? '214,162,96' : '123,43,38'
         let html = ''
         for (let i = particles.current.length - 1; i >= 0; i--) {
           const p = particles.current[i]
           p.age += 0.04
           if (p.age < 1) {
-            const opacity = (1 - p.age) * 0.55
+            const opacity = (1 - p.age) * 0.5
             const size = p.size * (1 - p.age * 0.7)
             html += `<div style="position:absolute;left:${p.x}px;top:${p.y}px;width:${size}px;height:${size}px;border-radius:50%;background:rgba(${particleRGB},${opacity});transform:translate(-50%,-50%);pointer-events:none"></div>`
           }
@@ -201,28 +200,29 @@ export default function CustomCursor() {
         style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 9998 }}
       />
 
-      {/* Outer ring — gold in dark, deeper bronze in light */}
+      {/* Outer ring — oxblood on paper, brass on espresso */}
       <div
         ref={ringRef}
+        className="dle-cursor-ring"
         aria-hidden="true"
         style={{
           position: 'fixed',
           top: 0, left: 0,
           width: 30, height: 30,
           borderRadius: '50%',
-          border: `1.5px solid ${isDark ? '#C9A84C' : '#8A7530'}`,
+          border: `1.5px solid ${isDark ? '#D6A260' : '#7B2B26'}`,
           pointerEvents: 'none',
           zIndex: 9999,
           willChange: 'transform',
           boxShadow: isDark
-            ? '0 0 8px rgba(201,168,76,0.15)'
-            : '0 0 8px rgba(138,117,48,0.25)',
+            ? '0 0 10px rgba(214,162,96,0.28)'
+            : '0 0 10px rgba(123,43,38,0.18)',
           opacity: 0,
           transition: 'opacity 0.3s, border-color 0.4s, box-shadow 0.4s',
         }}
       />
 
-      {/* Inner BL logo */}
+      {/* Inner Beyond Legacy logo (official asset, no distortion) */}
       <div
         ref={shieldRef}
         aria-hidden="true"
@@ -239,7 +239,7 @@ export default function CustomCursor() {
         }}
       >
         <img
-          src="/bl/bl-logo-sm.webp"
+          src={isDark ? '/beyond-legacy/logo-sm-white.webp' : '/beyond-legacy/logo-sm-black.webp'}
           alt=""
           draggable="false"
           className="dle-cursor-logo"
@@ -247,10 +247,6 @@ export default function CustomCursor() {
             width: '100%',
             height: '100%',
             objectFit: 'contain',
-            // Dark mode: bright gold. Light mode: slightly deeper bronze for contrast on ivory.
-            filter: isDark
-              ? 'brightness(0) saturate(100%) invert(73%) sepia(45%) saturate(580%) hue-rotate(5deg) brightness(92%) contrast(89%)'
-              : 'brightness(0) saturate(100%) invert(52%) sepia(74%) saturate(390%) hue-rotate(8deg) brightness(90%) contrast(88%)',
             userSelect: 'none',
             pointerEvents: 'none',
             display: 'block',
@@ -261,33 +257,27 @@ export default function CustomCursor() {
       </div>
 
       <style jsx global>{`
-        /* Dark mode glows (default) */
+        .dle-cursor-shield .dle-cursor-logo {
+          filter: drop-shadow(0 1px 3px rgba(34, 22, 16, 0.25));
+        }
         .dle-cursor-shield.hovering .dle-cursor-logo {
-          filter: brightness(0) saturate(100%) invert(78%) sepia(42%) saturate(620%) hue-rotate(5deg) brightness(97%) contrast(90%)
-                  drop-shadow(0 0 5px rgba(230,199,106,0.95))
-                  drop-shadow(0 0 12px rgba(201,168,76,0.55));
+          filter: drop-shadow(0 0 5px rgba(123, 43, 38, 0.55))
+                  drop-shadow(0 0 12px rgba(123, 43, 38, 0.3));
         }
         .dle-cursor-shield.clicked .dle-cursor-logo {
-          filter: brightness(0) saturate(100%) invert(88%) sepia(25%) saturate(600%) hue-rotate(2deg) brightness(108%) contrast(95%)
-                  drop-shadow(0 0 10px rgba(255,240,180,1))
-                  drop-shadow(0 0 22px rgba(230,199,106,0.95));
+          filter: drop-shadow(0 0 9px rgba(123, 43, 38, 0.75))
+                  drop-shadow(0 0 18px rgba(123, 43, 38, 0.45));
         }
-        /* Light mode glows — slightly deeper bronze so they read on white */
-        html.light .dle-cursor-shield .dle-cursor-logo,
-        html[data-theme="light"] .dle-cursor-shield .dle-cursor-logo {
-          filter: brightness(0) saturate(100%) invert(52%) sepia(74%) saturate(390%) hue-rotate(8deg) brightness(90%) contrast(88%);
+        html.dark .dle-cursor-shield .dle-cursor-logo {
+          filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
         }
-        html.light .dle-cursor-shield.hovering .dle-cursor-logo,
-        html[data-theme="light"] .dle-cursor-shield.hovering .dle-cursor-logo {
-          filter: brightness(0) saturate(100%) invert(56%) sepia(60%) saturate(420%) hue-rotate(8deg) brightness(95%) contrast(90%)
-                  drop-shadow(0 0 6px rgba(184,148,63,0.9))
-                  drop-shadow(0 0 14px rgba(138,117,48,0.55));
+        html.dark .dle-cursor-shield.hovering .dle-cursor-logo {
+          filter: drop-shadow(0 0 5px rgba(214, 162, 96, 0.85))
+                  drop-shadow(0 0 12px rgba(214, 162, 96, 0.5));
         }
-        html.light .dle-cursor-shield.clicked .dle-cursor-logo,
-        html[data-theme="light"] .dle-cursor-shield.clicked .dle-cursor-logo {
-          filter: brightness(0) saturate(100%) invert(64%) sepia(40%) saturate(500%) hue-rotate(4deg) brightness(100%) contrast(92%)
-                  drop-shadow(0 0 10px rgba(201,168,76,0.9))
-                  drop-shadow(0 0 20px rgba(184,148,63,0.8));
+        html.dark .dle-cursor-shield.clicked .dle-cursor-logo {
+          filter: drop-shadow(0 0 9px rgba(214, 162, 96, 0.95))
+                  drop-shadow(0 0 18px rgba(214, 162, 96, 0.65));
         }
         iframe, video { cursor: none !important; }
         body.over-text-input .dle-cursor-ring,

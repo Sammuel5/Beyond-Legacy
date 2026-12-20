@@ -1,6 +1,6 @@
 export const metadata = {
-  title: 'Support — Blacklist Studios',
-  description: 'Support Blacklist Studios and the artists who choose to leave their mark.',
+  title: 'Support',
+  description: 'Support Beyond Legacy and the artists who choose to leave their mark.',
 }
 
 export default function SupportLayout({ children }) {

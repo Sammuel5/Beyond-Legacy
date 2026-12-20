@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
  *
  * On mobile (< md) it's a touch-swipe horizontal row with scroll-snap.
  * On desktop (md+) it's a paginated carousel with ◀ / ▶ arrow buttons and
- * gold pill page dots. 3 cards/page at md, 4 at lg, 5 at xl.
+ * monochrome pill page dots. 3 cards/page at md, 4 at lg, 5 at xl.
  */
 
 /* Mobile swipe row */
@@ -124,6 +124,10 @@ export function DesktopCarousel({ children }) {
 
   return (
     <div className="relative">
+      <style>{`
+        .talent-nav-btn { background: color-mix(in srgb, var(--bg-card) 88%, transparent); border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .talent-nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+      `}</style>
       {showControls && (
         <>
           <button
@@ -131,22 +135,22 @@ export function DesktopCarousel({ children }) {
             onClick={() => scrollBy(-1)}
             aria-label="Previous page"
             disabled={!canPrev}
-            className={`absolute -left-3 md:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-black/70 hover:bg-gold text-white hover:text-dark backdrop-blur-sm transition-all duration-200 border-0 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 ${
-              canPrev ? 'opacity-90 hover:opacity-100 cursor-pointer' : 'opacity-25 cursor-not-allowed'
+            className={`talent-nav-btn absolute -left-3 md:-left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full text-[var(--text)] hover:text-[var(--on-accent)] hover:!bg-[var(--gold)] transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-gold/70 ${
+              canPrev ? 'opacity-95 cursor-pointer' : 'opacity-25 cursor-not-allowed'
             }`}
           >
-            <ChevronLeft size={22} />
+            <ChevronLeft size={20} />
           </button>
           <button
             type="button"
             onClick={() => scrollBy(1)}
             aria-label="Next page"
             disabled={!canNext}
-            className={`absolute -right-3 md:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full bg-black/70 hover:bg-gold text-white hover:text-dark backdrop-blur-sm transition-all duration-200 border-0 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 ${
-              canNext ? 'opacity-90 hover:opacity-100 cursor-pointer' : 'opacity-25 cursor-not-allowed'
+            className={`talent-nav-btn absolute -right-3 md:-right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 flex items-center justify-center rounded-full text-[var(--text)] hover:text-[var(--on-accent)] hover:!bg-[var(--gold)] transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-gold/70 ${
+              canNext ? 'opacity-95 cursor-pointer' : 'opacity-25 cursor-not-allowed'
             }`}
           >
-            <ChevronRight size={22} />
+            <ChevronRight size={20} />
           </button>
         </>
       )}
@@ -189,14 +193,14 @@ export function DesktopCarousel({ children }) {
               type="button"
               onClick={() => scrollToPage(i)}
               aria-label={`Go to page ${i + 1}`}
-              className={`transition-all duration-300 ease-out rounded-full border-0 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/60 p-0 m-0 ${
+              className={`transition-all duration-300 ease-out rounded-full border-0 outline-none focus-visible:ring-2 focus-visible:ring-gold/60 p-0 m-0 ${
                 i === page
                   ? 'w-7 h-2.5'
-                  : 'w-2.5 h-2.5 hover:bg-white/60'
+                  : 'w-2.5 h-2.5 hover:opacity-80'
               }`}
               style={{
-                backgroundColor: i === page ? '#C9A84C' : 'rgba(255,255,255,0.30)',
-                boxShadow: i === page ? '0 0 10px rgba(201,168,76,0.45)' : 'none',
+                backgroundColor: i === page ? 'var(--gold)' : 'var(--border-strong)',
+                boxShadow: 'none',
               }}
             />
           ))}

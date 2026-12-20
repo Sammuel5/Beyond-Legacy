@@ -97,7 +97,7 @@ export async function POST(req) {
 
     const cleanMessage = String(message || '').replace(/<[^>]*>/g, '').slice(0, 500)
 
-    let artistName = product ? 'Blacklist Studios' : 'Blacklist Studios (General)'
+    let artistName = product ? 'Beyond Legacy' : 'Beyond Legacy (General)'
     let artistObjId = null
     if (!product && artistId) {
       try {

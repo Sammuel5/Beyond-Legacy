@@ -30,10 +30,10 @@ export default function Providers({ children }) {
               boxShadow: 'var(--shadow)',
             },
             success: {
-              iconTheme: { primary: 'var(--gold)', secondary: '#0A0A0A' },
+              iconTheme: { primary: 'var(--gold)', secondary: 'var(--on-accent)' },
             },
             error: {
-              iconTheme: { primary: '#ef4444', secondary: '#0A0A0A' },
+              iconTheme: { primary: '#ef4444', secondary: 'var(--on-accent)' },
             },
           }}
         />

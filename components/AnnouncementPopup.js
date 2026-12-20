@@ -119,13 +119,13 @@ export default function AnnouncementPopup() {
 
   return (
     <div
-      className={`fixed inset-0 z-[200] flex flex-col transition-all duration-300 ${
+      className={`theme-deep fixed inset-0 z-[200] flex flex-col transition-all duration-300 ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
       style={{
-        background: 'rgba(0,0,0,0.94)',
-        backdropFilter: 'blur(10px)',
-        WebkitBackdropFilter: 'blur(10px)',
+        background: 'rgba(14,10,8,0.95)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
         // Safe-area padding for notched phones (top) + home-indicator phones (bottom)
         paddingTop: 'max(env(safe-area-inset-top), 12px)',
         paddingBottom: 'max(env(safe-area-inset-bottom), 12px)',
@@ -148,17 +148,17 @@ export default function AnnouncementPopup() {
         {/* Left: label + title + message */}
         <div className="flex-1 min-w-0 text-center sm:text-left sm:max-w-[70%]">
           <p
-            className="gold-text/80 font-semibold uppercase tracking-[0.25em] mb-1.5"
-            style={{ fontSize: 'clamp(9px, 2.2vw, 12px)' }}
+            className="font-script text-gold mb-1.5"
+            style={{ fontSize: 'clamp(13px, 2.6vw, 17px)' }}
           >
-            {isVideo ? 'Now Playing' : 'Announcement'}
+            {isVideo ? 'Now playing' : 'A note from the house'}
           </p>
           <h2
-            className="font-display font-bold uppercase text-white leading-tight drop-shadow-lg break-words"
+            className="font-display font-semibold text-white leading-[1.12] break-words"
             style={{
-              fontSize: 'clamp(20px, 5.5vw, 42px)',
-              letterSpacing: '0.02em',
-              textShadow: '0 4px 24px rgba(0,0,0,0.8)',
+              fontSize: 'clamp(22px, 5.5vw, 44px)',
+              letterSpacing: '-0.02em',
+              textShadow: '0 4px 24px rgba(0,0,0,0.6)',
             }}
           >
             {announcement.title}
@@ -205,10 +205,10 @@ export default function AnnouncementPopup() {
           )}
           <button
             onClick={() => handleSkip('user')}
-            className="inline-flex items-center gap-1.5 px-5 h-11 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider text-black active:scale-95 transition-all"
+            className="inline-flex items-center gap-1.5 px-5 h-11 rounded-full text-xs sm:text-sm font-semibold text-ink active:scale-95 transition-all"
             style={{
-              background: 'var(--gold, #C9A84C)',
-              boxShadow: '0 6px 20px rgba(201,168,76,0.35)',
+              background: 'var(--gold)',
+              boxShadow: '0 6px 20px rgba(214,162,96,0.25)',
               minWidth: 96,
             }}
             aria-label="Skip announcement"
@@ -272,8 +272,8 @@ export default function AnnouncementPopup() {
               className="h-full rounded-full transition-[width] duration-200 ease-linear"
               style={{
                 width: `${progress * 100}%`,
-                background: 'var(--gold, #C9A84C)',
-                boxShadow: '0 0 12px rgba(201,168,76,0.7)',
+                background: 'var(--gold)',
+                boxShadow: '0 0 12px rgba(255,255,255,0.5)',
               }}
             />
           </div>
@@ -359,8 +359,8 @@ function Fireworks() {
                   width: isMobile ? 4 : 5,
                   height: isMobile ? 4 : 5,
                   left: 0, top: 0,
-                  background: `hsl(${(b.hue + i * 15) % 360}, 100%, 65%)`,
-                  boxShadow: `0 0 ${isMobile ? 8 : 12}px hsl(${(b.hue + i * 15) % 360}, 100%, 70%)`,
+                  background: i % 3 === 0 ? '#F4D3A2' : i % 3 === 1 ? '#D6A260' : '#B85A4E',
+                  boxShadow: `0 0 ${isMobile ? 8 : 12}px rgba(214,162,96,0.7)`,
                   transform: 'translate(-50%,-50%)',
                   animation: `fw-spark 1.1s ease-out forwards`,
                   ['--tx']: `${tx}px`,
@@ -416,8 +416,8 @@ function Balloons() {
               width: b.size,
               height: b.size * 1.2,
               borderRadius: '50% 50% 50% 50% / 45% 45% 55% 55%',
-              background: `radial-gradient(circle at 30% 25%, hsla(${b.hue},100%,85%,0.95), hsl(${b.hue},90%,60%) 60%, hsl(${b.hue},90%,45%))`,
-              boxShadow: `inset -${Math.max(3, b.size * 0.1)}px -${Math.max(3, b.size * 0.12)}px 0 hsla(${b.hue},90%,35%,0.4), 0 0 14px hsla(${b.hue},90%,60%,0.25)`,
+              background: 'radial-gradient(circle at 30% 25%, #FBF1DF 0%, #E4C28F 35%, #A8674A 70%, #4A231B 100%)',
+              boxShadow: `inset -${Math.max(3, b.size * 0.1)}px -${Math.max(3, b.size * 0.12)}px 0 rgba(0,0,0,0.3), 0 0 14px rgba(214,162,96,0.18)`,
             }}
           />
           {/* Knot highlight */}
@@ -428,7 +428,7 @@ function Balloons() {
               bottom: -4,
               width: 6, height: 6,
               marginLeft: -3,
-              background: `hsl(${b.hue}, 80%, 40%)`,
+              background: '#3D3D3D',
               borderRadius: '50%',
             }}
           />

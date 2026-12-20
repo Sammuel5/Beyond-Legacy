@@ -3,7 +3,7 @@ import mongoose from 'mongoose'
 const MusicSchema = new mongoose.Schema({
   title: { type: String, required: true },
   artistId: { type: mongoose.Schema.Types.ObjectId, ref: 'Artist', default: null },
-  artistName: { type: String, default: 'DLE Entertainment' },
+  artistName: { type: String, default: 'Beyond Legacy' },
   genreId: { type: mongoose.Schema.Types.ObjectId, ref: 'Genre', default: null },
   genreName: { type: String, default: '' },
   audioUrl: { type: String, required: true },

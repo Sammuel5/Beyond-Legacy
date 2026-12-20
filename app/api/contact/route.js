@@ -26,17 +26,17 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Please enter a message.' }, { status: 400 })
     }
 
-    const toEmail = process.env.CONTACT_EMAIL || 'info@dle-entertainment.com'
-    const subjectLine = `[Blacklist Studios Website] ${cleanSubject || 'Contact from ' + trustedName}`
+    const toEmail = process.env.CONTACT_EMAIL || 'info@beyondlegacy.com'
+    const subjectLine = `[Beyond Legacy Website] ${cleanSubject || 'Contact from ' + trustedName}`
     const replyToNote = replyTo !== trustedEmail ? `<p><strong>Entered reply-to:</strong> ${escapeHtml(replyTo)}</p>` : ''
     const textBody = `From: ${trustedName} <${trustedEmail}>\n${replyTo !== trustedEmail ? `Reply-to: ${replyTo}\n` : ''}\n${cleanMessage}`
     const htmlBody = `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto">
-        <h2 style="color:#C9A84C;border-bottom:2px solid #C9A84C;padding-bottom:8px">
-          New message from Blacklist Studios website
+        <h2 style="color:#000000;border-bottom:2px solid #000000;padding-bottom:8px">
+          New message from Beyond Legacy website
         </h2>
         <p><strong>Name:</strong> ${escapeHtml(trustedName)}</p>
-        <p><strong>Email:</strong> <a href="mailto:${encodeURIComponent(trustedEmail)}">${escapeHtml(trustedEmail)}</a></p>
+        <p><strong>Email:</strong> <a href="mailto:${escapeHtml(trustedEmail)}" style="color:#000000">${escapeHtml(trustedEmail)}</a></p>
         ${replyToNote}
         <p><strong>Subject:</strong> ${escapeHtml(cleanSubject || '(none)')}</p>
         <hr style="border:none;border-top:1px solid #eee;margin:20px 0">
@@ -50,7 +50,7 @@ export async function POST(req) {
       const fromAddress = process.env.EMAIL_FROM || 'onboarding@resend.dev'
 
       const { data, error } = await resend.emails.send({
-        from: `Blacklist Studios Website <${fromAddress}>`,
+        from: `Beyond Legacy Website <${fromAddress}>`,
         to: [toEmail],
         replyTo: trustedEmail,
         subject: subjectLine,
@@ -66,8 +66,8 @@ export async function POST(req) {
           friendlyError =
             'Email not sent yet — your Resend account is still in test mode. ' +
             'While testing, set CONTACT_EMAIL in .env.local to the same Gmail you signed up to Resend with ' +
-            '(e.g. ssammuelbarrientos@gmail.com). To send to info@dle-entertainment.com, ' +
-            'verify your domain at resend.com/domains and set EMAIL_FROM=website@dle-entertainment.com.'
+            '(e.g. ssammuelbarrientos@gmail.com). To send to info@beyondlegacy.com, ' +
+            'verify your domain at resend.com/domains and set EMAIL_FROM=website@beyondlegacy.com.'
         }
 
         return NextResponse.json(

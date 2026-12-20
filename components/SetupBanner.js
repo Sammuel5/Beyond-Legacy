@@ -35,24 +35,30 @@ export default function SetupBanner() {
   if (missing.length === 0) return null
 
   return (
-    <div className="fixed top-16 left-0 right-0 z-30 bg-yellow-500/10 border-b border-yellow-500/30 backdrop-blur-sm px-4 py-3">
+    <div
+      className="sticky top-0 z-30 px-4 py-3 backdrop-blur-sm"
+      style={{
+        background: 'color-mix(in srgb, var(--bg-card) 94%, transparent)',
+        borderBottom: '1px solid var(--border-strong)',
+      }}
+    >
       <div className="max-w-7xl mx-auto flex items-start gap-3">
-        <AlertTriangle className="text-yellow-400 flex-shrink-0 mt-0.5" size={18} />
+        <AlertTriangle className="flex-shrink-0 mt-0.5" style={{ color: 'var(--gold)' }} size={18} />
         <div className="flex-1 text-sm">
-          <p className="text-yellow-200 font-semibold">Setup incomplete</p>
-          <p className="text-yellow-200/70 text-xs mt-1">
-            Configure the following in <code className="bg-black/30 px-1 rounded">.env.local</code>:
+          <p className="font-semibold" style={{ color: 'var(--text)' }}>Setup incomplete</p>
+          <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
+            Configure the following in <code className="px-1 rounded" style={{ background: 'var(--gold-dim)', color: 'var(--gold)' }}>.env.local</code>:
           </p>
           <ul className="mt-2 space-y-1">
             {missing.map(c => (
-              <li key={c.key} className="text-yellow-100/80 text-xs flex items-center gap-2">
-                <ChevronRight size={12} className="text-yellow-400" />
+              <li key={c.key} className="text-xs flex items-center gap-2" style={{ color: 'var(--text-muted)' }}>
+                <ChevronRight size={12} style={{ color: 'var(--gold)' }} />
                 {c.label}
               </li>
             ))}
           </ul>
         </div>
-        <button onClick={() => setDismissed(true)} className="text-yellow-200/60 hover:text-yellow-200 p-1 flex-shrink-0" aria-label="Dismiss">
+        <button onClick={() => setDismissed(true)} className="p-1 flex-shrink-0 transition-opacity hover:opacity-60" style={{ color: 'var(--text-muted)' }} aria-label="Dismiss">
           <X size={16} />
         </button>
       </div>

@@ -49,7 +49,7 @@ export async function GET(req, { params }) {
       id: donation._id.toString(),
       shortCode: donation.shortCode || '',
       referenceNo: donation.paymongoReferenceNo || donation.paypalReferenceNo || `dle_${donation._id}`,
-      artistName: donation.artistName || 'Blacklist Studios',
+      artistName: donation.artistName || 'Beyond Legacy',
       productId: donation.productId ? donation.productId.toString() : null,
       productName: donation.productName || '',
       productImageUrl: donation.productImageUrl || '',

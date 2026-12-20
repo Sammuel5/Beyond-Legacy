@@ -61,7 +61,7 @@ export async function GET(req) {
 
     const dateStamp = new Date().toISOString().slice(0, 10)
     const typeSuffix = type === 'play' ? '-plays' : type === 'download' ? '-downloads' : ''
-    const filename = `BLS-Music-Activity-${dateStamp}${typeSuffix}.xls`
+    const filename = `BeyondLegacy-Music-Activity-${dateStamp}${typeSuffix}.xls`
 
     const countPlays = activities.filter(a => a.activityType === 'play').length
     const countDownloads = activities.filter(a => a.activityType === 'download').length
@@ -107,10 +107,10 @@ export async function GET(req) {
 <![endif]-->
 <style>
   table { border-collapse: collapse; }
-  th { background: #1a1a1a; color: #C9A84C; font-family: Calibri, sans-serif; font-size: 11pt; font-weight: bold; padding: 6px 8px; text-align: left; border: 1px solid #333; }
+  th { background: #1a1a1a; color: #FFFFFF; font-family: Calibri, sans-serif; font-size: 11pt; font-weight: bold; padding: 6px 8px; text-align: left; border: 1px solid #333; }
   td { font-family: Calibri, sans-serif; font-size: 11pt; padding: 4px 8px; border: 1px solid #ddd; }
-  tr:nth-child(even) td { background: #f9f6ec; }
-  .summary td { background: #fff8e1; font-weight: bold; color: #8b6f1a; border-top: 2px solid #C9A84C; }
+  tr:nth-child(even) td { background: #F2F2F2; }
+  .summary td { background: #F0F0F0; font-weight: bold; color: #111111; border-top: 2px solid #111111; }
 </style>
 </head>
 <body>

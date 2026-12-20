@@ -20,7 +20,7 @@ const targets = [
   { name: 'tier-mid',  label: 'MID TIER - Star Fan' },
   { name: 'tier-low',  label: 'LOW TIER' },
   { name: 'zenyx',     label: 'ZENYX Group' },
-  { name: 'dle',       label: 'DLE Entertainment' },
+  { name: 'dle',       label: 'Beyond Legacy' },
 ]
 
 // Check ffmpeg

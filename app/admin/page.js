@@ -15,7 +15,7 @@ import toast from 'react-hot-toast'
 import { DEFAULT_TRACK_COVER } from '@/lib/covers'
 
 /* =========================================================================
-   Blacklist Studios Admin Dashboard — Cinematic, professional, theme-aware.
+   Beyond Legacy Admin Dashboard — Cinematic, professional, theme-aware.
    Tabs: Overview, Artists, Music, Plays & Downloads, Gifts, Announcements, Admins.
    Super admin can grant analytics/announcements permissions so specific admins
    can view those areas. Delete-actions always stay owner-only.
@@ -151,7 +151,7 @@ export default function AdminPage() {
         .admin-mobile td, .admin-mobile th { word-break: normal; }
         .admin-mobile input[type="file"] { max-width: 100%; }
         .admin-gifts-table {
-          font-family: 'Inter', system-ui, sans-serif;
+          font-family: 'Manrope', system-ui, sans-serif;
           font-size: 0.78rem;
           table-layout: fixed;
         }
@@ -243,17 +243,23 @@ export default function AdminPage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 self-start md:self-auto flex-wrap">
-              <Link href="/" className="btn-dark text-xs inline-flex items-center gap-2">
-                <Home size={13} /> View Site
+            <div className="flex flex-col items-start md:items-end gap-3 self-start md:self-auto">
+              <Link href="/" aria-label="Beyond Legacy Home" className="inline-block">
+                <img src="/beyond-legacy/logo-sm-white.webp" alt="Beyond Legacy" className="hidden dark:block h-10 sm:h-12 w-auto object-contain" />
+                <img src="/beyond-legacy/logo-sm-black.webp" alt="Beyond Legacy" className="block dark:hidden h-10 sm:h-12 w-auto object-contain" />
               </Link>
-              <button
-                onClick={loadAll}
-                className="btn-dark text-xs inline-flex items-center gap-2"
-                title="Refresh data"
-              >
-                <Sparkles size={13} /> Refresh
-              </button>
+              <div className="flex items-center gap-2 flex-wrap">
+                <Link href="/" className="btn-dark text-xs inline-flex items-center gap-2">
+                  <Home size={13} /> View Site
+                </Link>
+                <button
+                  onClick={loadAll}
+                  className="btn-dark text-xs inline-flex items-center gap-2"
+                  title="Refresh data"
+                >
+                  <Sparkles size={13} /> Refresh
+                </button>
+              </div>
             </div>
           </div>
 
@@ -443,10 +449,10 @@ function StatCard({ label, value, sub, icon: Icon, accent = 'default' }) {
   const colorMap = {
     default: { color: 'var(--text)' },
     gold: { color: 'var(--gold)' },
-    green: { color: '#34d399' },
-    yellow: { color: '#fbbf24' },
-    blue: { color: '#60a5fa' },
-    red: { color: '#f87171' },
+    green: { color: 'var(--semantic-success)' },
+    yellow: { color: 'var(--semantic-warning)' },
+    blue: { color: 'var(--semantic-info)' },
+    red: { color: 'var(--semantic-danger)' },
   }
   return (
     <div className="admin-stat-card pro rounded-sm">
@@ -470,10 +476,10 @@ function StatCard({ label, value, sub, icon: Icon, accent = 'default' }) {
 
 function Callout({ tone = 'info', icon: Icon, children }) {
   const tones = {
-    info:   { bg: 'rgba(96,165,250,0.08)',  border: 'rgba(96,165,250,0.25)', text: '#93c5fd' },
+    info:   { bg: 'rgba(96,165,250,0.08)',  border: 'rgba(96,165,250,0.25)', text: 'var(--semantic-info)' },
     gold:   { bg: 'var(--gold-dim)',         border: 'var(--gold)',          text: 'var(--gold)' },
-    red:    { bg: 'rgba(248,113,113,0.08)', border: 'rgba(248,113,113,0.3)', text: '#fca5a5' },
-    green:  { bg: 'rgba(52,211,153,0.10)',  border: 'rgba(52,211,153,0.3)',  text: '#34d399' },
+    red:    { bg: 'rgba(248,113,113,0.08)', border: 'rgba(248,113,113,0.3)', text: 'var(--semantic-danger)' },
+    green:  { bg: 'rgba(52,211,153,0.10)',  border: 'rgba(52,211,153,0.3)',  text: 'var(--semantic-success)' },
   }
   const t = tones[tone]
   return (
@@ -503,7 +509,7 @@ function IoSSwitch({ on, onChange, disabled }) {
 const DEV_SCRIPTS = {
   unauthenticated: [
     { who: 'dev', text: "Hey. You found the back door." },
-    { who: 'dev', text: "This is Blacklist Studios' admin control panel." },
+    { who: 'dev', text: "This is Beyond Legacy's admin control panel." },
     { who: 'dev', text: "Before I let you in — I need to know who you are." },
   ],
   forbidden: [
@@ -541,7 +547,7 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
     const bootLines = [
       { delay: 200, text: '> establishing secure channel…', className: 'text-white/40' },
       { delay: 600, text: '> handshake: TLS_ECDHE_RSA_WITH_AES_256_GCM', className: 'text-white/40' },
-      { delay: 1000, text: '> BLACKLIST STUDIOS · INTERNAL CONTROL PANEL', className: 'gold-text font-bold' },
+      { delay: 1000, text: '> BEYOND LEGACY · INTERNAL CONTROL PANEL', className: 'gold-text font-bold' },
       { delay: 1500, text: '> connection encrypted · logs monitored', className: 'text-white/40' },
     ]
     bootLines.forEach((b, i) => {
@@ -621,16 +627,20 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
   const goLogin = () => router.push('/login?callbackUrl=/admin')
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto" style={{ background: '#050505' }}>
+    <div className="cinematic-dark fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 overflow-y-auto" style={{ background: '#000000' }}>
       <div className="w-full max-w-2xl my-auto">
+        {/* Official brand mark */}
+        <div className="flex justify-center mb-4 sm:mb-5">
+          <img src="/beyond-legacy/logo-sm-white.webp" alt="Beyond Legacy" className="h-11 sm:h-14 w-auto object-contain" />
+        </div>
         {/* Status bar */}
         <div className="flex items-center justify-between px-4 py-2 rounded-t-sm font-mono text-[10px] sm:text-xs uppercase tracking-widest"
-          style={{ background: '#0c0c0c', borderBottom: '1px solid #1a1a1a', color: '#6B6558' }}>
+          style={{ background: '#0A0A0A', borderBottom: '1px solid rgba(255,255,255,0.1)', color: '#8A8A8A' }}>
           <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-red-500/70" />
-            <span className="inline-block w-2 h-2 rounded-full bg-yellow-500/70" />
-            <span className="inline-block w-2 h-2 rounded-full bg-green-500/70" />
-            <span className="ml-2 hidden sm:inline">dle-secure-chat.sh</span>
+            <span className="inline-block w-2 h-2 rounded-full bg-white/60" />
+            <span className="inline-block w-2 h-2 rounded-full bg-white/35" />
+            <span className="inline-block w-2 h-2 rounded-full bg-white/20" />
+            <span className="ml-2 hidden sm:inline">beyond-legacy-secure-chat.sh</span>
           </div>
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1"><Wifi size={10} /> ENCRYPTED</span>
@@ -640,7 +650,7 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
 
         {/* Chat body */}
         <div className="px-3 sm:px-5 py-4 sm:py-6 max-h-[75vh] overflow-y-auto"
-          style={{ background: 'linear-gradient(180deg, #0a0a0a 0%, #050505 100%)' }}
+          style={{ background: 'linear-gradient(180deg, #0D0D0D 0%, #000000 100%)' }}
           id="dev-chat-scroll">
           {/* Messages */}
           <div className="space-y-3">
@@ -664,9 +674,9 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
                         Sam · Developer
                       </div>
                       <div className="px-3.5 py-2.5 rounded-2xl rounded-tl-sm text-sm"
-                        style={{ background: '#141414', color: '#E8E3D5', border: '1px solid #1f1f1f' }}>
+                        style={{ background: '#111111', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.1)' }}>
                         {m.mono ? (
-                          <span className="font-mono text-xs" style={{ color: m.dim ? '#6B6558' : '#C9A84C' }}>{m.text}</span>
+                          <span className="font-mono text-xs" style={{ color: m.dim ? '#8A8A8A' : '#FFFFFF' }}>{m.text}</span>
                         ) : m.text}
                       </div>
                     </div>
@@ -681,13 +691,13 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
                       style={{ color: 'var(--text-muted)' }}>
                       You
                     </div>
-                    <div className="px-3.5 py-2.5 rounded-2xl rounded-tr-sm text-sm text-dark"
-                      style={{ background: 'var(--gold)' }}>
+                    <div className="px-3.5 py-2.5 rounded-2xl rounded-tr-sm text-sm"
+                      style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}>
                       {m.text}
                     </div>
                   </div>
                   <div className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center text-xs font-bold"
-                    style={{ background: '#1a1a1a', color: 'var(--gold)', border: '1px solid #2a2a2a' }}>
+                    style={{ background: '#111111', color: 'var(--gold)', border: '1px solid rgba(255,255,255,0.14)' }}>
                       <MessageSquare size={13} />
                     </div>
                 </div>
@@ -701,7 +711,7 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
                   <Terminal size={14} />
                 </div>
                 <div className="px-3.5 py-3 rounded-2xl rounded-tl-sm"
-                  style={{ background: '#141414', border: '1px solid #1f1f1f' }}>
+                  style={{ background: '#111111', border: '1px solid rgba(255,255,255,0.1)' }}>
                   <span className="inline-flex gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce" style={{ animationDelay: '0ms' }} />
                     <span className="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce" style={{ animationDelay: '150ms' }} />
@@ -735,12 +745,12 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
                 onChange={e => setInputValue(e.target.value)}
                 placeholder="Type a message…"
                 className="flex-1 bg-black/60 px-3.5 py-2.5 text-sm rounded-full outline-none font-mono"
-                style={{ border: '1px solid #1f1f1f', color: '#E8E3D5' }}
+                style={{ border: '1px solid rgba(255,255,255,0.14)', color: '#FFFFFF' }}
                 autoFocus
               />
               <button type="submit"
                 className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-transform hover:scale-105 active:scale-95"
-                style={{ background: 'var(--gold)', color: '#0A0A0A' }}>
+                style={{ background: 'var(--gold)', color: 'var(--on-accent)' }}>
                 <Send size={15} className="ml-0.5" />
               </button>
             </form>
@@ -749,7 +759,7 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
 
         {/* Action bar */}
         <div className="px-4 py-4 rounded-b-sm flex flex-col sm:flex-row gap-2.5"
-          style={{ background: '#0c0c0c', borderTop: '1px solid #1a1a1a' }}>
+          style={{ background: '#0A0A0A', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
           {mode === 'unauthenticated' ? (
             <>
               <button onClick={goLogin}
@@ -763,7 +773,7 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
             </>
           ) : (
             <>
-              <a href="mailto:ssammuelbarrientos@gmail.com?subject=Admin%20Access%20Request%20-%20Blacklist%20Studios"
+              <a href="mailto:ssammuelbarrientos@gmail.com?subject=Admin%20Access%20Request%20-%20Beyond%20Legacy"
                 className="flex-1 btn-gold py-2.5 text-xs sm:text-sm inline-flex items-center justify-center gap-2 text-center">
                 <MessageSquare size={14} /> Email Sam for Access
               </a>
@@ -776,15 +786,15 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
         </div>
 
         {/* Footer line */}
-        <p className="text-center text-[10px] font-mono mt-3 tracking-wider" style={{ color: '#3d3830' }}>
-          BLACKLIST STUDIOS · UNAUTHORIZED ACCESS IS LOGGED · v1.0
+        <p className="text-center text-[10px] font-mono mt-3 tracking-wider" style={{ color: '#666666' }}>
+          BEYOND LEGACY · UNAUTHORIZED ACCESS IS LOGGED · v1.0
         </p>
       </div>
 
       <style jsx>{`
         #dev-chat-scroll::-webkit-scrollbar { width: 6px; }
         #dev-chat-scroll::-webkit-scrollbar-track { background: transparent; }
-        #dev-chat-scroll::-webkit-scrollbar-thumb { background: #1f1f1f; border-radius: 3px; }
+        #dev-chat-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 3px; }
         @keyframes bounce {
           0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
           30% { transform: translateY(-4px); opacity: 1; }
@@ -890,7 +900,7 @@ function OverviewView({ stats, onTab, perms }) {
                 <LineChart size={18} className="gold-text" /> Listener Activity — Last 7 Days
               </h3>
               <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-                ▶ Plays &nbsp;·&nbsp; <span style={{ color: '#60a5fa' }}>⬇ Downloads</span>
+                <span style={{ color: 'var(--semantic-success)' }}>▶ Plays</span> &nbsp;·&nbsp; <span style={{ color: 'var(--semantic-info)' }}>⬇ Downloads</span>
               </p>
             </div>
             <button
@@ -1152,10 +1162,10 @@ const uploadFile = async (e, field) => {
                     <span className="text-[9px] sm:text-[10px] gold-text px-1.5 py-0.5 font-semibold tracking-wider" style={{ background: 'var(--gold-dim)' }}>GROUP</span>
                   </p>
                   <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>{a.title || '—'}</p>
-                  <p className="text-[10px] mt-0.5 gold-text/80 font-medium">{memberCount} member{memberCount !== 1 ? 's' : ''}</p>
+                  <p className="text-[10px] mt-0.5 text-gold/80 font-medium">{memberCount} member{memberCount !== 1 ? 's' : ''}</p>
                 </div>
                 <button onClick={() => startEdit(a)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-colors hover:bg-[var(--gold-dim)]" style={{ color: 'var(--text-muted)' }} title="Edit"><Edit size={15} /></button>
-                <button onClick={() => del(a._id)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-colors hover:bg-red-500/10 text-red-400/60 hover:text-red-400" title="Delete"><Trash2 size={15} /></button>
+                <button onClick={() => del(a._id)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-opacity hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete"><Trash2 size={15} /></button>
               </div>
             )
           })}
@@ -1167,11 +1177,11 @@ const uploadFile = async (e, field) => {
                 <div className="flex-1 min-w-0">
                   <p className="font-display uppercase truncate text-sm sm:text-base" style={{ color: 'var(--text)' }}>{a.name}</p>
                   <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
-                    {a.title || '—'}{parentGroup && <span className="gold-text/80"> · {parentGroup.name}</span>}
+                    {a.title || '—'}{parentGroup && <span className="text-gold/80"> · {parentGroup.name}</span>}
                   </p>
                 </div>
                 <button onClick={() => startEdit(a)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-colors hover:bg-[var(--gold-dim)]" style={{ color: 'var(--text-muted)' }} title="Edit"><Edit size={15} /></button>
-                <button onClick={() => del(a._id)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-colors hover:bg-red-500/10 text-red-400/60 hover:text-red-400" title="Delete"><Trash2 size={15} /></button>
+                <button onClick={() => del(a._id)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-opacity hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete"><Trash2 size={15} /></button>
               </div>
             )
           })}
@@ -1508,7 +1518,8 @@ function MusicManager({ tracks, genres, onRefresh }) {
                 </div>
                 {newGenreCover && (
                   <button type="button" onClick={() => { setNewGenreCover(''); setNewGenreCoverPublicId('') }}
-                    className="text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm hover:bg-red-500/10 text-red-400/70 hover:text-red-400 flex-shrink-0">
+                    className="text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm hover:bg-red-500/10 opacity-70 hover:opacity-100 flex-shrink-0"
+                    style={{ color: 'var(--semantic-danger)' }}>
                     Clear
                   </button>
                 )}
@@ -1556,7 +1567,7 @@ function MusicManager({ tracks, genres, onRefresh }) {
                             className="bg-transparent outline-none text-sm flex-1 min-w-0"
                             style={{ color: 'var(--text)', borderBottom: '1px solid var(--gold)' }}
                           />
-                          <button type="button" onClick={saveGenre} className="p-1 text-emerald-400 hover:text-emerald-300" title="Save"><Check size={13} /></button>
+                          <button type="button" onClick={saveGenre} className="p-1 opacity-80 hover:opacity-100" style={{ color: 'var(--semantic-success)' }} title="Save"><Check size={13} /></button>
                           <button type="button" onClick={cancelEditGenre} className="p-1 hover:text-white" style={{ color: 'var(--text-muted)' }} title="Cancel"><X size={13} /></button>
                         </div>
                       ) : (
@@ -1569,7 +1580,7 @@ function MusicManager({ tracks, genres, onRefresh }) {
                           {g.trackCount || 0} track{g.trackCount === 1 ? '' : 's'}
                         </span>
                         <span>
-                          {g.coverImage ? '🎨 cover set' : 'no cover (uses BLS logo)'}
+                          {g.coverImage ? '🎨 cover set' : 'no cover (uses Beyond Legacy logo)'}
                         </span>
                         {uploadingGenreCover === g._id && <span className="text-gold">uploading…</span>}
                       </div>
@@ -1578,18 +1589,18 @@ function MusicManager({ tracks, genres, onRefresh }) {
                     <div className="flex items-center gap-0.5 flex-shrink-0">
                       {g.coverImage && (
                         <button type="button" onClick={() => removeGenreCover(g)}
-                          className="p-1.5 rounded-sm hover:bg-red-500/10 text-red-400/60 hover:text-red-400" title="Remove cover">
+                          className="p-1.5 rounded-sm hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Remove cover">
                           <X size={12} />
                         </button>
                       )}
                       {!(editingGenre && editingGenre._id === g._id) && (
                         <button type="button" onClick={() => startEditGenre(g)}
-                          className="p-1.5 rounded-sm hover:bg-white/10" style={{ color: 'var(--text-muted)' }} title="Rename">
+                          className="p-1.5 rounded-sm hover:bg-black/5 dark:hover:bg-white/10" style={{ color: 'var(--text-muted)' }} title="Rename">
                           <Edit size={12} />
                         </button>
                       )}
                       <button type="button" onClick={() => deleteGenre(g)}
-                        className="p-1.5 rounded-sm hover:bg-red-500/20 text-red-400/60 hover:text-red-400" title="Delete genre">
+                        className="p-1.5 rounded-sm hover:bg-red-500/20 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete genre">
                         <Trash2 size={12} />
                       </button>
                     </div>
@@ -1639,7 +1650,7 @@ function MusicManager({ tracks, genres, onRefresh }) {
             <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>
               Audio File (MP3/WAV) {editing ? '(leave empty to keep current)' : '*'}
               {form.genreId && sortedGenres.find(g => String(g._id) === String(form.genreId))?.name && (
-                <span className="ml-2 normal-case tracking-normal font-normal text-emerald-400">
+                <span className="ml-2 normal-case tracking-normal font-normal" style={{ color: 'var(--semantic-success)' }}>
                   → will save in folder: <strong>{sortedGenres.find(g => String(g._id) === String(form.genreId)).name}</strong>
                 </span>
               )}
@@ -1649,7 +1660,7 @@ function MusicManager({ tracks, genres, onRefresh }) {
             {form.audioUrl && (
               <div className="mt-2 p-2.5 rounded-sm" style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }}>
                 <audio src={form.audioUrl} controls className="w-full max-w-full h-8" style={{maxWidth:"100%"}} />
-                <p className="text-emerald-400 text-xs mt-1.5 flex items-center gap-1">✓ Audio ready{uploadingAudio && ' (uploading…)'}</p>
+                <p className="text-xs mt-1.5 flex items-center gap-1" style={{ color: 'var(--semantic-success)' }}>✓ Audio ready{uploadingAudio && ' (uploading…)'}</p>
               </div>
             )}
             {uploadingAudio && !form.audioUrl && <p className="text-[11px] gold-text mt-1">Uploading audio…</p>}
@@ -1658,7 +1669,7 @@ function MusicManager({ tracks, genres, onRefresh }) {
             <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>
               Cover Image
               <span className="ml-2 normal-case tracking-normal font-normal" style={{ color: 'var(--text-dim)' }}>
-                (optional — if left blank, uses the genre cover or BLS logo)
+                (optional — if left blank, uses the genre cover or Beyond Legacy logo)
               </span>
             </label>
             <input type="file" accept="image/*" disabled={uploadingCover} onChange={e => uploadFile(e, 'coverImage', 'images')} className="text-[10px] sm:text-xs mb-2 block w-full min-w-0 truncate" style={{ color: 'var(--text-muted)' }} />
@@ -1675,11 +1686,11 @@ function MusicManager({ tracks, genres, onRefresh }) {
                   ? 'Custom cover for this track.'
                   : (form.genreId && sortedGenres.find(g => String(g._id) === String(form.genreId))?.coverImage
                       ? <>Using <strong style={{ color: 'var(--gold)' }}>{sortedGenres.find(g => String(g._id) === String(form.genreId)).name}</strong> genre cover.</>
-                      : 'No cover set — BLS logo will be used.')}
+                      : 'No cover set — Beyond Legacy logo will be used.')}
               </p>
               {form.coverImage && (
                 <button type="button" onClick={() => setForm({ ...form, coverImage: '', coverPublicId: '' })}
-                  className="ml-auto text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm hover:bg-red-500/10 text-red-400/70 hover:text-red-400">
+                  className="ml-auto text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }}>
                   Clear
                 </button>
               )}
@@ -1751,7 +1762,7 @@ function MusicManager({ tracks, genres, onRefresh }) {
                   </p>
                 </div>
                 <button onClick={() => startEdit(t)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-colors hover:bg-[var(--gold-dim)]" style={{ color: 'var(--text-muted)' }} title="Edit"><Edit size={15} /></button>
-                <button onClick={() => del(t._id)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-colors hover:bg-red-500/10 text-red-400/60 hover:text-red-400" title="Delete"><Trash2 size={15} /></button>
+                <button onClick={() => del(t._id)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-opacity hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete"><Trash2 size={15} /></button>
               </div>
               )
             })}
@@ -1776,7 +1787,7 @@ function MasterCheckbox({ checked, indeterminate, onChange, title }) {
   }, [indeterminate, checked])
   return (
     <input ref={ref} type="checkbox" checked={!!checked} onChange={onChange} title={title}
-      className="dle-gold-checkbox" style={{ width: 16, height: 16, cursor: 'pointer', accentColor: '#C9A84C' }} />
+      className="accent-checkbox" style={{ width: 16, height: 16, cursor: 'pointer', accentColor: 'var(--gold)' }} />
   )
 }
 
@@ -1928,7 +1939,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
       const blob = await res.blob()
       const disposition = res.headers.get('content-disposition') || ''
       const match = disposition.match(/filename="?([^"]+)"?/)
-      const filename = match ? match[1] : `BLS-Gifts-${new Date().toISOString().slice(0,10)}.xls`
+      const filename = match ? match[1] : `BeyondLegacy-Gifts-${new Date().toISOString().slice(0,10)}.xls`
       const url = window.URL.createObjectURL(blob)
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove()
       window.URL.revokeObjectURL(url)
@@ -2068,7 +2079,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
       const blob = await res.blob()
       const disposition = res.headers.get('content-disposition') || ''
       const match = disposition.match(/filename="?([^"]+)"?/)
-      const filename = match ? match[1] : `BLS-Gifts-Selected-${ids.length}-${new Date().toISOString().slice(0,10)}.xls`
+      const filename = match ? match[1] : `BeyondLegacy-Gifts-Selected-${ids.length}-${new Date().toISOString().slice(0,10)}.xls`
       const url = window.URL.createObjectURL(blob)
       const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove()
       window.URL.revokeObjectURL(url)
@@ -2186,19 +2197,22 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
     <div className="flex flex-wrap gap-2">
       {canReviewCashApp && donation.provider === 'cashapp' && (
         <button type="button" onClick={() => openCashAppProof(donation)} disabled={proofLoadingId === donation._id}
-          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-[#00D64F]/35 bg-[#00D64F]/[0.08] px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-[#00D64F] disabled:opacity-50">
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-[#00D64F]/35 bg-[#00D64F]/[0.08] px-3 py-2 text-[10px] font-semibold uppercase tracking-wider disabled:opacity-50"
+          style={{ color: 'var(--semantic-success)' }}>
           <ImageIcon size={13} /> {proofLoadingId === donation._id ? 'Loading…' : (donation.cashAppProofPublicId || donation.cashAppProofUrl ? 'View screenshot' : 'Open order')}
         </button>
       )}
       {isSuperAdmin && donation.provider !== 'cashapp' && (
         <button type="button" onClick={() => syncOne(donation._id)} disabled={syncingId === donation._id}
-          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-blue-400/25 bg-blue-400/[0.08] px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-blue-300 disabled:opacity-50">
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-blue-400/25 bg-blue-400/[0.08] px-3 py-2 text-[10px] font-semibold uppercase tracking-wider disabled:opacity-50"
+          style={{ color: 'var(--semantic-info)' }}>
           <RefreshCw size={13} className={syncingId === donation._id ? 'animate-spin' : ''} /> {syncingId === donation._id ? 'Syncing…' : 'Sync payment'}
         </button>
       )}
       {isSuperAdmin && (
         <button type="button" onClick={() => deleteDonation(donation._id, `${donation.userName} → ${donation.artistName || 'General'} · ${giftEmojis[donation.giftType]} ${formatPHP(donation.amount / 100)} (${donation.status})`)}
-          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-red-400/25 bg-red-400/[0.08] px-3 py-2 text-[10px] font-semibold uppercase tracking-wider text-red-300">
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 border border-red-400/25 bg-red-400/[0.08] px-3 py-2 text-[10px] font-semibold uppercase tracking-wider"
+          style={{ color: 'var(--semantic-danger)' }}>
           <X size={13} /> Delete
         </button>
       )}
@@ -2306,7 +2320,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
             <button key={s} onClick={() => setStatusFilter(s)}
               className="px-3 py-2 text-[11px] sm:text-xs uppercase tracking-wider font-semibold transition-colors flex-shrink-0 rounded-sm"
               style={statusFilter === s
-                ? { background: 'var(--gold)', color: '#0A0A0A' }
+                ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                 : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)' }}>
               {s}
             </button>
@@ -2315,7 +2329,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
           <button onClick={reconcileAll} disabled={reconciling}
             title="Ask PayMongo for current status of all pending gifts (last 30 days)"
             className="flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 text-[11px] sm:text-xs uppercase tracking-wider font-semibold transition-colors disabled:opacity-50 flex-shrink-0 rounded-sm"
-            style={{ background: 'rgba(59,130,246,0.12)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.25)' }}>
+            style={{ background: 'rgba(59,130,246,0.12)', color: 'var(--semantic-info)', border: '1px solid rgba(59,130,246,0.25)' }}>
             <RefreshCw size={13} className={reconciling ? 'animate-spin' : ''} /> <span className="whitespace-nowrap">{reconciling ? 'Syncing…' : '↻ Sync All'}</span>
           </button>
           <button onClick={exportData} disabled={exporting}
@@ -2329,11 +2343,11 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
       {/* Bulk action bar — only visible to super admin when items are selected */}
       {isSuperAdmin && selectedIds.size > 0 && (
         <div className="mb-3 flex flex-col gap-3 px-3 sm:px-4 py-3 rounded-sm animate-slideDown sm:flex-row sm:items-center sm:justify-between"
-             style={{ background: 'linear-gradient(90deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05))', border: '1px solid rgba(201,168,76,0.4)', boxShadow: '0 0 20px rgba(201,168,76,0.15)' }}>
+             style={{ background: 'linear-gradient(90deg, rgb(var(--accent-rgb) / 0.14), rgb(var(--accent-rgb) / 0.04))', border: '1px solid rgb(var(--accent-rgb) / 0.4)', boxShadow: '0 0 20px rgb(var(--accent-rgb) / 0.12)' }}>
           <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start">
             <div className="flex min-w-0 items-center gap-2">
-              <Check size={16} className="flex-shrink-0" style={{ color: '#C9A84C' }} />
-              <span className="text-sm font-semibold whitespace-nowrap" style={{ color: '#C9A84C' }}>{selectedIds.size} selected</span>
+              <Check size={16} className="flex-shrink-0" style={{ color: 'var(--gold)' }} />
+              <span className="text-sm font-semibold whitespace-nowrap" style={{ color: 'var(--gold)' }}>{selectedIds.size} selected</span>
             </div>
             <button onClick={clearSelection} className="flex-shrink-0 px-2 py-1 text-[11px] uppercase tracking-wider font-semibold whitespace-nowrap rounded-sm transition-colors"
                     style={{ color: 'var(--text-dim)' }} onMouseOver={e => e.currentTarget.style.color = '#fff'} onMouseOut={e => e.currentTarget.style.color = 'var(--text-dim)'}>
@@ -2348,7 +2362,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
             </button>
             <button onClick={bulkDelete} disabled={bulkDeleting || bulkExporting}
               className="flex min-w-0 items-center justify-center gap-1.5 px-2 sm:px-4 py-2 text-[10px] sm:text-xs uppercase tracking-wider font-semibold transition-colors disabled:opacity-50 rounded-sm whitespace-nowrap"
-              style={{ background: 'rgba(239,68,68,0.12)', color: '#f87171', border: '1px solid rgba(239,68,68,0.3)' }}>
+              style={{ background: 'rgba(239,68,68,0.12)', color: 'var(--semantic-danger)', border: '1px solid rgba(239,68,68,0.3)' }}>
               <Trash2 size={13} /> {bulkDeleting ? 'Deleting…' : 'Delete Selected'}
             </button>
           </div>
@@ -2383,8 +2397,8 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                 key={donation._id}
                 className="surface-card min-w-0 rounded-sm p-3.5 sm:p-4"
                 style={{
-                  borderColor: isSelected ? 'rgba(201,168,76,0.65)' : 'var(--border)',
-                  background: isSelected ? 'rgba(201,168,76,0.08)' : 'var(--bg-card)',
+                  borderColor: isSelected ? 'rgb(var(--accent-rgb) / 0.65)' : 'var(--border)',
+                  background: isSelected ? 'rgb(var(--accent-rgb) / 0.08)' : 'var(--bg-card)',
                 }}
               >
                 <div className="flex min-w-0 items-start gap-3">
@@ -2393,8 +2407,8 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                       type="checkbox"
                       checked={isSelected}
                       onChange={() => toggleSelect(donation._id)}
-                      className="dle-gold-checkbox mt-1 h-5 w-5 flex-shrink-0"
-                      style={{ cursor: 'pointer', accentColor: '#C9A84C' }}
+                      className="accent-checkbox mt-1 h-5 w-5 flex-shrink-0"
+                      style={{ cursor: 'pointer', accentColor: 'var(--gold)' }}
                       title={`Select gift from ${donation.userName}`}
                     />
                   )}
@@ -2444,13 +2458,13 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                   </div>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em]" style={{ color: 'var(--text-dim)' }}>Payment</p>
-                    <p className="mt-1 break-words text-xs font-semibold" style={{ color: donation.provider === 'cashapp' ? '#00D64F' : 'var(--gold)' }}>{paymentLabel}</p>
+                    <p className="mt-1 break-words text-xs font-semibold" style={{ color: donation.provider === 'cashapp' ? 'var(--semantic-success)' : 'var(--text-muted)' }}>{paymentLabel}</p>
                   </div>
                 </div>
 
                 {donation.provider === 'cashapp' && (
                   <p className="mt-3 border-t pt-3 text-xs" style={{ borderColor: 'var(--border)', color: 'var(--text-muted)' }}>
-                    <span className="font-semibold" style={{ color: '#00D64F' }}>Screenshot submitted:</span>{' '}
+                    <span className="font-semibold" style={{ color: 'var(--semantic-success)' }}>Screenshot submitted:</span>{' '}
                     {donation.cashAppSubmittedAt ? new Date(donation.cashAppSubmittedAt).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not submitted'}
                   </p>
                 )}
@@ -2507,11 +2521,11 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
               const isSelected = selectedIds.has(d._id)
               const cashAppStatus = d.cashAppReviewStatus || (d.status === 'completed' ? 'approved' : d.status === 'failed' ? 'failed' : 'awaiting_proof')
               return (
-                <tr key={d._id} style={{ borderBottom: '1px solid var(--border)', background: isSelected ? 'rgba(201,168,76,0.06)' : undefined }} className="row-hover transition-colors">
+                <tr key={d._id} style={{ borderBottom: '1px solid var(--border)', background: isSelected ? 'rgb(var(--accent-rgb) / 0.06)' : undefined }} className="row-hover transition-colors">
                   {isSuperAdmin && (
                     <td className="p-3 sm:p-4">
                       <input type="checkbox" checked={isSelected} onChange={() => toggleSelect(d._id)}
-                        className="dle-gold-checkbox" style={{ width: 16, height: 16, cursor: 'pointer', accentColor: '#C9A84C' }}
+                        className="accent-checkbox" style={{ width: 16, height: 16, cursor: 'pointer', accentColor: 'var(--gold)' }}
                         title={`Select gift from ${d.userName}`} />
                     </td>
                   )}
@@ -2528,7 +2542,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                     <span className="mt-1 block text-[11px] leading-snug" style={{ color: 'var(--text-dim)', wordBreak: 'normal', overflowWrap: 'break-word' }}>{d.userEmail || '—'}</span>
                     {d.provider === 'cashapp' && (
                       <div className="mt-2 space-y-0.5 text-[10px]" style={{ color: 'var(--text-muted)' }}>
-                        <div><span style={{ color: '#00D64F' }}>Submitted:</span> {d.cashAppSubmittedAt ? new Date(d.cashAppSubmittedAt).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not submitted'}</div>
+                        <div><span style={{ color: 'var(--semantic-success)' }}>Submitted:</span> {d.cashAppSubmittedAt ? new Date(d.cashAppSubmittedAt).toLocaleString('en-PH', { dateStyle: 'medium', timeStyle: 'short' }) : 'Not submitted'}</div>
                       </div>
                     )}
                   </td>
@@ -2555,7 +2569,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                   <td className="p-3 sm:p-4">
                     <div className="gold-text font-semibold text-sm">{formatDonationDual(d, fxRate)}</div>
                     <div className="text-[9px] sm:text-[10px] mt-0.5 tracking-wider uppercase"
-                         style={{ color: d.provider === 'cashapp' ? '#00D64F' : d.provider === 'paypal' ? '#60a5fa' : '#C9A84C', opacity: 0.8 }}>
+                         style={{ color: d.provider === 'cashapp' ? 'var(--semantic-success)' : d.provider === 'paypal' ? 'var(--semantic-info)' : 'var(--text-muted)', opacity: 0.85 }}>
                       {d.provider === 'cashapp' ? manualPaymentLabel(d) : d.provider === 'paypal' ? 'PayPal' : 'PayMongo'}
                     </div>
                   </td>
@@ -2570,16 +2584,18 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                         ) : (
                           <span className={`chip ${statusChipClass(cashAppStatus)}`}>{cashAppStatusLabel(cashAppStatus)}</span>
                         )}
-                        {cashAppStatus === 'submitted' && <span className="block text-[10px]" style={{ color: '#fbbf24' }}>Screenshot submitted</span>}
+                        {cashAppStatus === 'submitted' && <span className="block text-[10px]" style={{ color: 'var(--semantic-warning)' }}>Screenshot submitted</span>}
                         {canReviewCashApp && cashAppStatus !== 'approved' && (
                           <button type="button" onClick={() => openCashAppProof(d)} disabled={proofLoadingId === d._id}
-                            className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-semibold text-[#00D64F] hover:text-white disabled:opacity-50">
+                            className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-semibold hover:opacity-70 disabled:opacity-50"
+                            style={{ color: 'var(--semantic-success)' }}>
                             <ImageIcon size={13} /> {proofLoadingId === d._id ? 'Loading…' : (d.cashAppProofPublicId || d.cashAppProofUrl ? 'Review proof' : 'Open order')}
                           </button>
                         )}
                         {canReviewCashApp && cashAppStatus === 'approved' && (
                           <button type="button" onClick={() => openCashAppProof(d)} disabled={proofLoadingId === d._id}
-                            className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-semibold text-white/60 hover:text-[#00D64F] disabled:opacity-50">
+                            className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider font-semibold hover:opacity-80 disabled:opacity-50"
+                            style={{ color: 'var(--text-muted)' }}>
                             <ImageIcon size={13} /> {proofLoadingId === d._id ? 'Loading…' : (d.cashAppProofPublicId || d.cashAppProofUrl ? 'View screenshot' : 'View details')}
                           </button>
                         )}
@@ -2607,17 +2623,19 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                       <div className="inline-flex items-center gap-1 justify-end">
                         {canReviewCashApp && d.provider === 'cashapp' && (
                           <button onClick={() => openCashAppProof(d)} disabled={proofLoadingId === d._id}
-                            className="p-2 inline-flex items-center justify-center rounded-sm transition-colors hover:bg-[#00D64F]/10 text-[#00D64F]/70 hover:text-[#00D64F] disabled:opacity-50"
+                            className="p-2 inline-flex items-center justify-center rounded-sm transition-opacity opacity-75 hover:opacity-100 hover:bg-[#00D64F]/10 disabled:opacity-40"
+                            style={{ color: 'var(--semantic-success)' }}
                             title="Open manual payment proof/details"><ImageIcon size={14} /></button>
                         )}
                         {isSuperAdmin && d.provider !== 'cashapp' && (
                           <button onClick={() => syncOne(d._id)} disabled={syncingId === d._id}
-                            className="p-2 inline-flex items-center justify-center rounded-sm transition-colors hover:bg-blue-500/10 text-blue-400/60 hover:text-blue-400 disabled:opacity-50"
+                            className="p-2 inline-flex items-center justify-center rounded-sm transition-opacity opacity-75 hover:opacity-100 hover:bg-blue-500/10 disabled:opacity-40"
+                            style={{ color: 'var(--semantic-info)' }}
                             title="Refresh status from PayMongo"><RefreshCw size={14} className={syncingId === d._id ? 'animate-spin' : ''} /></button>
                         )}
                         {isSuperAdmin && (
                           <button onClick={() => deleteDonation(d._id, `${d.userName} → ${d.artistName || 'General'} · ${giftEmojis[d.giftType]} ${formatPHP(d.amount/100)} (${d.status})`)}
-                            className="p-2 inline-flex items-center justify-center rounded-sm transition-colors hover:bg-red-500/10 text-red-400/60 hover:text-red-400" title="Delete"><X size={15} /></button>
+                            className="p-2 inline-flex items-center justify-center rounded-sm transition-opacity opacity-75 hover:opacity-100 hover:bg-red-500/10" style={{ color: 'var(--semantic-danger)' }} title="Delete"><X size={15} /></button>
                         )}
                       </div>
                     </td>
@@ -2641,10 +2659,10 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
           <div className="max-w-3xl mx-auto surface-card rounded-sm p-4 sm:p-6" onClick={event => event.stopPropagation()}>
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
-                <p className="text-[#00D64F] text-[10px] uppercase tracking-[0.2em] font-semibold">{cashAppProof.donation?.paymentMethod === 'instapay' ? 'GCash / InstaPay proof details' : 'Cash App proof details'}</p>
+                <p className="text-[10px] uppercase tracking-[0.2em] font-semibold" style={{ color: 'var(--semantic-success)' }}>{cashAppProof.donation?.paymentMethod === 'instapay' ? 'GCash / InstaPay proof details' : 'Cash App proof details'}</p>
                 <h3 className="font-display text-xl sm:text-2xl uppercase mt-1" style={{ color: 'var(--text)' }}>{cashAppProof.orderCode || cashAppProof.donation?.shortCode || 'Order'}</h3>
               </div>
-              <button type="button" onClick={() => setCashAppProof(null)} disabled={!!reviewingCashAppId} className="p-2 text-white/50 hover:text-white disabled:opacity-40" title="Close"><X size={18} /></button>
+              <button type="button" onClick={() => setCashAppProof(null)} disabled={!!reviewingCashAppId} className="p-2 transition-opacity opacity-60 hover:opacity-100 disabled:opacity-40" style={{ color: 'var(--text)' }} title="Close"><X size={18} /></button>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2 mb-5 text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -2654,7 +2672,7 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
               <div><strong style={{ color: 'var(--text)' }}>Review status:</strong> {cashAppStatusLabel(cashAppProofStatus)}</div>
             </div>
 
-            <div className="bg-black/20 border border-white/10 p-2 sm:p-3 flex items-center justify-center min-h-[220px]">
+            <div className="p-2 sm:p-3 flex items-center justify-center min-h-[220px]" style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }}>
               {cashAppProof.proofUrl ? (
                 <img src={cashAppProof.proofUrl} alt={`Cash App payment proof for ${cashAppProof.orderCode || 'order'}`} className="max-h-[60vh] max-w-full object-contain" />
               ) : (
@@ -2672,29 +2690,29 @@ function DonationsView({ isSuperAdmin, canReviewCashApp = false, onRefresh }) {
                     <label className="block text-[10px] uppercase tracking-widest font-semibold mb-2" style={{ color: 'var(--text-dim)' }}>Review note (optional)</label>
                     <textarea value={reviewNote} onChange={event => setReviewNote(event.target.value)} maxLength={500} rows={2} className="form-input resize-none" placeholder="Record why the proof was approved or rejected…" disabled={!!reviewingCashAppId} />
                     <div className="flex flex-col sm:flex-row gap-2 mt-3">
-                      <button type="button" onClick={() => reviewCashApp('approved')} disabled={!!reviewingCashAppId} className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 px-4 py-3 bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 font-semibold uppercase tracking-wider text-xs hover:bg-emerald-500/25 disabled:opacity-50">
+                      <button type="button" onClick={() => reviewCashApp('approved')} disabled={!!reviewingCashAppId} className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 px-4 py-3 font-semibold uppercase tracking-wider text-xs hover:opacity-90 disabled:opacity-50" style={{ background: 'rgba(52,211,153,0.12)', border: '1px solid rgba(52,211,153,0.4)', color: 'var(--semantic-success)' }}>
                         <Check size={15} /> {reviewingCashAppId ? 'Saving…' : 'Approve payment'}
                       </button>
-                      <button type="button" onClick={() => reviewCashApp('rejected')} disabled={!!reviewingCashAppId} className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 px-4 py-3 bg-red-500/10 border border-red-400/40 text-red-300 font-semibold uppercase tracking-wider text-xs hover:bg-red-500/20 disabled:opacity-50">
+                      <button type="button" onClick={() => reviewCashApp('rejected')} disabled={!!reviewingCashAppId} className="flex-1 inline-flex items-center justify-center gap-2 min-h-11 px-4 py-3 font-semibold uppercase tracking-wider text-xs hover:opacity-90 disabled:opacity-50" style={{ background: 'rgba(239,68,68,0.10)', border: '1px solid rgba(239,68,68,0.4)', color: 'var(--semantic-danger)' }}>
                         <X size={15} /> Reject proof
                       </button>
                     </div>
                   </>
                 ) : cashAppProofStatus === 'awaiting_proof' ? (
                   <>
-                    <div className="border border-red-400/25 bg-red-400/[0.06] p-3 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    <div className="p-3 text-xs leading-relaxed" style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.3)', color: 'var(--text-muted)' }}>
                       No screenshot has been submitted. Use this only when Cash App payment was not received; it will mark this unpaid order as failed.
                     </div>
                     <label className="block text-[10px] uppercase tracking-widest font-semibold mt-4 mb-2" style={{ color: 'var(--text-dim)' }}>Failure note (optional)</label>
                     <textarea value={reviewNote} onChange={event => setReviewNote(event.target.value)} maxLength={500} rows={2} className="form-input resize-none" placeholder="Why was the unpaid order marked failed?" disabled={!!reviewingCashAppId} />
-                    <button type="button" onClick={() => reviewCashApp('failed')} disabled={!!reviewingCashAppId} className="mt-3 w-full inline-flex items-center justify-center gap-2 min-h-11 px-4 py-3 bg-red-500/10 border border-red-400/40 text-red-300 font-semibold uppercase tracking-wider text-xs hover:bg-red-500/20 disabled:opacity-50">
+                    <button type="button" onClick={() => reviewCashApp('failed')} disabled={!!reviewingCashAppId} className="mt-3 w-full inline-flex items-center justify-center gap-2 min-h-11 px-4 py-3 font-semibold uppercase tracking-wider text-xs hover:opacity-90 disabled:opacity-50" style={{ background: 'rgba(239,68,68,0.10)', border: '1px solid rgba(239,68,68,0.4)', color: 'var(--semantic-danger)' }}>
                       <X size={15} /> {reviewingCashAppId ? 'Saving…' : 'Mark payment failed'}
                     </button>
                   </>
                 ) : null}
               </div>
             )}
-            {cashAppProof.donation?.cashAppReviewNote && <p className="text-xs mt-4 p-3 bg-white/5" style={{ color: 'var(--text-muted)' }}><strong style={{ color: 'var(--text)' }}>Previous note:</strong> {cashAppProof.donation.cashAppReviewNote}</p>}
+            {cashAppProof.donation?.cashAppReviewNote && <p className="text-xs mt-4 p-3" style={{ color: 'var(--text-muted)', background: 'var(--bg-elev)', border: '1px solid var(--border)' }}><strong style={{ color: 'var(--text)' }}>Previous note:</strong> {cashAppProof.donation.cashAppReviewNote}</p>}
           </div>
         </div>
       )}
@@ -2721,7 +2739,7 @@ function Pagination({ page, pageNumbers, goToPage, totalPages, loading }) {
         <button key={p} onClick={() => goToPage(p)} disabled={loading}
           className="min-w-[34px] sm:min-w-[36px] h-9 px-2 text-[11px] sm:text-xs font-semibold rounded-sm transition-colors"
           style={p === page
-            ? { background: 'var(--gold)', color: '#0A0A0A' }
+            ? { background: 'var(--gold)', color: 'var(--on-accent)' }
             : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)' }}>
           {p}
         </button>
@@ -2785,7 +2803,7 @@ function MusicActivityView({ isSuperAdmin }) {
       const blob = await res.blob()
       const disposition = res.headers.get('content-disposition') || ''
       const match = disposition.match(/filename="?([^"]+)"?/)
-      const filename = match ? match[1] : `BLS-Music-Activity-${new Date().toISOString().slice(0,10)}.xls`
+      const filename = match ? match[1] : `BeyondLegacy-Music-Activity-${new Date().toISOString().slice(0,10)}.xls`
       const url = window.URL.createObjectURL(blob)
       const a = document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove()
       window.URL.revokeObjectURL(url); toast.success('Exported Excel file')
@@ -2911,7 +2929,7 @@ function MusicActivityView({ isSuperAdmin }) {
               <button key={f.id} onClick={() => setTypeFilter(f.id)}
                 className="flex items-center gap-1.5 px-3 py-2 text-[11px] sm:text-xs uppercase tracking-wider font-semibold transition-colors flex-shrink-0 rounded-sm"
                 style={typeFilter === f.id
-                  ? { background: 'var(--gold)', color: '#0A0A0A' }
+                  ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                   : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)' }}>
                 <Icon size={12} /> {f.label}
               </button>
@@ -2921,7 +2939,7 @@ function MusicActivityView({ isSuperAdmin }) {
           {isSuperAdmin && (
             <button onClick={() => setBulkOpen(!bulkOpen)}
               className="flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 text-[11px] sm:text-xs uppercase tracking-wider font-semibold transition-colors flex-shrink-0 rounded-sm"
-              style={{ background: 'rgba(248,113,113,0.08)', color: '#fca5a5', border: '1px solid rgba(248,113,113,0.25)' }}>
+              style={{ background: 'rgba(248,113,113,0.08)', color: 'var(--semantic-danger)', border: '1px solid rgba(248,113,113,0.25)' }}>
               <Trash2 size={13} /> Manage
             </button>
           )}
@@ -2936,7 +2954,7 @@ function MusicActivityView({ isSuperAdmin }) {
       {bulkOpen && isSuperAdmin && (
         <div className="surface-card p-4 sm:p-6 mb-4 space-y-4 rounded-sm" style={{ border: '1px solid rgba(248,113,113,0.3)' }}>
           <div className="flex items-center justify-between gap-3">
-            <h4 className="flex items-center gap-2 font-display text-base sm:text-lg uppercase" style={{ color: '#fca5a5' }}>
+            <h4 className="flex items-center gap-2 font-display text-base sm:text-lg uppercase" style={{ color: 'var(--semantic-danger)' }}>
               <Trash2 size={17} /> Bulk Delete Activity
             </h4>
             <button onClick={() => setBulkOpen(false)} className="p-1" style={{ color: 'var(--text-dim)' }}><X size={17} /></button>
@@ -2951,7 +2969,7 @@ function MusicActivityView({ isSuperAdmin }) {
                 <button key={o.id} onClick={() => { setQuickRange(quickRange===o.id?'':o.id); setCustomFrom(''); setCustomTo('') }}
                   className="px-3 py-1.5 text-[11px] uppercase tracking-wider transition-colors rounded-sm"
                   style={quickRange===o.id
-                    ? { background: 'rgba(248,113,113,0.25)', color: '#fecaca', border: '1px solid rgba(248,113,113,0.5)' }
+                    ? { background: 'rgba(248,113,113,0.22)', color: 'var(--semantic-danger)', border: '1px solid rgba(248,113,113,0.5)' }
                     : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid transparent' }}>
                   {o.label}
                 </button>
@@ -2959,8 +2977,8 @@ function MusicActivityView({ isSuperAdmin }) {
               <button onClick={() => { setQuickRange(quickRange==='all'?'':'all'); setCustomFrom(''); setCustomTo('') }}
                 className={`px-3 py-1.5 text-[11px] uppercase tracking-wider font-bold transition-colors rounded-sm`}
                 style={quickRange==='all'
-                  ? { background: 'rgba(220,38,38,0.4)', color: '#fecaca', border: '1px solid #ef4444' }
-                  : { background: 'rgba(220,38,38,0.12)', color: '#fca5a5', border: '1px solid transparent' }}>
+                  ? { background: 'rgba(220,38,38,0.16)', color: 'var(--semantic-danger)', border: '1px solid #ef4444' }
+                  : { background: 'rgba(220,38,38,0.08)', color: 'var(--semantic-danger)', border: '1px solid transparent' }}>
                 ⚠ EVERYTHING
               </button>
             </div>
@@ -2982,7 +3000,7 @@ function MusicActivityView({ isSuperAdmin }) {
                 <button key={o.id} onClick={()=>setBulkType(o.id)}
                   className="px-3 py-1.5 text-[11px] uppercase tracking-wider transition-colors rounded-sm"
                   style={bulkType===o.id
-                    ? { background: 'rgba(248,113,113,0.25)', color: '#fecaca', border: '1px solid rgba(248,113,113,0.5)' }
+                    ? { background: 'rgba(248,113,113,0.22)', color: 'var(--semantic-danger)', border: '1px solid rgba(248,113,113,0.5)' }
                     : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid transparent' }}>
                   {o.label}
                 </button>
@@ -3039,11 +3057,11 @@ function MusicActivityView({ isSuperAdmin }) {
                     <br /><span className="text-[10px] sm:text-xs" style={{ color: 'var(--text-dim)' }}>{a.userEmail}</span>
                   </td>
                   <td className="p-3 sm:p-4 text-xs sm:text-sm truncate" style={{ maxWidth: 200, color: 'var(--text-muted)' }}>{a.trackTitle}</td>
-                  <td className="p-3 sm:p-4 text-xs sm:text-sm truncate gold-text/90 font-medium" style={{ maxWidth: 160 }}>{a.artistName || 'Blacklist Studios'}</td>
+                  <td className="p-3 sm:p-4 text-xs sm:text-sm truncate text-gold/90 font-medium" style={{ maxWidth: 160 }}>{a.artistName || 'Beyond Legacy'}</td>
                   {isSuperAdmin && (
                     <td className="p-3 sm:p-4 text-right">
-                      <button onClick={() => deleteOne(a._id, `${isPlay?'Play':'Download'} • ${a.trackTitle} by ${a.artistName||'Blacklist Studios'} • ${a.userName} (${a.userEmail}) • ${dateStr} ${timeStr}`)}
-                        className="p-2 inline-flex items-center justify-center rounded-sm transition-colors hover:bg-red-500/10 text-red-400/60 hover:text-red-400" title="Delete">
+                      <button onClick={() => deleteOne(a._id, `${isPlay?'Play':'Download'} • ${a.trackTitle} by ${a.artistName||'Beyond Legacy'} • ${a.userName} (${a.userEmail}) • ${dateStr} ${timeStr}`)}
+                        className="p-2 inline-flex items-center justify-center rounded-sm transition-opacity hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete">
                         <X size={13} />
                       </button>
                     </td>
@@ -3281,14 +3299,14 @@ function AdminsManager() {
               <button type="button" onClick={() => setNewRole('admin')}
                 className="p-2.5 text-[11px] uppercase tracking-wider font-semibold rounded-sm transition-colors"
                 style={newRole === 'admin'
-                  ? { background: 'var(--gold)', color: '#0A0A0A' }
+                  ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                   : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
                 <Shield size={13} className="inline mr-1.5" />Admin
               </button>
               <button type="button" onClick={() => setNewRole('super')}
                 className="p-2.5 text-[11px] uppercase tracking-wider font-semibold rounded-sm transition-colors flex items-center justify-center gap-1.5"
                 style={newRole === 'super'
-                  ? { background: 'var(--gold)', color: '#0A0A0A' }
+                  ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                   : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
                 <Crown size={13} />Co-Owner
               </button>
@@ -3483,14 +3501,14 @@ function AdminsManager() {
                   <button type="button" onClick={() => setEditRole('admin')} disabled={savingEdit}
                     className="p-2.5 text-[11px] uppercase tracking-wider font-semibold rounded-sm transition-colors"
                     style={editRole === 'admin'
-                      ? { background: 'var(--gold)', color: '#0A0A0A' }
+                      ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                       : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
                     <Shield size={13} className="inline mr-1.5" />Admin
                   </button>
                   <button type="button" onClick={() => setEditRole('super')} disabled={savingEdit}
                     className="p-2.5 text-[11px] uppercase tracking-wider font-semibold rounded-sm transition-colors flex items-center justify-center gap-1.5"
                     style={editRole === 'super'
-                      ? { background: 'var(--gold)', color: '#0A0A0A' }
+                      ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                       : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
                     <Crown size={13} />Co-Owner
                   </button>
@@ -3538,7 +3556,7 @@ function AdminsManager() {
                   onClick={() => { openDelete(editing) }}
                   disabled={savingEdit}
                   className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-[11px] uppercase tracking-widest font-semibold rounded-sm transition-colors"
-                  style={{ background: 'rgba(248,113,113,0.10)', color: '#fca5a5', border: '1px solid rgba(248,113,113,0.25)' }}
+                  style={{ background: 'rgba(248,113,113,0.10)', color: 'var(--semantic-danger)', border: '1px solid rgba(248,113,113,0.25)' }}
                 >
                   <UserMinus size={13} /> Remove Admin
                 </button>
@@ -3557,11 +3575,11 @@ function AdminsManager() {
             style={{ maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto', border: '1px solid rgba(248,113,113,0.4)' }}
           >
             <div className="flex items-start gap-3 mb-4">
-              <div className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(248,113,113,0.12)', color: '#f87171' }}>
+              <div className="w-10 h-10 rounded-sm flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(248,113,113,0.12)', color: 'var(--semantic-danger)' }}>
                 <Shield size={18} />
               </div>
               <div className="flex-1 min-w-0">
-                <h3 className="font-display text-lg sm:text-xl uppercase" style={{ color: '#fca5a5' }}>Remove Admin?</h3>
+                <h3 className="font-display text-lg sm:text-xl uppercase" style={{ color: 'var(--semantic-danger)' }}>Remove Admin?</h3>
                 <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
                   This will permanently revoke <strong style={{ color: 'var(--text)' }}>{confirmDelete.email}</strong>&apos;s admin access.
                   They will be signed out of the dashboard immediately. Their Google account and site activity are not affected.
@@ -3570,7 +3588,7 @@ function AdminsManager() {
             </div>
 
             <div className="mb-4">
-              <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-1.5 font-semibold" style={{ color: '#fca5a5' }}>
+              <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-1.5 font-semibold" style={{ color: 'var(--semantic-danger)' }}>
                 Type their email to confirm: <span className="font-mono normal-case tracking-normal">{confirmDelete.email}</span>
               </label>
               <input
@@ -3749,9 +3767,9 @@ function AnnouncementsManager({ announcements, onRefresh }) {
   const now = new Date()
   const getStatus = (a) => {
     if (!a.active) return { label: 'Inactive', color: 'var(--text-dim)', bg: 'rgba(128,128,128,0.12)' }
-    if (a.startsAt && new Date(a.startsAt) > now) return { label: 'Scheduled', color: '#60a5fa', bg: 'rgba(96,165,250,0.12)' }
-    if (a.endsAt && new Date(a.endsAt) < now) return { label: 'Expired', color: '#f87171', bg: 'rgba(248,113,113,0.12)' }
-    return { label: 'Live Now', color: '#34d399', bg: 'rgba(52,211,153,0.12)' }
+    if (a.startsAt && new Date(a.startsAt) > now) return { label: 'Scheduled', color: 'var(--semantic-info)', bg: 'rgba(96,165,250,0.12)' }
+    if (a.endsAt && new Date(a.endsAt) < now) return { label: 'Expired', color: 'var(--semantic-danger)', bg: 'rgba(248,113,113,0.12)' }
+    return { label: 'Live Now', color: 'var(--semantic-success)', bg: 'rgba(52,211,153,0.12)' }
   }
 
   const formatDate = (d) => {
@@ -3809,14 +3827,14 @@ function AnnouncementsManager({ announcements, onRefresh }) {
             <button type="button" onClick={() => setForm({ ...form, type: 'image' })}
               className="p-2.5 text-xs uppercase tracking-wider font-semibold rounded-sm flex items-center justify-center gap-1.5 transition-colors"
               style={form.type === 'image'
-                ? { background: 'var(--gold)', color: '#0A0A0A' }
+                ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                 : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
               <ImageIcon size={14} /> Image
             </button>
             <button type="button" onClick={() => setForm({ ...form, type: 'video' })}
               className="p-2.5 text-xs uppercase tracking-wider font-semibold rounded-sm flex items-center justify-center gap-1.5 transition-colors"
               style={form.type === 'video'
-                ? { background: 'var(--gold)', color: '#0A0A0A' }
+                ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                 : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
               <Video size={14} /> Video
             </button>
@@ -3838,7 +3856,7 @@ function AnnouncementsManager({ announcements, onRefresh }) {
                   <button key={opt.id} type="button" onClick={() => setForm({ ...form, effect: opt.id })}
                     className="p-2.5 text-[11px] uppercase tracking-wider font-semibold rounded-sm flex flex-col items-center gap-1 transition-colors"
                     style={form.effect === opt.id
-                      ? { background: 'var(--gold)', color: '#0A0A0A' }
+                      ? { background: 'var(--gold)', color: 'var(--on-accent)' }
                       : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}>
                     <Icon size={15} />
                     {opt.label}
@@ -4006,7 +4024,7 @@ function AnnouncementsManager({ announcements, onRefresh }) {
                         <Edit size={12} /> Edit
                       </button>
                       <button onClick={() => del(a)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] uppercase tracking-wider font-semibold rounded-sm transition-colors hover:bg-red-500/10 text-red-400/70 hover:text-red-400">
+                        className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] uppercase tracking-wider font-semibold rounded-sm transition-opacity hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }}>
                         <Trash2 size={12} /> Delete
                       </button>
                     </div>
@@ -4229,7 +4247,7 @@ function ProductsManager({ products, onRefresh }) {
                 <div className="flex items-center gap-2 px-3.5 py-2.5" style={{ borderTop: '1px solid var(--border)' }}>
                   <button type="button" onClick={() => startEdit(product)} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-semibold rounded-sm" style={{ background: 'var(--gold-dim)', color: 'var(--gold)' }}><Edit size={11} /> Edit</button>
                   <button type="button" onClick={() => toggleActive(product)} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-semibold rounded-sm" style={{ color: 'var(--text-muted)', border: '1px solid var(--border)' }}>{product.active ? 'Hide' : 'Publish'}</button>
-                  <button type="button" onClick={() => remove(product)} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-semibold rounded-sm ml-auto text-red-400/70 hover:text-red-400"><Trash2 size={11} /> Delete</button>
+                  <button type="button" onClick={() => remove(product)} className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[10px] uppercase tracking-wider font-semibold rounded-sm ml-auto opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }}><Trash2 size={11} /> Delete</button>
                 </div>
               </div>
             ))}
