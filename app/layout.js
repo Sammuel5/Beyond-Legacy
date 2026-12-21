@@ -1,7 +1,5 @@
 import './globals.css'
 import dynamic from 'next/dynamic'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
 import Providers from '@/components/Providers'
 import SetupBanner from '@/components/SetupBanner'
 
@@ -127,10 +125,10 @@ export default function RootLayout({ children }) {
       >
         <ThemeProvider>
           <Providers>
-            <Navbar />
             <SetupBanner />
-            <main className="flex-1 flex flex-col safe-bottom">{children}</main>
-            <Footer />
+            {/* Navbar + footer live in app/(site)/layout.js so the root
+                not-found page renders without site chrome. */}
+            {children}
             <CustomCursor />
             <AnnouncementPopup />
             <CookieConsent />
