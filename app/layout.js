@@ -87,15 +87,16 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full light" suppressHydrationWarning>
+    <html lang="en" className="h-full dark" suppressHydrationWarning>
       <head>
         {/* Runs BEFORE React hydrates — prevents flash of wrong theme */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
 
         {/* Background painted before CSS loads to prevent a flash; the brand
-            default is press-sheet white, and the inline theme script switches
-            the pre-paint colour to stage ink when the saved theme is dark. */}
-        <style dangerouslySetInnerHTML={{ __html: 'html,body{background-color:#ECEDF1!important}html.dark,html.dark body,html[data-theme="dark"],html[data-theme="dark"] body{background-color:#0B0B0D!important}' }} />
+            default is stage-ink dark, and the inline theme script switches
+            the pre-paint colour to press-sheet white when the saved theme
+            is light. */}
+        <style dangerouslySetInnerHTML={{ __html: 'html,body{background-color:#0B0B0D!important}html.light,html.light body,html[data-theme="light"],html[data-theme="light"] body{background-color:#ECEDF1!important}' }} />
 
         {/* Performance hints: start TCP+TLS handshakes early so Google OAuth
             and third-party requests don't pay RTT cost on first click. */}

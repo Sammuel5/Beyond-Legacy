@@ -8,8 +8,8 @@ import { useTheme } from './ThemeProvider'
 // - Hover over clickables: logo grows slightly + soft accent glow
 // - Click (mousedown): logo "pops" a little bigger
 export default function CustomCursor() {
-  const { theme, mounted } = useTheme()
-  const isDark = mounted ? theme === 'dark' : false
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
   const ringRef = useRef(null)
   const shieldRef = useRef(null)
   const trailRef = useRef(null)

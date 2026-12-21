@@ -51,9 +51,9 @@ function Switch({ isDark }) {
 }
 
 export default function ThemeToggle({ variant = 'icon' }) {
-  const { theme, toggleTheme, mounted } = useTheme()
-  const isDark = mounted ? theme === 'dark' : false
-  const label = isDark ? 'Paper mode' : 'Espresso mode'
+  const { theme, toggleTheme } = useTheme()
+  const isDark = theme === 'dark'
+  const label = isDark ? 'Press mode' : 'Stage mode'
 
   /* ============== MENU (desktop account dropdown) ============== */
   if (variant === 'menu') {
@@ -101,7 +101,7 @@ export default function ThemeToggle({ variant = 'icon' }) {
             <SunIcon />
           </span>
         </span>
-        <span className="hidden sm:inline">{isDark ? 'Paper' : 'Espresso'}</span>
+        <span className="hidden sm:inline">{isDark ? 'Press' : 'Stage'}</span>
       </button>
     )
   }
