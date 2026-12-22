@@ -21,7 +21,7 @@
 
 ## ✨ About
 
-**Beyond Legacy** is a cinematic, full-stack entertainment platform built to support artists, showcase music, and connect fans with the roster. Fans can stream music, watch artist videos, send digital gifts, purchase virtual products, and contact the team in a fast, mobile-optimized experience.
+**Beyond Legacy** is a cinematic, full-stack entertainment platform built to support artists and connect fans with the roster. Fans can watch artist videos, send digital gifts, purchase virtual products, and contact the team in a fast, mobile-optimized experience.
 
 The platform is operated by **Beyond Legacy** and created by **Samuel Barrientos**.
 
@@ -29,7 +29,6 @@ The platform is operated by **Beyond Legacy** and created by **Samuel Barrientos
 
 ## 🎬 Features
 
-- 🎵 **Music Player** — Spotify-style persistent player with genres, album grouping, shuffle/repeat, gapless playback, and downloads for signed-in users
 - 🎤 **Artist Roster** — Cinematic talent carousel with artist videos, bios, group/solo filters, and search
 - 🎁 **Fan Gifts and Products** — Support artists and purchase virtual TikTok Live gifts through PayMongo, PayPal, or Cash App
 - 💳 **PayMongo Checkout** — Supports GCash, Maya, GrabPay, cards, online banking, QR Ph, and other PayMongo payment methods
@@ -44,7 +43,7 @@ The platform is operated by **Beyond Legacy** and created by **Samuel Barrientos
 - 🔐 **Google Sign-In** — Secure OAuth authentication, JWT sessions, and granular admin permissions
 - ☁️ **Cloudinary Media** — Auto-optimized images, audio, video, and authenticated Cash App proof screenshots
 - 📱 **Mobile First** — Fully responsive, touch-friendly carousels and controls
-- ⚡ **Cached Public Data** — Music, artists, genres, and other public content use cache-friendly API responses
+- ⚡ **Cached Public Data** — Artists and other public content use cache-friendly API responses
 
 ---
 
@@ -67,10 +66,9 @@ The platform is operated by **Beyond Legacy** and created by **Samuel Barrientos
 
 | Route | Purpose |
 |---|---|
-| `/` | Homepage — hero, roster, music CTA, and contact panel |
+| `/` | Homepage — hero, roster, and contact panel |
 | `/about` | Beyond Legacy story and team |
 | `/artists` | Full artist roster with videos and gifts |
-| `/music` | Music library — browse by genre/album, stream, and download |
 | `/support` | Gifts and virtual product purchases |
 | `/support/history` | Private buyer order history and official receipts |
 | `/contact` | Contact form; Google sign-in required to send |
@@ -230,7 +228,6 @@ beyond-legacy/
 │   ├── contact/
 │   ├── faq/
 │   ├── login/
-│   ├── music/
 │   ├── privacy/
 │   ├── support/
 │   ├── terms/
@@ -246,7 +243,6 @@ beyond-legacy/
 ├── models/                   # Mongoose schemas
 │   ├── Donation.js
 │   ├── Artist.js
-│   ├── Music.js
 │   ├── Genre.js
 │   ├── Announcement.js
 │   └── Admin.js

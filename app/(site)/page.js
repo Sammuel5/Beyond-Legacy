@@ -465,9 +465,9 @@ function HomeContent() {
                 style={{ borderTop: '1px solid var(--border)', animationDelay: '0.44s' }}
               >
                 {[
-                  { verb: 'Stream', rest: 'the roster' },
+                  { verb: 'Meet', rest: 'the roster' },
                   { verb: 'Send', rest: 'a gift directly' },
-                  { verb: 'Follow', rest: 'every release' },
+                  { verb: 'Watch', rest: 'every drop' },
                 ].map(item => (
                   <span
                     key={item.verb}
@@ -520,7 +520,7 @@ function HomeContent() {
                         fontSize: 13,
                       }}
                     >
-                      On the record
+                      In the spotlight
                     </p>
                     <p
                       className="font-display font-bold uppercase leading-[1.1] mt-1"
@@ -826,107 +826,6 @@ function HomeContent() {
               )}
             </div>
           )}
-        </div>
-      </section>
-
-      {/* ========================================== */}
-      {/* MUSIC CTA — chrome-yellow flare slab */}
-      {/* ========================================== */}
-      <section className="slab-flare relative w-full overflow-hidden">
-        <div className="shell section-pad">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <div className="lg:col-span-7">
-              <span className="kicker mb-4">Tune in</span>
-              <h2
-                className="font-display font-black uppercase mt-3"
-                style={{ color: 'var(--text)', fontSize: 'clamp(2.9rem, 7.5vw, 6rem)', lineHeight: 0.9, letterSpacing: '-0.015em' }}
-              >
-                Hear the music
-              </h2>
-              <p className="mt-5 max-w-xl leading-relaxed text-[15.5px] sm:text-[17px]" style={{ color: 'var(--text-muted)' }}>
-                Stream and download music from our roster — singles, deep cuts, and new releases from every artist in the house.
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Link href="/music" className="btn-hero-gold !min-w-0 sm:!min-w-[200px]">
-                  Listen now
-                </Link>
-                <Link
-                  href="/artists"
-                  className="inline-flex items-center justify-center min-h-[52px] px-6 rounded-[2px] font-bold transition-colors"
-                  style={{ border: '1.5px solid var(--text)', color: 'var(--text)', letterSpacing: '0.02em' }}
-                >
-                  Meet the artists
-                </Link>
-              </div>
-            </div>
-
-            {/* Record sleeve + vinyl */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-[250px] sm:w-[300px] lg:w-[340px] aspect-square select-none" aria-hidden="true">
-                {/* Vinyl disc */}
-                <div
-                  className="absolute top-1/2 rounded-full"
-                  style={{
-                    width: '74%',
-                    aspectRatio: '1 / 1',
-                    right: 0,
-                    transform: 'translate(20%, -50%)',
-                    background: 'repeating-radial-gradient(circle at 50% 50%, #0B0B0D 0 2px, #1E1E24 2px 4px)',
-                    border: '1.5px solid rgba(11,11,13,0.7)',
-                    boxShadow: '0 26px 50px rgba(0,0,0,0.4)',
-                  }}
-                >
-                  <div
-                    className="absolute inset-[32%] rounded-full grid place-items-center"
-                    style={{ background: '#101014', border: '1.5px solid #FFD60A' }}
-                  >
-                    <img src="/beyond-legacy/logo-sm-white.webp" alt="" className="h-[48%] w-auto object-contain" />
-                  </div>
-                  <div className="absolute inset-[47%] rounded-full" style={{ background: '#3D4EE8' }} />
-                </div>
-
-                {/* Sleeve */}
-                <div
-                  className="relative z-10 w-[80%] h-full overflow-hidden"
-                  style={{
-                    borderRadius: 2,
-                    border: '2px solid #0B0B0D',
-                    boxShadow: '10px 10px 0 rgba(11,11,13,0.9)',
-                    background: '#131317',
-                  }}
-                >
-                  <img
-                    src="/uploads/images/home/music-cta-bg.webp"
-                    alt=""
-                    className="absolute inset-0 w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div
-                    className="absolute inset-0"
-                    style={{ background: 'linear-gradient(180deg, rgba(4,4,5,0.10) 0%, rgba(4,4,5,0.78) 100%)' }}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                    <p
-                      style={{
-                        color: '#FFD60A',
-                        fontFamily: 'var(--font-display)',
-                        fontWeight: 700,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.12em',
-                        fontSize: 13,
-                      }}
-                    >
-                      From the vault
-                    </p>
-                    <p className="font-display font-bold uppercase text-white text-[1.2rem] sm:text-[1.45rem] leading-[1.05] mt-1">
-                      The Beyond Legacy catalogue
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

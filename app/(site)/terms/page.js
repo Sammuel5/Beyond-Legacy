@@ -37,7 +37,7 @@ export default function TermsPage() {
       <P>
         Welcome to Beyond Legacy. These Terms of Service ("Terms") govern your access to and use of
         <A href="https://beyondlegacy.com"> beyondlegacy.com</A> (the "Site"), including all content, functionality,
-        music streaming and downloads, artist pages, gift/support transactions, and related services operated by Beyond Legacy
+        artist pages, video content, gift/support transactions, and related services operated by Beyond Legacy
         ("Beyond Legacy", "we", "us", or "our").
       </P>
       <P>
@@ -61,20 +61,20 @@ export default function TermsPage() {
 
       <H2>2. Site Content &amp; Intellectual Property</H2>
       <P>
-        All content on the Site — including music, audio recordings, video, artist names, logos, trademarks, artwork, photographs,
+        All content on the Site — including video, artist names, logos, trademarks, artwork, photographs,
         text, graphics, page design, and software — is owned by Beyond Legacy, its artists, or our licensors, and is protected
         by copyright, trademark, and other intellectual property laws of the Republic of the Philippines and international treaties.
       </P>
       <P>
-        We grant you a limited, non-exclusive, non-transferable, revocable license to access the Site and stream/download content
+        We grant you a limited, non-exclusive, non-transferable, revocable license to access the Site and view content
         for your own personal, non-commercial use. You may not, without our prior written permission:
       </P>
       <UL>
-        <li>Reproduce, distribute, publicly perform, or publicly display any music, video, or artwork</li>
+        <li>Reproduce, distribute, publicly perform, or publicly display any video or artwork</li>
         <li>Modify, create derivative works of, or exploit any Site content for commercial purposes</li>
         <li>Remove any copyright, trademark, or proprietary notice</li>
         <li>Circumvent, disable, or interfere with security features, rate-limiting, or access controls</li>
-        <li>Scrape, crawl, or data-mine the Site, including the music/artist APIs, except for legitimate search engine indexing</li>
+        <li>Scrape, crawl, or data-mine the Site, including the artist APIs, except for legitimate search engine indexing</li>
         <li>Use the Beyond Legacy name, logo, or artist likenesses to endorse any product or service</li>
       </UL>
 
@@ -117,15 +117,8 @@ export default function TermsPage() {
         Chargebacks filed without first contacting us may result in account suspension while the dispute is reviewed.
       </P>
 
-      <H2>6. Music Streaming &amp; Downloads</H2>
-      <P>
-        Music made available on the Site is provided for your personal enjoyment. Streaming is free where enabled. Paid downloads
-        (if offered) are licensed for personal, non-commercial use only. You may not upload Beyond Legacy music to third-party platforms
-        (YouTube, TikTok, Spotify, Apple Music, etc.), distribute via torrent/file-sharing networks, sample, or remix without
-        explicit written permission from Beyond Legacy and the relevant artist.
-      </P>
 
-      <H2>7. User Conduct</H2>
+      <H2>6. User Conduct</H2>
       <P>By using the Site, you agree not to:</P>
       <UL>
         <li>Use the Site for any illegal purpose or in violation of any applicable law</li>
@@ -139,31 +132,31 @@ export default function TermsPage() {
       </UL>
       <P>We reserve the right to suspend or terminate access for users who violate these rules, and to report illegal activity to law enforcement.</P>
 
-      <H2>8. Artist Content &amp; Submissions</H2>
+      <H2>7. Artist Content &amp; Submissions</H2>
       <P>
         Artists on the platform are independent or signed talents working with Beyond Legacy. Artists represent and warrant that
-        they have all necessary rights to the music, video, images, and bios they upload, and that their content does not infringe
-        third-party rights or violate applicable law. If you believe content on the Site infringes your copyright, see Section 11
+        they have all necessary rights to the video, images, and bios they upload, and that their content does not infringe
+        third-party rights or violate applicable law. If you believe content on the Site infringes your copyright, see Section 10
         (DMCA / Copyright Policy).
       </P>
 
-      <H2>9. Third-Party Services</H2>
+      <H2>8. Third-Party Services</H2>
       <P>
         The Site relies on third-party service providers including, but not limited to: Vercel (hosting), MongoDB Atlas (database),
         Cloudinary (media CDN), PayMongo (payments), Google (OAuth), and Resend (email). Your use of their services is subject to
         their respective terms and policies. We are not responsible for the availability, accuracy, or policies of third-party services.
       </P>
 
-      <H2>10. Disclaimers &amp; Warranties</H2>
+      <H2>9. Disclaimers &amp; Warranties</H2>
       <P>
         THE SITE AND ALL CONTENT ARE PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR
         STATUTORY. TO THE FULLEST EXTENT PERMITTED BY LAW, BEYOND LEGACY DISCLAIMS ALL WARRANTIES, INCLUDING IMPLIED WARRANTIES OF
         MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. We do not warrant that the Site will be uninterrupted,
-        error-free, secure, or free of viruses or harmful components; that defects will be corrected; or that the music, video, or artist
+        error-free, secure, or free of viruses or harmful components; that defects will be corrected; or that the video or artist
         content will always be available.
       </P>
 
-      <H2>11. DMCA / Copyright Complaint Policy</H2>
+      <H2>10. DMCA / Copyright Complaint Policy</H2>
       <P>
         If you believe content on the Site infringes your copyright, you may send a notice to
         <A href="mailto:info@beyondlegacy.com"> info@beyondlegacy.com</A> that includes: (a) your name and contact
@@ -172,7 +165,7 @@ export default function TermsPage() {
         to valid notices promptly and remove or disable access to infringing material in accordance with applicable law.
       </P>
 
-      <H2>12. Limitation of Liability</H2>
+      <H2>11. Limitation of Liability</H2>
       <P>
         TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BEYOND LEGACY, ITS OFFICERS, DIRECTORS, EMPLOYEES, CONTRACTORS, ARTISTS,
         AND AFFILIATES SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
@@ -182,7 +175,7 @@ export default function TermsPage() {
         PESOS (₱1,000).
       </P>
 
-      <H2>13. Indemnification</H2>
+      <H2>12. Indemnification</H2>
       <P>
         You agree to indemnify, defend, and hold harmless Beyond Legacy, its officers, directors, employees, artists, and affiliates
         from and against any and all claims, liabilities, damages, losses, and expenses (including reasonable attorneys' fees) arising
@@ -190,7 +183,7 @@ export default function TermsPage() {
         right; (d) any content you submit or transmit through the Site.
       </P>
 
-      <H2>14. Termination</H2>
+      <H2>13. Termination</H2>
       <P>
         You may stop using the Site at any time. We may suspend or terminate your access — with or without notice — if we reasonably
         believe you have violated these Terms, engaged in fraud, posed a security risk, or for any other reason at our sole discretion.
@@ -198,7 +191,7 @@ export default function TermsPage() {
         law) will survive.
       </P>
 
-      <H2>15. Governing Law &amp; Dispute Resolution</H2>
+      <H2>14. Governing Law &amp; Dispute Resolution</H2>
       <P>
         These Terms are governed by and construed in accordance with the laws of the Republic of the Philippines, without regard to
         its conflict-of-laws principles. Any dispute arising out of or relating to these Terms or your use of the Site shall first be
@@ -207,27 +200,27 @@ export default function TermsPage() {
         your rights as a consumer under mandatory consumer-protection laws.
       </P>
 
-      <H2>16. Changes to These Terms</H2>
+      <H2>15. Changes to These Terms</H2>
       <P>
         We may update these Terms from time to time. When we do, we will revise the "Last updated" date at the top of this page. For
         material changes, we will post a notice on the Site or notify you by email (if you have an account). Your continued use of
         the Site after changes become effective constitutes acceptance of the revised Terms.
       </P>
 
-      <H2>17. Severability</H2>
+      <H2>16. Severability</H2>
       <P>
         If any provision of these Terms is found to be unenforceable or invalid, that provision shall be limited or eliminated to the
         minimum extent necessary, and the remaining provisions shall remain in full force and effect.
       </P>
 
-      <H2>18. Entire Agreement</H2>
+      <H2>17. Entire Agreement</H2>
       <P>
         These Terms, together with our <A href="/privacy">Privacy Policy</A> and any artist-specific agreements you may enter into
         directly with Beyond Legacy, constitute the entire agreement between you and Beyond Legacy regarding your use of the Site, and
         supersede any prior oral or written agreements.
       </P>
 
-      <H2>19. Contact</H2>
+      <H2>18. Contact</H2>
       <P>For questions about these Terms, please contact us:</P>
       <UL>
         <li>By email: <A href="mailto:info@beyondlegacy.com">info@beyondlegacy.com</A></li>

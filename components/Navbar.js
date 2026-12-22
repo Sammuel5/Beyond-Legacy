@@ -10,7 +10,7 @@ import ThemeToggle from './ThemeToggle'
  * official mark, ultramarine sliding tab, print-offset action buttons.
  *
  * DESKTOP (lg+, 1024px+):
- *   [ Home  About  Artists  Support ]     [LOGO]     [ Music  FAQ  Contact  ◐  Account ]
+ *   [ Home  About  Artists  Support ]     [LOGO]     [ FAQ  Contact  ◐  Account ]
  *
  * MOBILE / TABLET (< lg, ≤1023px):
  *   [LOGO]                                   [ ◐ ] [ Menu ]
@@ -25,7 +25,6 @@ const LEFT_LINKS = [
   { label: 'Support', href: '/support' },
 ]
 const RIGHT_LINKS = [
-  { label: 'Music',   href: '/music'   },
   { label: 'FAQ',     href: '/faq'     },
   { label: 'Contact', href: '/contact' },
 ]

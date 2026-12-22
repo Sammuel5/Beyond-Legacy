@@ -6,7 +6,6 @@ import {
   BadgeCheck,
   ChevronDown,
   CreditCard,
-  Download,
   HelpCircle,
   Mail,
   MessageCircle,
@@ -69,12 +68,6 @@ const faqs = [
     icon: Mail,
     q: 'Why did I not receive my receipt email?',
     a: 'Check your spam, promotions, and updates folders first. Receipts are sent to the email address connected to the Google account that created the order. If the order is completed but the email is missing, open Gift History to view the receipt and contact support with your order code.',
-  },
-  {
-    category: 'Music',
-    icon: Download,
-    q: 'How do I download music?',
-    a: 'Streaming and previews are free. To download a track, open the Music page, sign in with Google, and use the Download control. Downloads are for personal, non-commercial use only.',
   },
   {
     category: 'Getting started',
@@ -152,7 +145,7 @@ export default function FAQClient() {
             <span className="font-script" style={{ color: 'var(--gold)', fontWeight: 420 }}>answered.</span>
           </h1>
           <p className="max-w-2xl mx-auto mt-5 sm:mt-6 text-[15px] sm:text-base lg:text-[17px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Clear answers for gifts, GCash / InstaPay QR and Cash App screenshots, receipts, music, and everything in between.
+            Clear answers for gifts, GCash / InstaPay QR and Cash App screenshots, receipts, and everything in between.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 mt-6 sm:mt-7">
             {[

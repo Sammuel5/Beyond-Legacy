@@ -28,7 +28,7 @@ const DESKTOP_VIDEO_PRELOAD = heroVideoUrl('home-montage.mp4', { width: 1280, bi
 
 const SITE_URL = process.env.NEXTAUTH_URL || 'https://beyondlegacy.com'
 const SITE_DESCRIPTION =
-  'BEYOND LEGACY is the house artists choose to leave their mark on — stream the roster, watch the films, and send digital gifts that move the vision forward.'
+  'BEYOND LEGACY is the house artists choose to leave their mark on — discover the roster, watch the films, and send digital gifts that move the vision forward.'
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,7 +38,7 @@ export const metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: 'BEYOND LEGACY',
-  keywords: ['Beyond Legacy', 'BEYOND LEGACY', 'music', 'artists', 'entertainment', 'digital gifts', 'independent artists'],
+  keywords: ['Beyond Legacy', 'BEYOND LEGACY', 'artists', 'entertainment', 'digital gifts', 'independent artists'],
   authors: [{ name: 'Beyond Legacy' }],
   creator: 'Beyond Legacy',
   openGraph: {
