@@ -1,12 +1,10 @@
 'use client'
 import { SessionProvider } from 'next-auth/react'
 import { Toaster } from 'react-hot-toast'
-import { PlayerProvider } from './MusicPlayer'
 
 export default function Providers({ children }) {
   return (
     <SessionProvider>
-      <PlayerProvider>
         {children}
         <Toaster
           position="top-center"
@@ -37,7 +35,6 @@ export default function Providers({ children }) {
             },
           }}
         />
-      </PlayerProvider>
     </SessionProvider>
   )
 }

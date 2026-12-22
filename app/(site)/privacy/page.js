@@ -38,8 +38,8 @@ export default function PrivacyPage() {
 
       <P>
         Beyond Legacy ("Beyond Legacy", "we", "us", or "our") operates <A href="https://beyondlegacy.com">beyondlegacy.com</A> (the "Site").
-        This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit the Site, sign in, stream or
-        download music, or send gifts/support to our artists. Please read this policy carefully. By using the Site, you consent to the practices
+        This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit the Site, sign in, watch
+        artist videos, or send gifts/support to our artists. Please read this policy carefully. By using the Site, you consent to the practices
         described below.
       </P>
 

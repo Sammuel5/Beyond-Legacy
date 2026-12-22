@@ -67,7 +67,6 @@ export default function Footer() {
               {[
                 { href: '/about', label: 'About us' },
                 { href: '/artists', label: 'Artists' },
-                { href: '/music', label: 'Music' },
                 { href: '/support', label: 'Support' },
                 { href: '/faq', label: 'FAQ' },
               ].map(l => (
@@ -125,7 +124,7 @@ export default function Footer() {
             © {new Date().getFullYear()} Beyond Legacy. All rights reserved.
           </p>
           <p className="font-script text-sm" style={{ color: 'var(--text-dim)' }}>
-            Music, stories, and the people who carry them forward.
+            Stories, stages, and the people who carry them forward.
           </p>
         </div>
       </div>

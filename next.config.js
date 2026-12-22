@@ -105,4 +105,10 @@ const nextConfig = {
   },
 };
 
+// The Music page was removed from the public site — old /music links
+// (shared posts, bookmarks, search results) land on the homepage instead.
+nextConfig.redirects = async () => [
+  { source: '/music', destination: '/', permanent: true },
+];
+
 module.exports = nextConfig;

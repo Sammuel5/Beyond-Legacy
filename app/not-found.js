@@ -14,14 +14,14 @@ import {
 const SCRIPT = [
   "Uh… that's weird.",
   "I can't find the page you're looking for.",
-  "I checked the usual places — main site, artists, music, the vault. Nothing.",
+  "I checked the usual places — main site, artists, the roster, the vault. Nothing.",
   "Either the link is broken, Sam moved something, or you wandered somewhere you shouldn't have.",
 ]
 
 const QUICK_REPLIES = [
   { text: "Where am I?", reply: "You're in the void between routes. It's quiet back here. A little too quiet." },
   { text: "Take me home.", reply: "Smart move. Home button's right there — it'll drop you back on the main site." },
-  { text: "Can you search for it?", reply: "I would, but I'm a terminal UI, not Google. Try the Music or Artists pages from home." },
+  { text: "Can you search for it?", reply: "I would, but I'm a terminal UI, not Google. Try the Artists or Support pages from home." },
   { text: "I'm lost.", reply: "Happens to the best of us. Just hit that home button and you'll be fine. It's on me." },
 ]
 
@@ -30,7 +30,7 @@ const CANNED_REPLIES = [
   "Logging this. Sam's gonna hear about it.",
   "You can keep typing, but I'm still just gonna tell you to go home.",
   "Beep boop. Page not found. Human not found either, apparently.",
-  "Alright, alright. Take the home button — the oxblood one below.",
+  "Alright, alright. Take the home button — the one below.",
 ]
 
 export default function NotFound() {
@@ -168,7 +168,7 @@ export default function NotFound() {
 
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm" style={{ color: 'var(--text-muted)' }}>
               <Link href="/artists" className="ed-link">Browse artists</Link>
-              <Link href="/music" className="ed-link">Hear the music</Link>
+              <Link href="/support" className="ed-link">Send a gift</Link>
               <Link href="/faq" className="ed-link">Read the FAQ</Link>
             </div>
           </div>

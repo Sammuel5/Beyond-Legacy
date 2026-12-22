@@ -263,7 +263,7 @@ export default function AboutPage() {
               </div>
               <p className="font-script text-lg mt-4" style={{ color: 'var(--gold)' }}>Storm</p>
               <p className="mt-2 leading-[1.8] text-[15px] sm:text-base" style={{ color: 'var(--text-muted)' }}>
-                We build platforms, create opportunities, and develop the careers of tomorrow&rsquo;s most compelling talent. From vocalists and dancers to musicians, performers, and music producers, Beyond Legacy provides the professional training, creative resources, and industry opportunities necessary to transform exceptional talent into sustainable careers. We are the home of artists who refuse to dim their light.
+                We build platforms, create opportunities, and develop the careers of tomorrow&rsquo;s most compelling talent. From vocalists and dancers to performers and creators, Beyond Legacy provides the professional training, creative resources, and industry opportunities necessary to transform exceptional talent into sustainable careers. We are the home of artists who refuse to dim their light.
               </p>
             </article>
           </div>
