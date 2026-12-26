@@ -11,6 +11,7 @@ import { MobileSwipeRow, DesktopCarousel } from '@/components/TalentCarousel'
 import SmartImage from '@/components/SmartImage'
 import ThankYouModal from '@/components/ThankYouModal'
 import { heroVideoUrl, thankYouVideoCandidates } from '@/lib/covers'
+import { useArtists } from '@/lib/useArtists'
 
 // HERO VIDEOS — served from Cloudinary (auto-compressed H.264 ~5-15MB) when
 // CLOUDINARY is configured; falls back to local /uploads/videos/ otherwise.
@@ -207,23 +208,23 @@ function TalentCard({ artist, onClick, featured }) {
 
 function HomeContent() {
   const { data: session, status: sessionStatus } = useSession()
-  const [artists, setArtists] = useState([])
+  const { artists, loading } = useArtists()
   const [selected, setSelected] = useState(null)
-  const [loading, setLoading] = useState(true)
   const [homeQuery, setHomeQuery] = useState('')
   const [homeFilter, setHomeFilter] = useState('all')
   // Thank-you popup state after successful payment
   const [thankYou, setThankYou] = useState(null)  // { artist, giftType, tier, videoCandidates, preferVideo }
+  const paymentHandledRef = useRef(false) // return-from-payment params are processed exactly once
   const searchParams = useSearchParams()
   const isSignedIn = sessionStatus === 'authenticated' && !!session?.user
 
   useEffect(() => {
-    // Browser-cache the artist list — served from CDN in ~50ms for repeat visits
-    // and new devices after the first global cache fill.
-    fetch('/api/artists', { cache: 'force-cache' }).then(r => r.json()).then(data => {
-      setArtists(Array.isArray(data) ? data : [])
-      setLoading(false)
-    }).catch(() => setLoading(false))
+    // NOTE: artists are loaded by useArtists() above — fetched once, cached,
+    // and shared. This effect only handles the return-from-payment URL
+    // params. It must NOT fetch artists: depending on `artists` while also
+    // setting it looped GET /api/artists forever.
+    if (paymentHandledRef.current) return
+    let pollCancelled = false
 
     // Support both ?gift=success (new homepage redirect) and ?donation=success (legacy)
     const giftResult = searchParams?.get('gift')
@@ -258,11 +259,13 @@ function HomeContent() {
       // modal yet — we'd incorrectly treat a GROUP as a SOLO artist (because
       // the fallback object defaults to isGroup:false), causing tier-high/mid/low
       // videos to play instead of the group video. Bail out; the effect will
-      // re-fire when `artists` finishes loading (artists is in the dep array).
+      // re-fire when `artists`/`loading` settle (both are in the dep array).
+      // paymentHandledRef is only set below, once we actually process.
       const artistsLoaded = artists.length > 0 || loading === false
       if (artistIdQ && !artistsLoaded && loading) {
         return
       }
+      paymentHandledRef.current = true
 
       const matched = artistIdQ
         ? artists.find(a => String(a._id) === artistIdQ)
@@ -309,17 +312,16 @@ function HomeContent() {
       // delayed/misconfigured/fails. Runs regardless of the modal.
       if (refId && refId.match(/^[0-9a-fA-F]{24}$/)) {
         const delays = [1500, 4000, 8000, 15000, 25000, 40000]
-        let cancelled = false
         const poll = async (idx) => {
-          if (cancelled || idx >= delays.length) return
+          if (pollCancelled || idx >= delays.length) return
           const wait = idx === 0 ? delays[0] : delays[idx] - delays[idx - 1]
           setTimeout(async () => {
-            if (cancelled) return
+            if (pollCancelled) return
             try {
               const r = await fetch(`/api/donations/sync/${refId}`, { cache: 'no-store' })
               if (r.ok) {
                 const d = await r.json()
-                if (d.status === 'completed') { cancelled = true; return }
+                if (d.status === 'completed') { pollCancelled = true; return }
               }
             } catch (_) {}
             poll(idx + 1)
@@ -327,11 +329,13 @@ function HomeContent() {
         }
         poll(0)
       }
+      return () => { pollCancelled = true }
     } else if (result === 'cancelled') {
+      paymentHandledRef.current = true
       toast('Payment cancelled.', { icon: 'ℹ️' })
       cleanupUrl()
     }
-  }, [searchParams, artists])
+  }, [searchParams, artists, loading])
 
   // Show first 8 artists on homepage (mix of groups + solo + members)
   const groups = artists.filter(a => a.isGroup)
