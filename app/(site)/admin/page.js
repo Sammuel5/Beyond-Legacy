@@ -13,6 +13,7 @@ import {
 import Link from 'next/link'
 import toast from 'react-hot-toast'
 import { DEFAULT_TRACK_COVER } from '@/lib/covers'
+import { invalidateArtistsCache } from '@/lib/useArtists'
 
 /* =========================================================================
    Beyond Legacy Admin Dashboard — Cinematic, professional, theme-aware.
@@ -1042,11 +1043,12 @@ function ArtistsManager({ artists, onRefresh }) {
         if (window.confirm(`⚠️ ${data.error}\n\nClick OK to add anyway, or Cancel to change.`)) {
           const res2 = await fetch('/api/artists', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...payload, forceCreate: true }) })
           const data2 = await res2.json().catch(() => ({}))
-          if (res2.ok) { toast.success('Artist added (duplicate name)'); reset(); onRefresh() }
+          if (res2.ok) { toast.success('Artist added (duplicate name)'); invalidateArtistsCache(); reset(); onRefresh() }
           else toast.error(data2.error || 'Failed')
         }
       } else if (res.ok) {
         toast.success(editing ? 'Artist updated' : 'Artist added')
+        invalidateArtistsCache()
         reset(); onRefresh()
       } else toast.error(data.error || 'Error saving artist')
     } catch (err) { toast.error(err.message) }
@@ -1056,7 +1058,7 @@ function ArtistsManager({ artists, onRefresh }) {
   const del = async id => {
     if (!confirm('Delete this artist?')) return
     const res = await fetch(`/api/artists/${id}`, { method: 'DELETE' })
-    if (res.ok) { toast.success('Deleted'); onRefresh() }
+    if (res.ok) { toast.success('Deleted'); invalidateArtistsCache(); onRefresh() }
     else toast.error('Failed to delete')
   }
 

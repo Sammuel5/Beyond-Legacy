@@ -5,6 +5,7 @@ import toast from 'react-hot-toast'
 import VideoModal from '@/components/VideoModal'
 import SmartImage from '@/components/SmartImage'
 import { MobileSwipeRow } from '@/components/TalentCarousel'
+import { useArtists } from '@/lib/useArtists'
 
 /*
  * TalentCard — editorial "sleeve" card mirrored from the homepage roster:
@@ -70,20 +71,10 @@ function TalentCard({ artist, onClick }) {
 }
 
 export default function ArtistsPage() {
-  const [artists, setArtists] = useState([])
+  const { artists, loading } = useArtists()
   const [selected, setSelected] = useState(null)
-  const [loading, setLoading] = useState(true)
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState('all') // 'all' | 'group' | 'solo'
-
-  useEffect(() => {
-    // Use browser HTTP cache so Back button / new tab / revisits load
-    // instantly. Server sets Cache-Control: s-maxage=60, stale-while-revalidate=300.
-    fetch('/api/artists', { cache: 'force-cache' })
-      .then(r => r.json())
-      .then(data => { setArtists(Array.isArray(data) ? data : []); setLoading(false) })
-      .catch(() => setLoading(false))
-  }, [])
 
   // PayMongo return toast + auto-open artist
   useEffect(() => {

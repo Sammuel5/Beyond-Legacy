@@ -5,13 +5,13 @@ import { ArrowLeft, Heart, Lock, Shield } from 'lucide-react'
 import { useSession, signIn } from 'next-auth/react'
 import toast from 'react-hot-toast'
 import CashAppPayment from './CashAppPayment'
+import { useArtists } from '@/lib/useArtists'
 
 export default function ProductPurchase({ product, onBack, initialArtistId = '' }) {
   const { data: session } = useSession()
   const [message, setMessage] = useState('')
   const [paymentMethod, setPaymentMethod] = useState('instapay') // instapay | cashapp
-  const [artists, setArtists] = useState([])
-  const [artistsLoading, setArtistsLoading] = useState(true)
+  const { artists, loading: artistsLoading } = useArtists()
   const [artistId, setArtistId] = useState(initialArtistId || '')
   const [recipientChangeEnabled, setRecipientChangeEnabled] = useState(false)
   const amountPesos = useMemo(() => Number(product?.pricePesos || (Number(product?.priceCentavos || 0) / 100)), [product])
@@ -19,22 +19,6 @@ export default function ProductPurchase({ product, onBack, initialArtistId = '' 
   const formattedUSD = `$${amountUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
   const formattedPHP = `₱${amountPesos.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
   const formattedAmount = `${formattedUSD} · ${formattedPHP}`
-
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/artists', { cache: 'force-cache' })
-      .then(res => res.json())
-      .then(data => {
-        if (!cancelled) setArtists(Array.isArray(data) ? data : [])
-      })
-      .catch(() => {
-        if (!cancelled) setArtists([])
-      })
-      .finally(() => {
-        if (!cancelled) setArtistsLoading(false)
-      })
-    return () => { cancelled = true }
-  }, [])
 
   useEffect(() => {
     // The artist page supplies this id when it opens Support Gifts. Use that
