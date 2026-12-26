@@ -3,10 +3,10 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useMemo, useRef } from 'react'
 import {
-  Users, Music, BarChart3, Search, Trash2, Edit, X, Shield, UserPlus, UserMinus,
-  Crown, Download, Activity, Play, DownloadCloud, Trash, ArrowLeft, Sparkles,
-  TrendingUp, Eye, EyeOff, Home, LayoutDashboard, LineChart, Check, Clock,
-  Disc3, Tag, Plus, Terminal, MessageSquare, Send, Mail, Lock, Wifi,
+  Users, BarChart3, Search, Trash2, Edit, X, Shield, UserPlus, UserMinus,
+  Crown, Download, Trash, ArrowLeft, Sparkles,
+  TrendingUp, Eye, EyeOff, Home, LayoutDashboard, Check, Clock,
+  Plus, Terminal, MessageSquare, Send, Mail, Lock, Wifi,
   Megaphone, Calendar, CalendarClock, Video, Image as ImageIcon, Timer,
   Upload as UploadIcon, MousePointerClick, RefreshCw, Package, PlayCircle,
 } from 'lucide-react'
@@ -17,8 +17,8 @@ import { invalidateArtistsCache } from '@/lib/useArtists'
 
 /* =========================================================================
    Beyond Legacy Admin Dashboard — Cinematic, professional, theme-aware.
-   Tabs: Overview, Artists, Music, Plays & Downloads, Gifts, Announcements, Admins.
-   Super admin can grant analytics/announcements permissions so specific admins
+   Tabs: Overview, Artists, Gifts, Products, Announcements, Admins.
+   Super admin can grant gifts/announcements permissions so specific admins
    can view those areas. Delete-actions always stay owner-only.
    ========================================================================= */
 
@@ -48,8 +48,6 @@ export default function AdminPage() {
   const router = useRouter()
   const [tab, setTab] = useState('overview')
   const [artists, setArtists] = useState([])
-  const [tracks, setTracks] = useState([])
-  const [genres, setGenres] = useState([])
   const [admins, setAdmins] = useState([])
   const [announcements, setAnnouncements] = useState([])
   const [products, setProducts] = useState([])
@@ -60,10 +58,8 @@ export default function AdminPage() {
   const isSuperAdmin = !!session?.user?.isSuperAdmin
   const isPrimaryOwner = !!session?.user?.isPrimaryOwner
   const perms = session?.user?.permissions || {}
-  const canMusic = isSuperAdmin || perms.music === true
   const canArtists = isSuperAdmin || perms.artists !== false
   const canDonations = isSuperAdmin || perms.donations === true
-  const canAnalytics = isSuperAdmin || perms.analytics === true
   const canAnnouncements = isSuperAdmin || perms.announcements === true
   const canManageAdmins = isPrimaryOwner // ONLY the primary (founder) owner can add/remove/promote admins
   const isAdmin = !!session?.user?.isAdmin
@@ -71,8 +67,6 @@ export default function AdminPage() {
   const tabs = useMemo(() => {
     const t = [{ id: 'overview', label: 'Overview', icon: LayoutDashboard }]
     if (canArtists) t.push({ id: 'artists', label: 'Artists', icon: Users })
-    if (canMusic) t.push({ id: 'music', label: 'Music', icon: Music })
-    if (canAnalytics) t.push({ id: 'musicactivity', label: 'Plays & Downloads', icon: Activity })
     if (canDonations) {
       t.push({ id: 'donations', label: 'Gifts', icon: BarChart3 })
       t.push({ id: 'products', label: 'Products', icon: Package })
@@ -81,7 +75,7 @@ export default function AdminPage() {
     if (canManageAdmins) t.push({ id: 'admins', label: 'Admins', icon: Shield })
     return t
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canArtists, canMusic, canDonations, canAnalytics, canAnnouncements, canManageAdmins])
+  }, [canArtists, canDonations, canAnnouncements, canManageAdmins])
 
   useEffect(() => {
     // Auto-redirect removed — unauthenticated visitors see the DevChat screen
@@ -101,11 +95,9 @@ export default function AdminPage() {
 
   const loadAll = async () => {
     setLoading(true)
-    const [st, a, m, g, ad, an, pr] = await Promise.all([
+    const [st, a, ad, an, pr] = await Promise.all([
       safeFetch('/api/admin/stats', { ok: false }),
       safeFetch('/api/artists', []),
-      canMusic ? safeFetch('/api/music', []) : Promise.resolve([]),
-      canMusic ? safeFetch('/api/genres', []) : Promise.resolve([]),
       canManageAdmins ? safeFetch('/api/admins', []) : Promise.resolve([]),
       canAnnouncements ? safeFetch('/api/announcements/admin', { announcements: [] }) : Promise.resolve({ announcements: [] }),
       canDonations ? safeFetch('/api/products?admin=1', []) : Promise.resolve([]),
@@ -113,15 +105,11 @@ export default function AdminPage() {
     const any503 =
       (st && st.dbDown === true) ||
       (a && typeof a === 'object' && 'dbDown' in a && a.dbDown) ||
-      (m && typeof m === 'object' && 'dbDown' in m && m.dbDown) ||
-      (g && typeof g === 'object' && 'dbDown' in g && g.dbDown) ||
       (ad && typeof ad === 'object' && 'dbDown' in ad && ad.dbDown) ||
       (pr && typeof pr === 'object' && 'dbDown' in pr && pr.dbDown)
     setDbDown(any503 === true)
     setStats(st && st.ok ? st : null)
     setArtists(Array.isArray(a) ? a : [])
-    setTracks(Array.isArray(m) ? m : [])
-    setGenres(Array.isArray(g) ? g : [])
     setAdmins(Array.isArray(ad) ? ad : [])
     setAnnouncements(Array.isArray(an?.announcements) ? an.announcements : [])
     setProducts(Array.isArray(pr) ? pr : [])
@@ -140,9 +128,7 @@ export default function AdminPage() {
     ? { label: 'Owner', cls: 'chip-owner', icon: Crown }
     : isSuperAdmin
       ? { label: 'Co-Owner', cls: 'chip-owner', icon: Crown }
-      : canAnalytics && canMusic && canDonations
-        ? { label: 'Senior Admin', cls: 'chip-admin', icon: Shield }
-        : { label: 'Admin', cls: 'chip-admin', icon: Shield }
+      : { label: 'Admin', cls: 'chip-admin', icon: Shield }
 
   return (
     <>
@@ -205,19 +191,20 @@ export default function AdminPage() {
 
         {/* ==================== HERO ==================== */}
         <div className="admin-hero rounded-sm p-5 sm:p-7 md:p-8 mb-6 md:mb-8">
+          <span aria-hidden="true" className="hero-ghost" style={{ top: '50%', right: '1.5%', transform: 'translateY(-50%)', fontSize: 'clamp(4.5rem, 12vw, 8.5rem)', whiteSpace: 'nowrap', pointerEvents: 'none' }}>Control</span>
           <div className="relative z-[1] flex flex-col md:flex-row md:items-start md:justify-between gap-4">
             <div className="flex items-start gap-4 min-w-0">
               {session.user.image ? (
                 <img
                   src={session.user.image}
                   alt=""
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex-shrink-0"
-                  style={{ border: '2px solid var(--gold)' }}
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-[2px] flex-shrink-0"
+                  style={{ border: '2px solid var(--gold)', boxShadow: '4px 4px 0 var(--offset-color)' }}
                 />
               ) : (
                 <div
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center flex-shrink-0 gold-text font-display text-xl"
-                  style={{ background: 'var(--gold-dim)', border: '2px solid var(--gold)' }}
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-[2px] flex items-center justify-center flex-shrink-0 gold-text font-display text-xl"
+                  style={{ background: 'var(--gold-dim)', border: '2px solid var(--gold)', boxShadow: '4px 4px 0 var(--offset-color)' }}
                 >
                   {userName[0]?.toUpperCase()}
                 </div>
@@ -265,46 +252,34 @@ export default function AdminPage() {
           </div>
 
           {/* Quick-stat strip (compact, in hero) */}
-          <div className="relative z-[1] grid grid-cols-2 md:grid-cols-5 gap-3 md:gap-4 mt-6">
+          <div className="relative z-[1] grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mt-6 max-w-3xl">
             <QuickStat
               icon={Users}
               label="Artists"
               value={stats && canArtists ? (stats.artists ?? 0) : '—'}
             />
             <QuickStat
-              icon={Music}
-              label="Tracks"
-              value={stats && canMusic ? (stats.tracks ?? 0) : '—'}
-            />
-            {canMusic && (
-              <QuickStat
-                icon={Disc3}
-                label="Genres"
-                value={stats && canMusic ? (stats.genres ?? 0) : '—'}
-              />
-            )}
-            <QuickStat
               icon={BarChart3}
               label="Total Gifts"
               value={stats && canDonations ? (stats.totalGifts ?? 0) : '—'}
               sub={stats && canDonations && stats.totalRevenue ? formatPHP(stats.totalRevenue / 100) + ' revenue' : null}
-            />
-            <QuickStat
-              icon={Play}
-              label="Total Plays"
-              value={stats && canAnalytics ? (stats.totalPlays ?? 0).toLocaleString() : '—'}
-              sub={stats && canAnalytics && typeof stats.uniqueListeners === 'number'
-                ? `${stats.uniqueListeners.toLocaleString()} unique listeners`
-                : null}
               gold
             />
+            {canAnnouncements && (
+              <QuickStat
+                icon={Megaphone}
+                label="Active Pop-ups"
+                value={stats && canAnnouncements ? (stats.announcements ?? 0) : '—'}
+                sub="Site-wide greetings"
+              />
+            )}
           </div>
         </div>
 
         {dbDown && (
           <Callout tone="red" icon={Shield}>
             <strong className="font-semibold">Database is currently unreachable.</strong>{' '}
-            Sign-in still works, but artists / tracks / gifts data cannot be loaded or edited right now.
+            Sign-in still works, but artists / gifts data cannot be loaded or edited right now.
             Wait a moment and refresh — if this persists, run{' '}
             <code className="px-1 py-0.5 rounded-sm text-[11px]" style={{ background: 'rgba(0,0,0,0.35)' }}>
               node test-db.js
@@ -341,17 +316,11 @@ export default function AdminPage() {
         ) : (
           <>
             {tab === 'overview' && (
-              <OverviewView stats={stats} onTab={setTab} perms={{ canArtists, canMusic, canDonations, canAnalytics, canAnnouncements, isSuperAdmin, isPrimaryOwner, canManageAdmins }} />
+              <OverviewView stats={stats} onTab={setTab} perms={{ canArtists, canDonations, canAnnouncements, isSuperAdmin, isPrimaryOwner, canManageAdmins }} />
             )}
             {tab === 'artists' && (canArtists
               ? <ArtistsManager artists={artists} onRefresh={loadAll} dbDown={dbDown} />
               : <NoAccessMessage feature="Artists" description="You don't have artist management permission." />)}
-            {tab === 'music' && (canMusic
-              ? <MusicManager tracks={tracks} genres={genres} onRefresh={loadAll} dbDown={dbDown} />
-              : <NoAccessMessage feature="Music Management" description="You don't have music upload permission. Ask the owner to grant it." />)}
-            {tab === 'musicactivity' && (canAnalytics
-              ? <MusicActivityView isSuperAdmin={isSuperAdmin} dbDown={dbDown} />
-              : <NoAccessMessage feature="Plays & Downloads" description="You don't have permission to view listener analytics. Ask the owner to grant it." />)}
             {tab === 'donations' && (canDonations
               ? <DonationsView isSuperAdmin={isSuperAdmin} canReviewCashApp={canDonations} onRefresh={loadAll} dbDown={dbDown} />
               : <NoAccessMessage feature="Gifts & Reports" description="You don't have access to gift data. Ask the owner to grant it." />)}
@@ -516,7 +485,7 @@ const DEV_SCRIPTS = {
   forbidden: [
     { who: 'dev', text: "Hmm. I see you, stranger." },
     { who: 'dev', text: "You're signed in… but your name isn't on the guest list." },
-    { who: 'dev', text: "This console is locked down. Artists, tracks, gifts, analytics — all of it." },
+    { who: 'dev', text: "This console is locked down. Artists, gifts, pop-ups — all of it." },
   ],
 }
 
@@ -810,15 +779,8 @@ function DevChat({ mode = 'unauthenticated', userEmail, userName }) {
    OVERVIEW
    ========================================================================= */
 function OverviewView({ stats, onTab, perms }) {
-  const spark = stats?.sparkline || []
-  const maxPlays = Math.max(1, ...spark.map(s => s.plays))
-  const maxDowns = Math.max(1, ...spark.map(s => s.downloads))
-  const overallMax = Math.max(maxPlays, maxDowns)
-
   const quickLinks = []
   if (perms.canArtists) quickLinks.push({ id: 'artists', label: 'Artists', icon: Users, desc: 'Manage artists & groups' })
-  if (perms.canMusic) quickLinks.push({ id: 'music', label: 'Music', icon: Music, desc: 'Upload tracks & manage genres' })
-  if (perms.canAnalytics) quickLinks.push({ id: 'musicactivity', label: 'Analytics', icon: Activity, desc: 'Plays & downloads' })
   if (perms.canDonations) {
     quickLinks.push({ id: 'donations', label: 'Gifts', icon: BarChart3, desc: 'View fan gifts' })
     quickLinks.push({ id: 'products', label: 'Products', icon: Package, desc: 'Manage TikTok Live gifts' })
@@ -832,30 +794,6 @@ function OverviewView({ stats, onTab, perms }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
         {perms.canArtists && (
           <StatCard label="Total Artists" value={(stats?.artists ?? 0).toLocaleString()} icon={Users} accent="gold" />
-        )}
-        {perms.canMusic && (
-          <StatCard label="Total Tracks" value={(stats?.tracks ?? 0).toLocaleString()} icon={Music} />
-        )}
-        {perms.canMusic && (
-          <StatCard label="Genres" value={(stats?.genres ?? 0).toLocaleString()} icon={Disc3} />
-        )}
-        {perms.canAnalytics && (
-          <StatCard
-            label="Plays (Last 7 days)"
-            value={(stats?.playsLast7 ?? 0).toLocaleString()}
-            sub={`${(stats?.totalPlays ?? 0).toLocaleString()} all-time`}
-            icon={Play}
-            accent="green"
-          />
-        )}
-        {perms.canAnalytics && (
-          <StatCard
-            label="Downloads (7d)"
-            value={(stats?.downloadsLast7 ?? 0).toLocaleString()}
-            sub={`${(stats?.uniqueListeners ?? 0).toLocaleString()} unique listeners`}
-            icon={DownloadCloud}
-            accent="blue"
-          />
         )}
         {perms.canDonations && (
           <StatCard
@@ -891,45 +829,6 @@ function OverviewView({ stats, onTab, perms }) {
           />
         )}
       </div>
-
-      {/* Sparkline */}
-      {perms.canAnalytics && spark.length > 0 && (
-        <div className="surface-card p-4 sm:p-6 rounded-sm">
-          <div className="flex items-center justify-between mb-3">
-            <div>
-              <h3 className="font-display text-lg sm:text-xl uppercase flex items-center gap-2" style={{ color: 'var(--text)' }}>
-                <LineChart size={18} className="gold-text" /> Listener Activity — Last 7 Days
-              </h3>
-              <p className="text-xs mt-1" style={{ color: 'var(--text-muted)' }}>
-                <span style={{ color: 'var(--semantic-success)' }}>▶ Plays</span> &nbsp;·&nbsp; <span style={{ color: 'var(--semantic-info)' }}>⬇ Downloads</span>
-              </p>
-            </div>
-            <button
-              onClick={() => onTab('musicactivity')}
-              className="text-[11px] uppercase tracking-widest font-semibold gold-text hover:opacity-80 flex items-center gap-1"
-            >
-              View All <ArrowLeft size={12} style={{ transform: 'rotate(180deg)' }} />
-            </button>
-          </div>
-          <div className="flex items-end gap-1 sm:gap-2 h-[90px] sm:h-[110px] px-1">
-            {spark.map((d, i) => (
-              <div key={i} className="spark-bar" title={`${d.label}: ${d.plays} plays, ${d.downloads} downloads`}>
-                <div className="w-full flex items-end justify-center gap-[2px] h-full">
-                  <div
-                    className="bar"
-                    style={{ height: `${(d.plays / overallMax) * 100}%`, minHeight: d.plays > 0 ? '4px' : '0' }}
-                  />
-                  <div
-                    className="bar down"
-                    style={{ height: `${(d.downloads / overallMax) * 100}%`, minHeight: d.downloads > 0 ? '4px' : '0' }}
-                  />
-                </div>
-                <div className="lbl">{d.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Quick links */}
       <div className="surface-card p-4 sm:p-6 rounded-sm">
@@ -1187,588 +1086,6 @@ const uploadFile = async (e, field) => {
               </div>
             )
           })}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/* =========================================================================
-   MUSIC MANAGER
-   ========================================================================= */
-// Clean a name for use as a filesystem/Cloudinary folder (no slashes, no dots, no weird chars).
-function toFolderName(name) {
-  return String(name || '').trim().replace(/[\\/]/g, '-').replace(/\.+/g, '-').replace(/[^a-zA-Z0-9_\- .]/g, '_').replace(/\s+/g, ' ').slice(0, 60)
-}
-
-function MusicManager({ tracks, genres, onRefresh }) {
-  const [form, setForm] = useState({ title: '', artistName: '', audioUrl: '', audioPublicId: '', coverImage: '', coverPublicId: '', album: '', genreId: '' })
-  const [editing, setEditing] = useState(null)
-  const [saving, setSaving] = useState(false)
-  const [query, setQuery] = useState('')
-  const [genreFilter, setGenreFilter] = useState('all')
-  const [uploadingAudio, setUploadingAudio] = useState(false)
-  const [uploadingCover, setUploadingCover] = useState(false)
-  const [uploadingGenreCover, setUploadingGenreCover] = useState(null) // genreId being uploaded to
-
-  // Genre manager state
-  const [showGenres, setShowGenres] = useState(false)
-  const [newGenreName, setNewGenreName] = useState('')
-  const [newGenreCover, setNewGenreCover] = useState('')
-  const [newGenreCoverPublicId, setNewGenreCoverPublicId] = useState('')
-  const [addingGenre, setAddingGenre] = useState(false)
-  const [editingGenre, setEditingGenre] = useState(null)
-  const [editGenreName, setEditGenreName] = useState('')
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    let list = tracks
-    if (genreFilter !== 'all') {
-      list = list.filter(t => t.genreId && String(t.genreId) === String(genreFilter))
-    }
-    if (!q) return list
-    return list.filter(t =>
-      t.title?.toLowerCase().includes(q) ||
-      t.artistName?.toLowerCase().includes(q) ||
-      t.album?.toLowerCase().includes(q) ||
-      t.genreName?.toLowerCase().includes(q)
-    )
-  }, [tracks, query, genreFilter])
-
-  // Sort genres: by order then by trackCount desc then name
-  const sortedGenres = useMemo(() => {
-    return [...(genres || [])].sort((a, b) => {
-      if ((a.order || 0) !== (b.order || 0)) return (a.order || 0) - (b.order || 0)
-      if ((b.trackCount || 0) !== (a.trackCount || 0)) return (b.trackCount || 0) - (a.trackCount || 0)
-      return (a.name || '').localeCompare(b.name || '')
-    })
-  }, [genres])
-
-  const reset = () => {
-    setForm({ title: '', artistName: '', audioUrl: '', audioPublicId: '', coverImage: '', coverPublicId: '', album: '', genreId: '' })
-    setEditing(null)
-  }
-  const startEdit = t => {
-    setEditing(t)
-    setForm({
-      title: t.title || '',
-      artistName: t.artistName || '',
-      audioUrl: t.audioUrl || '',
-      audioPublicId: t.audioPublicId || '',
-      coverImage: t.coverImage || '',
-      coverPublicId: t.coverPublicId || '',
-      album: t.album || '',
-      genreId: t.genreId ? String(t.genreId) : '',
-    })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const save = async e => {
-    e.preventDefault()
-    if (!form.audioUrl && !editing) { toast.error('Please upload an audio file first or paste an audio URL'); return }
-    if (!form.title.trim()) { toast.error('Track title is required'); return }
-    if (!form.artistName.trim()) { toast.error('Artist name is required'); return }
-    setSaving(true)
-    try {
-      const payload = {
-        title: form.title.trim(),
-        artistName: form.artistName.trim(),
-        audioUrl: form.audioUrl,
-        audioPublicId: form.audioPublicId || '',
-        coverImage: form.coverImage,
-        coverPublicId: form.coverPublicId || '',
-        album: form.album.trim(),
-        genreId: form.genreId || null,
-        artistId: null,
-      }
-      const url = editing ? `/api/music/${editing._id}` : '/api/music'
-      const method = editing ? 'PUT' : 'POST'
-      const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      const data = await res.json().catch(() => ({}))
-      if (res.ok) { toast.success(editing ? 'Track updated!' : 'Track added!'); reset(); onRefresh() }
-      else toast.error(data.error || 'Failed to save track.')
-    } catch (err) { toast.error(err.message || 'Failed to save') }
-    setSaving(false)
-  }
-
-  const del = async id => {
-    if (!confirm('Delete this track?')) return
-    const res = await fetch(`/api/music/${id}`, { method: 'DELETE' })
-    if (res.ok) { toast.success('Track deleted'); onRefresh(); if (editing && editing._id === id) reset() }
-    else { const d = await res.json().catch(() => ({})); toast.error(d.error || 'Failed to delete') }
-  }
-
-  const uploadFile = async (e, field, folder) => {
-    const file = e.target.files?.[0]; if (!file) return
-    // Set loading state for the specific media type
-    if (field === 'audioUrl') setUploadingAudio(true)
-    if (field === 'coverImage') setUploadingCover(true)
-    try {
-      const fd = new FormData()
-      fd.append('file', file)
-      fd.append('folder', folder)
-      // Organize audio & track cover images into a subfolder named after the selected genre
-      // (e.g. audio/Hip-Hop/song.mp3  and  images/Hip-Hop/cover.jpg)
-      if ((folder === 'audio' || folder === 'images') && form.genreId) {
-        const g = sortedGenres.find(x => String(x._id) === String(form.genreId))
-        if (g?.name) {
-          const sub = toFolderName(g.name)
-          if (sub) fd.append('subfolder', sub)
-        }
-      }
-      const res = await fetch('/api/upload', { method: 'POST', body: fd })
-      const d = await res.json()
-      if (d.url) {
-        setForm(prev => ({
-          ...prev,
-          [field]: d.url,
-          // Save Cloudinary public IDs for cleanup later
-          ...(field === 'audioUrl' ? { audioPublicId: d.public_id || '' } : {}),
-          ...(field === 'coverImage' ? { coverPublicId: d.public_id || '' } : {}),
-        }))
-        toast.success('Uploaded!')
-      } else {
-        toast.error(d.error || 'Upload failed')
-      }
-    } catch (err) {
-      toast.error(err.message || 'Upload failed')
-    } finally {
-      if (field === 'audioUrl') setUploadingAudio(false)
-      if (field === 'coverImage') setUploadingCover(false)
-      // Reset the file input so selecting the same file twice still triggers onChange
-      e.target.value = ''
-    }
-  }
-
-  // Upload for GENRE covers (saves directly to the genre record, subfolder = genre name)
-  const uploadGenreCover = async (e, genre) => {
-    const file = e.target.files?.[0]; if (!file) return
-    setUploadingGenreCover(genre._id)
-    try {
-      const fd = new FormData()
-      fd.append('file', file)
-      fd.append('folder', 'genres')
-      const sub = toFolderName(genre.name)
-      if (sub) fd.append('subfolder', sub)
-      const res = await fetch('/api/upload', { method: 'POST', body: fd })
-      const d = await res.json()
-      if (d.url) {
-        const up = await fetch(`/api/genres/${genre._id}`, {
-          method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ coverImage: d.url, coverPublicId: d.public_id || '' }),
-        })
-        if (up.ok) { toast.success('Genre cover updated!'); onRefresh() }
-        else { const dd = await up.json().catch(() => ({})); toast.error(dd.error || 'Failed to save genre cover') }
-      } else {
-        toast.error(d.error || 'Upload failed')
-      }
-    } catch (err) { toast.error(err.message) }
-    finally {
-      setUploadingGenreCover(null)
-      e.target.value = ''
-    }
-  }
-
-  const removeGenreCover = async (g) => {
-    if (!g.coverImage) return
-    if (!confirm(`Remove cover for genre "${g.name}"?`)) return
-    try {
-      const res = await fetch(`/api/genres/${g._id}`, {
-        method: 'PUT', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ coverImage: '', coverPublicId: '' }),
-      })
-      if (res.ok) { toast.success('Genre cover removed'); onRefresh() }
-      else toast.error('Failed to remove cover')
-    } catch (err) { toast.error(err.message) }
-  }
-
-  // --- Genre CRUD helpers ---
-  const addGenre = async (e) => {
-    e.preventDefault()
-    const name = newGenreName.trim()
-    if (!name) { toast.error('Enter a genre name'); return }
-    setAddingGenre(true)
-    try {
-      const res = await fetch('/api/genres', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, coverImage: newGenreCover, coverPublicId: newGenreCoverPublicId }),
-      })
-      const d = await res.json().catch(() => ({}))
-      if (res.ok) {
-        toast.success(`Genre "${name}" added`)
-        setNewGenreName('')
-        setNewGenreCover('')
-        setNewGenreCoverPublicId('')
-        onRefresh()
-      }
-      else toast.error(d.error || 'Failed to add genre')
-    } catch (err) { toast.error(err.message) }
-    setAddingGenre(false)
-  }
-
-  // Upload cover for a NEW genre being created (before save)
-  const uploadNewGenreCover = async (e) => {
-    const file = e.target.files?.[0]; if (!file) return
-    try {
-      const fd = new FormData()
-      fd.append('file', file)
-      fd.append('folder', 'genres')
-      // New genre doesn't have an ID yet — use the typed name as subfolder
-      const sub = toFolderName(newGenreName || 'new-genre')
-      if (sub) fd.append('subfolder', sub)
-      const res = await fetch('/api/upload', { method: 'POST', body: fd })
-      const d = await res.json()
-      if (d.url) {
-        setNewGenreCover(d.url)
-        setNewGenreCoverPublicId(d.public_id || '')
-        toast.success('Cover uploaded!')
-      } else { toast.error(d.error || 'Upload failed') }
-    } catch (err) { toast.error(err.message) }
-    e.target.value = ''
-  }
-
-  const startEditGenre = (g) => { setEditingGenre(g); setEditGenreName(g.name) }
-  const cancelEditGenre = () => { setEditingGenre(null); setEditGenreName('') }
-  const saveGenre = async () => {
-    if (!editingGenre) return
-    const name = editGenreName.trim()
-    if (!name) { toast.error('Genre name cannot be empty'); return }
-    try {
-      const res = await fetch(`/api/genres/${editingGenre._id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name }),
-      })
-      const d = await res.json().catch(() => ({}))
-      if (res.ok) { toast.success('Genre renamed'); setEditingGenre(null); onRefresh() }
-      else toast.error(d.error || 'Failed to update genre')
-    } catch (err) { toast.error(err.message) }
-  }
-  const deleteGenre = async (g) => {
-    if (!confirm(`Delete genre "${g.name}"?\n\nTracks in this genre will become uncategorized.`)) return
-    try {
-      const res = await fetch(`/api/genres/${g._id}`, { method: 'DELETE' })
-      if (res.ok) { toast.success('Genre deleted'); if (genreFilter === g._id) setGenreFilter('all'); onRefresh() }
-      else { const d = await res.json().catch(() => ({})); toast.error(d.error || 'Failed to delete') }
-    } catch (err) { toast.error(err.message) }
-  }
-
-  const isEditing = id => editing && editing._id === id
-
-  return (
-    <div className="space-y-5">
-      {/* ===== GENRES MANAGER (collapsible) ===== */}
-      <div className="surface-card rounded-sm overflow-hidden">
-        <button
-          type="button"
-          onClick={() => setShowGenres(!showGenres)}
-          className="w-full flex items-center justify-between p-4 sm:p-5 hover:bg-[var(--gold-dim)]/30 transition-colors"
-        >
-          <div className="flex items-center gap-2.5">
-            <Disc3 size={18} className="gold-text" />
-            <h3 className="font-display text-lg sm:text-xl uppercase" style={{ color: 'var(--text)' }}>
-              Genres
-            </h3>
-            <span
-              className="text-xs px-2 py-0.5 rounded-full font-semibold"
-              style={{ background: 'var(--gold-dim)', color: 'var(--gold)' }}
-            >
-              {sortedGenres.length}
-            </span>
-          </div>
-          <span
-            className="text-[11px] uppercase tracking-widest font-semibold transition-transform"
-            style={{ color: 'var(--text-muted)', transform: showGenres ? 'rotate(180deg)' : 'none' }}
-          >
-            {showGenres ? '▾ Hide' : '▸ Manage'}
-          </span>
-        </button>
-        {showGenres && (
-          <div className="p-4 sm:p-5 pt-0 space-y-4" style={{ borderTop: '1px solid var(--border)' }}>
-            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-              Create genres here (e.g. <em>Hip-Hop, R&B, OPM, Pop</em>), then assign them to tracks below.
-              Genres show up as clickable pills on the public Music page.
-            </p>
-            <form onSubmit={addGenre} className="space-y-3">
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="text"
-                  placeholder="New genre name..."
-                  value={newGenreName}
-                  onChange={e => setNewGenreName(e.target.value)}
-                  className="form-input flex-1"
-                />
-                <button
-                  type="submit"
-                  disabled={addingGenre}
-                  className="btn-gold px-4 inline-flex items-center justify-center gap-1.5 disabled:opacity-60 text-xs sm:text-sm whitespace-nowrap"
-                >
-                  <Plus size={14} /> {addingGenre ? 'Adding…' : 'Add Genre'}
-                </button>
-              </div>
-              <div className="flex items-center gap-3 p-2.5 rounded-sm" style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }}>
-                <img
-                  src={newGenreCover || DEFAULT_TRACK_COVER}
-                  alt=""
-                  className="w-12 h-12 rounded-sm object-cover flex-shrink-0"
-                  style={{ border: '1px solid var(--border)' }}
-                />
-                <div className="flex-1 min-w-0">
-                  <label className="block text-[10px] uppercase tracking-widest mb-1 font-semibold" style={{ color: 'var(--text-dim)' }}>Genre Cover (optional)</label>
-                  <input type="file" accept="image/*" onChange={uploadNewGenreCover} className="text-[10px] sm:text-xs block w-full min-w-0 truncate" style={{ color: 'var(--text-muted)' }} />
-                </div>
-                {newGenreCover && (
-                  <button type="button" onClick={() => { setNewGenreCover(''); setNewGenreCoverPublicId('') }}
-                    className="text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm hover:bg-red-500/10 opacity-70 hover:opacity-100 flex-shrink-0"
-                    style={{ color: 'var(--semantic-danger)' }}>
-                    Clear
-                  </button>
-                )}
-              </div>
-            </form>
-            {sortedGenres.length === 0 ? (
-              <p className="text-xs italic py-3 text-center" style={{ color: 'var(--text-dim)' }}>
-                No genres yet. Add one above to categorize your music.
-              </p>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {sortedGenres.map(g => (
-                  <div
-                    key={g._id}
-                    className="flex items-center gap-2.5 p-2 rounded-sm"
-                    style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }}
-                  >
-                    {/* Cover */}
-                    <div className="relative flex-shrink-0 group">
-                      <img
-                        src={g.coverImage || DEFAULT_TRACK_COVER}
-                        alt=""
-                        className="w-11 h-11 rounded-sm object-cover"
-                        style={{ border: '1px solid var(--border)', background: 'var(--bg-card)' }}
-                      />
-                      <label
-                        className="absolute inset-0 rounded-sm cursor-pointer flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                        style={{ background: 'rgba(0,0,0,0.7)' }}
-                        title={g.coverImage ? 'Change cover' : 'Upload cover'}
-                      >
-                        <UploadIcon size={13} className="text-white" />
-                        <input type="file" accept="image/*" className="hidden" disabled={uploadingGenreCover === g._id}
-                          onChange={e => uploadGenreCover(e, g)} />
-                      </label>
-                    </div>
-                    {/* Name + editing */}
-                    <div className="flex-1 min-w-0">
-                      {editingGenre && editingGenre._id === g._id ? (
-                        <div className="flex items-center gap-1">
-                          <input
-                            autoFocus
-                            value={editGenreName}
-                            onChange={e => setEditGenreName(e.target.value)}
-                            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); saveGenre() } if (e.key === 'Escape') cancelEditGenre() }}
-                            className="bg-transparent outline-none text-sm flex-1 min-w-0"
-                            style={{ color: 'var(--text)', borderBottom: '1px solid var(--gold)' }}
-                          />
-                          <button type="button" onClick={saveGenre} className="p-1 opacity-80 hover:opacity-100" style={{ color: 'var(--semantic-success)' }} title="Save"><Check size={13} /></button>
-                          <button type="button" onClick={cancelEditGenre} className="p-1 hover:text-white" style={{ color: 'var(--text-muted)' }} title="Cancel"><X size={13} /></button>
-                        </div>
-                      ) : (
-                        <p className="font-semibold text-sm truncate" style={{ color: 'var(--text)' }}>
-                          <Tag size={10} className="gold-text inline mr-1" />{g.name}
-                        </p>
-                      )}
-                      <div className="flex items-center gap-2 mt-0.5 text-[10px]" style={{ color: 'var(--text-dim)' }}>
-                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full font-semibold" style={{ background: 'var(--gold-dim)', color: 'var(--gold)' }}>
-                          {g.trackCount || 0} track{g.trackCount === 1 ? '' : 's'}
-                        </span>
-                        <span>
-                          {g.coverImage ? '🎨 cover set' : 'no cover (uses Beyond Legacy logo)'}
-                        </span>
-                        {uploadingGenreCover === g._id && <span className="text-gold">uploading…</span>}
-                      </div>
-                    </div>
-                    {/* Actions */}
-                    <div className="flex items-center gap-0.5 flex-shrink-0">
-                      {g.coverImage && (
-                        <button type="button" onClick={() => removeGenreCover(g)}
-                          className="p-1.5 rounded-sm hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Remove cover">
-                          <X size={12} />
-                        </button>
-                      )}
-                      {!(editingGenre && editingGenre._id === g._id) && (
-                        <button type="button" onClick={() => startEditGenre(g)}
-                          className="p-1.5 rounded-sm hover:bg-black/5 dark:hover:bg-white/10" style={{ color: 'var(--text-muted)' }} title="Rename">
-                          <Edit size={12} />
-                        </button>
-                      )}
-                      <button type="button" onClick={() => deleteGenre(g)}
-                        className="p-1.5 rounded-sm hover:bg-red-500/20 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete genre">
-                        <Trash2 size={12} />
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* ===== TRACK UPLOAD / LIST ===== */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 md:gap-6 min-w-0">
-        <form onSubmit={save} className="surface-card p-4 sm:p-6 space-y-3.5 sm:space-y-4 h-fit min-w-0 rounded-sm order-2 lg:order-1 lg:col-span-2">
-          <div className="flex items-center gap-2 mb-2 pb-3" style={{ borderBottom: '1px solid var(--border)' }}>
-            <Music size={16} className="gold-text" />
-            <h3 className="font-display text-lg sm:text-xl uppercase" style={{ color: 'var(--text)' }}>{editing ? 'Edit Track' : 'Upload New Track'}</h3>
-          </div>
-          <input required placeholder="Track Title *" value={form.title} onChange={e => setForm({...form, title: e.target.value})} className="form-input" />
-          <div>
-            <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>Artist Name *</label>
-            <input required type="text" placeholder="e.g. Juan Dela Cruz, BTS, Sarah G." value={form.artistName} onChange={e => setForm({...form, artistName: e.target.value})} className="form-input" />
-          </div>
-          <div>
-            <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>Album (optional)</label>
-            <input placeholder="Album name" value={form.album} onChange={e => setForm({...form, album: e.target.value})} className="form-input" />
-          </div>
-          <div>
-            <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>Genre (optional)</label>
-            <select
-              value={form.genreId}
-              onChange={e => setForm({...form, genreId: e.target.value})}
-              className="form-input"
-            >
-              <option value="">— Uncategorized —</option>
-              {sortedGenres.map(g => (
-                <option key={g._id} value={g._id}>{g.name}{g.trackCount ? ` (${g.trackCount})` : ''}</option>
-              ))}
-            </select>
-            {sortedGenres.length === 0 && (
-              <p className="text-[10px] mt-1.5" style={{ color: 'var(--text-dim)' }}>
-                Tip: Open the Genres panel above to add genres first.
-              </p>
-            )}
-          </div>
-          <div>
-            <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>
-              Audio File (MP3/WAV) {editing ? '(leave empty to keep current)' : '*'}
-              {form.genreId && sortedGenres.find(g => String(g._id) === String(form.genreId))?.name && (
-                <span className="ml-2 normal-case tracking-normal font-normal" style={{ color: 'var(--semantic-success)' }}>
-                  → will save in folder: <strong>{sortedGenres.find(g => String(g._id) === String(form.genreId)).name}</strong>
-                </span>
-              )}
-            </label>
-            <input type="file" accept="audio/*" disabled={uploadingAudio} onChange={e => uploadFile(e, 'audioUrl', 'audio')} className="text-[10px] sm:text-xs mb-2 block w-full min-w-0 truncate" style={{ color: 'var(--text-muted)' }} />
-            <input placeholder="or paste URL to MP3" value={form.audioUrl} onChange={e => setForm({...form, audioUrl: e.target.value})} className="form-input" />
-            {form.audioUrl && (
-              <div className="mt-2 p-2.5 rounded-sm" style={{ background: 'var(--bg-elev)', border: '1px solid var(--border)' }}>
-                <audio src={form.audioUrl} controls className="w-full max-w-full h-8" style={{maxWidth:"100%"}} />
-                <p className="text-xs mt-1.5 flex items-center gap-1" style={{ color: 'var(--semantic-success)' }}>✓ Audio ready{uploadingAudio && ' (uploading…)'}</p>
-              </div>
-            )}
-            {uploadingAudio && !form.audioUrl && <p className="text-[11px] gold-text mt-1">Uploading audio…</p>}
-          </div>
-          <div>
-            <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>
-              Cover Image
-              <span className="ml-2 normal-case tracking-normal font-normal" style={{ color: 'var(--text-dim)' }}>
-                (optional — if left blank, uses the genre cover or Beyond Legacy logo)
-              </span>
-            </label>
-            <input type="file" accept="image/*" disabled={uploadingCover} onChange={e => uploadFile(e, 'coverImage', 'images')} className="text-[10px] sm:text-xs mb-2 block w-full min-w-0 truncate" style={{ color: 'var(--text-muted)' }} />
-            <input placeholder="or paste URL" value={form.coverImage} onChange={e => setForm({...form, coverImage: e.target.value})} className="form-input" />
-            <div className="mt-2 flex items-center gap-3">
-              <img
-                src={form.coverImage || DEFAULT_TRACK_COVER}
-                alt="cover preview"
-                className="w-16 h-16 rounded-sm object-cover flex-shrink-0"
-                style={{ border: '1px solid var(--border)', background: 'var(--bg-elev)' }}
-              />
-              <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                {form.coverImage
-                  ? 'Custom cover for this track.'
-                  : (form.genreId && sortedGenres.find(g => String(g._id) === String(form.genreId))?.coverImage
-                      ? <>Using <strong style={{ color: 'var(--gold)' }}>{sortedGenres.find(g => String(g._id) === String(form.genreId)).name}</strong> genre cover.</>
-                      : 'No cover set — Beyond Legacy logo will be used.')}
-              </p>
-              {form.coverImage && (
-                <button type="button" onClick={() => setForm({ ...form, coverImage: '', coverPublicId: '' })}
-                  className="ml-auto text-[10px] uppercase tracking-widest px-2 py-1 rounded-sm hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }}>
-                  Clear
-                </button>
-              )}
-            </div>
-          </div>
-          <div className="flex gap-2.5 pt-2">
-            <button type="submit" disabled={saving || (!editing && !form.audioUrl)} className="btn-gold flex-1 disabled:opacity-60 text-xs sm:text-sm">
-              {saving ? 'Saving…' : (editing ? 'Update Track' : 'Add Track')}
-            </button>
-            {editing && <button type="button" onClick={reset} className="btn-dark">Cancel</button>}
-          </div>
-        </form>
-
-        <div className="lg:col-span-3 order-1 lg:order-2 min-w-0">
-          <SectionTitle icon={Music} title="Tracks" count={filtered.length} subtitle="Click a track to reassign its genre, album, or edit details." />
-          <SearchInput value={query} onChange={e => setQuery(e.target.value)} placeholder="Search tracks by title, artist, album, genre…" />
-
-          {/* Genre quick-filter chips on the list */}
-          {sortedGenres.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mb-3 -mx-1 px-1">
-              <button
-                onClick={() => setGenreFilter('all')}
-                className={`px-3 py-1 text-[10px] uppercase tracking-wider font-semibold rounded-full transition-colors ${
-                  genreFilter === 'all' ? 'gold-text' : ''
-                }`}
-                style={genreFilter === 'all'
-                  ? { background: 'var(--gold-dim)', color: 'var(--gold)' }
-                  : { background: 'var(--bg-elev)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}
-              >
-                All ({tracks.length})
-              </button>
-              {sortedGenres.map(g => (
-                <button
-                  key={g._id}
-                  onClick={() => setGenreFilter(genreFilter === g._id ? 'all' : g._id)}
-                  className={`px-3 py-1 text-[10px] uppercase tracking-wider font-semibold rounded-full transition-colors ${
-                    genreFilter === g._id ? 'gold-text' : ''
-                  }`}
-                  style={genreFilter === g._id
-                    ? { background: 'var(--gold-dim)', color: 'var(--gold)' }
-                    : { background: 'var(--bg-elev)', color: 'var(--text-muted)', border: '1px solid var(--border)' }}
-                >
-                  {g.name} ({g.trackCount || 0})
-                </button>
-              ))}
-            </div>
-          )}
-
-          <div className="space-y-2 max-h-[640px] overflow-y-auto pr-1">
-            {filtered.length === 0 && <EmptyState message={query || genreFilter !== 'all' ? 'No tracks match your filters.' : 'No tracks yet. Upload one to get started.'} emoji="🎵" />}
-            {filtered.map(t => {
-              const effectiveCover = t.coverImage || t.genreCover || t.effectiveCover || DEFAULT_TRACK_COVER
-              return (
-              <div key={t._id} className={`flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3.5 min-w-0 rounded-sm transition-colors surface-card ${isEditing(t._id) ? 'ring-1 ring-gold/40' : ''}`}>
-                <img src={effectiveCover} className="w-11 h-11 sm:w-12 sm:h-12 object-cover flex-shrink-0 rounded-sm" style={{ border: '1px solid var(--border)', background: 'var(--bg-elev)' }} onError={(e) => { e.currentTarget.src = DEFAULT_TRACK_COVER }} />
-                <div className="flex-1 min-w-0">
-                  <p className="font-display uppercase truncate text-sm sm:text-base flex items-center gap-1.5 flex-wrap" style={{ color: 'var(--text)' }}>
-                    {t.title}
-                    {isEditing(t._id) && <span className="text-[9px] sm:text-[10px] gold-text px-1.5 py-0.5 font-semibold tracking-wider" style={{ background: 'var(--gold-dim)' }}>EDITING</span>}
-                  </p>
-                  <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>
-                    {t.artistName}
-                    {t.album ? <span> • {t.album}</span> : null}
-                    {t.genreName ? (
-                      <span className="inline-flex items-center gap-1 ml-1.5 px-1.5 py-0.5 rounded-full text-[9px] sm:text-[10px] font-semibold" style={{ background: 'var(--gold-dim)', color: 'var(--gold)' }}>
-                        <Tag size={9} /> {t.genreName}
-                      </span>
-                    ) : null}
-                  </p>
-                </div>
-                <button onClick={() => startEdit(t)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-colors hover:bg-[var(--gold-dim)]" style={{ color: 'var(--text-muted)' }} title="Edit"><Edit size={15} /></button>
-                <button onClick={() => del(t._id)} className="p-1.5 sm:p-2 flex-shrink-0 rounded-sm transition-opacity hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete"><Trash2 size={15} /></button>
-              </div>
-              )
-            })}
-          </div>
         </div>
       </div>
     </div>
@@ -2756,344 +2073,13 @@ function Pagination({ page, pageNumbers, goToPage, totalPages, loading }) {
 }
 
 /* =========================================================================
-   MUSIC ACTIVITY VIEW
-   ========================================================================= */
-const ACTIVITY_PER_PAGE = 10
-function MusicActivityView({ isSuperAdmin }) {
-  const [activities, setActivities] = useState([])
-  const [pagination, setPagination] = useState({ page: 1, limit: ACTIVITY_PER_PAGE, total: 0, totalPages: 1 })
-  const [page, setPage] = useState(1)
-  const [query, setQuery] = useState('')
-  const [debouncedQuery, setDebouncedQuery] = useState('')
-  const [typeFilter, setTypeFilter] = useState('all')
-  const [exporting, setExporting] = useState(false)
-  const [loading, setLoading] = useState(true)
-  const [bulkOpen, setBulkOpen] = useState(false)
-  const [quickRange, setQuickRange] = useState('')
-  const [customFrom, setCustomFrom] = useState('')
-  const [customTo, setCustomTo] = useState('')
-  const [bulkType, setBulkType] = useState('all')
-  const [deleting, setDeleting] = useState(false)
-
-  useEffect(() => { const t = setTimeout(() => setDebouncedQuery(query.trim()), 350); return () => clearTimeout(t) }, [query])
-  useEffect(() => { setPage(1) }, [debouncedQuery, typeFilter])
-
-  const fetchPage = async (p = page) => {
-    setLoading(true)
-    try {
-      const params = new URLSearchParams({ page: String(p), limit: String(ACTIVITY_PER_PAGE), type: typeFilter })
-      if (debouncedQuery) params.set('search', debouncedQuery)
-      const res = await fetch(`/api/music/activity?${params.toString()}`)
-      const d = await res.json().catch(() => ({}))
-      if (res.ok || res.status === 503) {
-        setActivities(Array.isArray(d.activities) ? d.activities : [])
-        setPagination(d.pagination || { page: p, limit: ACTIVITY_PER_PAGE, total: 0, totalPages: 1 })
-      } else toast.error(d.error || 'Failed to load activity')
-    } catch (e) { toast.error(e.message) }
-    setLoading(false)
-  }
-  useEffect(() => { fetchPage(page) /* eslint-disable-next-line */ }, [page, debouncedQuery, typeFilter])
-  const refresh = () => fetchPage(page)
-
-  const exportData = async () => {
-    setExporting(true)
-    try {
-      const params = new URLSearchParams({ type: typeFilter })
-      if (debouncedQuery) params.set('search', debouncedQuery)
-      const res = await fetch(`/api/music/activity/export?${params.toString()}`)
-      if (!res.ok) { const d = await res.json().catch(() => ({})); toast.error(d.error || 'Export failed'); return }
-      const blob = await res.blob()
-      const disposition = res.headers.get('content-disposition') || ''
-      const match = disposition.match(/filename="?([^"]+)"?/)
-      const filename = match ? match[1] : `BeyondLegacy-Music-Activity-${new Date().toISOString().slice(0,10)}.xls`
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove()
-      window.URL.revokeObjectURL(url); toast.success('Exported Excel file')
-    } catch (e) { toast.error('Export failed: ' + e.message) }
-    setExporting(false)
-  }
-
-  const deleteOne = async (id, info) => {
-    if (!isSuperAdmin) return
-    if (!confirm(`Delete this record?\n\n${info}\n\nCannot be undone.`)) return
-    try {
-      const res = await fetch('/api/music/activity/bulk-delete', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) })
-      if (res.ok) { toast.success('Record deleted'); if (activities.length === 1 && page > 1) setPage(page-1); else refresh() }
-      else { const d=await res.json().catch(()=>({})); toast.error(d.error||'Failed') }
-    } catch (e) { toast.error(e.message) }
-  }
-
-  const ymd = d => {
-    const pad = n => String(n).padStart(2,'0')
-    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`
-  }
-  const computeRange = range => {
-    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate()+1)
-    switch (range) {
-      case 'today': return { after: ymd(today), before: ymd(tomorrow), label: 'Today' }
-      case 'week': { const w = new Date(today.getFullYear(),today.getMonth(),today.getDate()-6); return { after: ymd(w), before: ymd(tomorrow), label: 'Last 7 days' } }
-      case 'month': { const s = new Date(now.getFullYear(), now.getMonth(), 1); return { after: ymd(s), before: ymd(tomorrow), label: 'This month' } }
-      case 'lastmonth': { const t = new Date(now.getFullYear(), now.getMonth(), 1), l = new Date(now.getFullYear(), now.getMonth()-1, 1); return { after: ymd(l), before: ymd(t), label: 'Last month' } }
-      case 'year': { const s = new Date(now.getFullYear(),0,1); return { after: ymd(s), before: ymd(tomorrow), label: 'This year' } }
-      case 'older': { const s = new Date(now.getFullYear(),0,1); return { before: ymd(s), label: 'Older than this year' } }
-      case 'all': return { all: true, label: 'ALL records (entire history)' }
-      default: return null
-    }
-  }
-
-  const executeBulkDelete = async () => {
-    if (!isSuperAdmin) return
-    let payload = {}, desc = ''
-    if (quickRange) {
-      const r = computeRange(quickRange); if (!r) { toast.error('Pick a range'); return }
-      payload = { before: r.before, after: r.after, all: r.all }; desc = r.label
-    } else if (customFrom || customTo) {
-      if (customFrom && !/^\d{4}-\d{2}-\d{2}$/.test(customFrom)) { toast.error('Invalid "from" date'); return }
-      if (customFrom) payload.after = customFrom
-      if (customTo) {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(customTo)) { toast.error('Invalid "to" date'); return }
-        const [y,m,d] = customTo.split('-').map(Number); payload.before = ymd(new Date(y, m-1, d+1))
-      }
-      desc = `${customFrom||'beginning'} → ${customTo||'now'}`
-    } else { toast.error('Pick a quick range or enter a custom date range'); return }
-    if (bulkType !== 'all') { payload.type = bulkType; desc += ` (${bulkType}s only)` }
-    const typeLabel = bulkType === 'all' ? 'ALL activity' : bulkType + 's'
-    if (!confirm(`⚠️ DELETE PERMANENTLY?\n\nDelete ${typeLabel} matching:\n${desc}\n\nCannot be undone. Type "DELETE" in the next prompt to confirm.`)) return
-    const confirmText = prompt('To confirm, type "DELETE" below:')
-    if (confirmText !== 'DELETE') { toast('Cancelled'); return }
-    setDeleting(true)
-    try {
-      const res = await fetch('/api/music/activity/bulk-delete', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-      const d = await res.json().catch(() => ({}))
-      if (res.ok) { toast.success(`Deleted ${d.deletedCount} record${d.deletedCount===1?'':'s'}`); setBulkOpen(false); setQuickRange(''); setCustomFrom(''); setCustomTo(''); setBulkType('all'); setPage(1); refresh() }
-      else toast.error(d.error || 'Delete failed')
-    } catch (e) { toast.error(e.message) }
-    setDeleting(false)
-  }
-
-  const pagePlayCount = activities.filter(a => a.activityType === 'play').length
-  const pageDownloadCount = activities.filter(a => a.activityType === 'download').length
-  const pageListeners = new Set(activities.map(a => a.userEmail?.toLowerCase()).filter(Boolean)).size
-  const showingFrom = pagination.total === 0 ? 0 : (page - 1) * ACTIVITY_PER_PAGE + 1
-  const showingTo = Math.min(pagination.total, page * ACTIVITY_PER_PAGE)
-
-  const pageNumbers = useMemo(() => {
-    const total = pagination.totalPages || 1, cur = page
-    const pages = new Set([1,total,cur,cur-1,cur+1,cur-2,cur+2])
-    const arr = [...pages].filter(p => p >= 1 && p <= total).sort((a,b) => a-b)
-    const out = []
-    for (let i=0; i<arr.length; i++) { if (i>0 && arr[i]-arr[i-1]>1) out.push(null); out.push(arr[i]) }
-    return out
-  }, [pagination.totalPages, page])
-
-  const goToPage = p => {
-    if (p<1 || p>pagination.totalPages) return
-    setPage(p); window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const quickOptions = [
-    { id: 'today', label: 'Today' },
-    { id: 'week', label: 'Last 7 days' },
-    { id: 'month', label: 'This month' },
-    { id: 'lastmonth', label: 'Last month' },
-    { id: 'year', label: 'This year' },
-    { id: 'older', label: 'Older' },
-  ]
-
-  return (
-    <div>
-      {isSuperAdmin ? (
-        <Callout tone="gold" icon={Crown}>
-          <strong className="font-semibold">Owner analytics:</strong> see exactly who played your tracks and who downloaded them. Only signed-in Google users are tracked — guest streams remain private. You can bulk-clear old data below.
-        </Callout>
-      ) : (
-        <Callout tone="info" icon={Eye}>
-          You have view/export access to listener analytics. Deleting records is owner-only.
-        </Callout>
-      )}
-
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 md:gap-4 mb-5 sm:mb-6">
-        <StatCard label="Total Activity" value={pagination.total.toLocaleString()} sub="all-time records" icon={Activity} />
-        <StatCard label="Showing" value={`${showingFrom}–${showingTo}`} sub={`Page ${page} of ${pagination.totalPages}`} />
-        <StatCard label="This Page" value={`${pagePlayCount} ▶ ${pageDownloadCount} ⬇`} sub="plays · downloads" accent="green" icon={Play} />
-        <StatCard label="Listeners" value={pageListeners} sub="unique on this page" accent="gold" icon={Users} />
-      </div>
-
-      <div className="flex flex-col gap-2 sm:gap-2.5 mb-4">
-        <div className="relative flex-1">
-          <Search size={15} className="absolute pointer-events-none" style={{ left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-dim)' }} />
-          <input type="text" placeholder="Search name, email, track, artist…" value={query} onChange={e => setQuery(e.target.value)} className="form-input text-sm" style={{ paddingLeft: 40 }} />
-        </div>
-        <div className="flex gap-2 items-center flex-wrap sm:flex-nowrap overflow-x-auto no-scrollbar" style={{WebkitOverflowScrolling:"touch"}}>
-          {[{id:'all',label:'All',icon:Activity},{id:'play',label:'Plays',icon:Play},{id:'download',label:'Downloads',icon:DownloadCloud}].map(f => {
-            const Icon = f.icon
-            return (
-              <button key={f.id} onClick={() => setTypeFilter(f.id)}
-                className="flex items-center gap-1.5 px-3 py-2 text-[11px] sm:text-xs uppercase tracking-wider font-semibold transition-colors flex-shrink-0 rounded-sm"
-                style={typeFilter === f.id
-                  ? { background: 'var(--gold)', color: 'var(--on-accent)' }
-                  : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)' }}>
-                <Icon size={12} /> {f.label}
-              </button>
-            )
-          })}
-          <div className="flex-1" />
-          {isSuperAdmin && (
-            <button onClick={() => setBulkOpen(!bulkOpen)}
-              className="flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 text-[11px] sm:text-xs uppercase tracking-wider font-semibold transition-colors flex-shrink-0 rounded-sm"
-              style={{ background: 'rgba(248,113,113,0.08)', color: 'var(--semantic-danger)', border: '1px solid rgba(248,113,113,0.25)' }}>
-              <Trash2 size={13} /> Manage
-            </button>
-          )}
-          <button onClick={exportData} disabled={exporting}
-            className="flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 text-[11px] sm:text-xs uppercase tracking-wider font-semibold transition-colors disabled:opacity-50 flex-shrink-0 rounded-sm"
-            style={{ background: 'var(--gold-dim)', color: 'var(--gold)', border: '1px solid var(--gold-dim)' }}>
-            <Download size={13} /> {exporting ? 'Exporting…' : 'Export'}
-          </button>
-        </div>
-      </div>
-
-      {bulkOpen && isSuperAdmin && (
-        <div className="surface-card p-4 sm:p-6 mb-4 space-y-4 rounded-sm" style={{ border: '1px solid rgba(248,113,113,0.3)' }}>
-          <div className="flex items-center justify-between gap-3">
-            <h4 className="flex items-center gap-2 font-display text-base sm:text-lg uppercase" style={{ color: 'var(--semantic-danger)' }}>
-              <Trash2 size={17} /> Bulk Delete Activity
-            </h4>
-            <button onClick={() => setBulkOpen(false)} className="p-1" style={{ color: 'var(--text-dim)' }}><X size={17} /></button>
-          </div>
-          <p className="text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
-            Clear analytics data by date range. Music files, artists, and user accounts are NOT affected — only play/download history.
-          </p>
-          <div>
-            <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>Quick select</label>
-            <div className="flex flex-wrap gap-2">
-              {quickOptions.map(o => (
-                <button key={o.id} onClick={() => { setQuickRange(quickRange===o.id?'':o.id); setCustomFrom(''); setCustomTo('') }}
-                  className="px-3 py-1.5 text-[11px] uppercase tracking-wider transition-colors rounded-sm"
-                  style={quickRange===o.id
-                    ? { background: 'rgba(248,113,113,0.22)', color: 'var(--semantic-danger)', border: '1px solid rgba(248,113,113,0.5)' }
-                    : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid transparent' }}>
-                  {o.label}
-                </button>
-              ))}
-              <button onClick={() => { setQuickRange(quickRange==='all'?'':'all'); setCustomFrom(''); setCustomTo('') }}
-                className={`px-3 py-1.5 text-[11px] uppercase tracking-wider font-bold transition-colors rounded-sm`}
-                style={quickRange==='all'
-                  ? { background: 'rgba(220,38,38,0.16)', color: 'var(--semantic-danger)', border: '1px solid #ef4444' }
-                  : { background: 'rgba(220,38,38,0.08)', color: 'var(--semantic-danger)', border: '1px solid transparent' }}>
-                ⚠ EVERYTHING
-              </button>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>From (inclusive)</label>
-              <input type="date" value={customFrom} onChange={e => { setCustomFrom(e.target.value); setQuickRange('') }} className="form-input" />
-            </div>
-            <div>
-              <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>To (inclusive)</label>
-              <input type="date" value={customTo} onChange={e => { setCustomTo(e.target.value); setQuickRange('') }} className="form-input" />
-            </div>
-          </div>
-          <div>
-            <label className="block text-[10px] sm:text-xs uppercase tracking-widest mb-2 font-semibold" style={{ color: 'var(--text-dim)' }}>Type</label>
-            <div className="flex gap-2 flex-wrap">
-              {[{id:'all',label:'All'},{id:'play',label:'Plays'},{id:'download',label:'Downloads'}].map(o=>(
-                <button key={o.id} onClick={()=>setBulkType(o.id)}
-                  className="px-3 py-1.5 text-[11px] uppercase tracking-wider transition-colors rounded-sm"
-                  style={bulkType===o.id
-                    ? { background: 'rgba(248,113,113,0.22)', color: 'var(--semantic-danger)', border: '1px solid rgba(248,113,113,0.5)' }
-                    : { background: 'rgba(128,128,128,0.12)', color: 'var(--text-muted)', border: '1px solid transparent' }}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="flex gap-2.5 pt-1 flex-col sm:flex-row">
-            <button onClick={executeBulkDelete} disabled={deleting}
-              className="px-5 py-2.5 text-xs sm:text-sm uppercase tracking-wider font-semibold transition-colors disabled:opacity-60 rounded-sm flex items-center justify-center gap-2 flex-1"
-              style={{ background: '#dc2626', color: '#fff' }}>
-              <Trash2 size={13} /> {deleting ? 'Deleting…' : 'Delete Permanently'}
-            </button>
-            <button onClick={() => setBulkOpen(false)} className="btn-dark px-5">Cancel</button>
-          </div>
-        </div>
-      )}
-
-      <div className="surface-card overflow-x-auto no-scrollbar -mx-3 sm:mx-0 w-[calc(100%+1.5rem)] sm:w-full rounded-sm" style={{WebkitOverflowScrolling:"touch"}}>
-        <table className="w-full text-sm" style={{minWidth:"720px"}}>
-          <thead>
-            <tr style={{ borderBottom: '1px solid var(--border)' }}>
-              <th className="p-3 sm:p-4 text-[10px] uppercase tracking-widest text-left font-semibold" style={{ color: 'var(--text-dim)' }}>Date & Time</th>
-              <th className="p-3 sm:p-4 text-[10px] uppercase tracking-widest text-left font-semibold" style={{ color: 'var(--text-dim)' }}>Action</th>
-              <th className="p-3 sm:p-4 text-[10px] uppercase tracking-widest text-left font-semibold" style={{ color: 'var(--text-dim)' }}>User</th>
-              <th className="p-3 sm:p-4 text-[10px] uppercase tracking-widest text-left font-semibold" style={{ color: 'var(--text-dim)' }}>Track</th>
-              <th className="p-3 sm:p-4 text-[10px] uppercase tracking-widest text-left font-semibold" style={{ color: 'var(--text-dim)' }}>Artist</th>
-              {isSuperAdmin && <th className="p-3 sm:p-4 text-[10px] uppercase tracking-widest text-right font-semibold" style={{ color: 'var(--text-dim)' }}>Action</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              <tr><td colSpan={isSuperAdmin ? 6 : 5} className="p-10 text-center text-sm" style={{ color: 'var(--text-dim)' }}>Loading…</td></tr>
-            ) : activities.length === 0 ? (
-              <tr><td colSpan={isSuperAdmin ? 6 : 5} className="p-10 text-center text-sm" style={{ color: 'var(--text-dim)' }}>No activity yet{debouncedQuery && ' — try a different search'}.</td></tr>
-            ) : activities.map(a => {
-              const dt = new Date(a.createdAt)
-              const dateStr = `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`
-              const timeStr = `${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`
-              const isPlay = a.activityType === 'play'
-              return (
-                <tr key={a._id} style={{ borderBottom: '1px solid var(--border)' }} className="row-hover transition-colors">
-                  <td className="p-3 sm:p-4 whitespace-nowrap text-xs" style={{ color: 'var(--text-muted)' }}>
-                    <div>{dateStr}</div>
-                    <div className="text-[10px]" style={{ color: 'var(--text-dim)' }}>{timeStr}</div>
-                  </td>
-                  <td className="p-3 sm:p-4">
-                    <span className={`chip ${isPlay ? 'chip-play' : 'chip-download'}`}>
-                      {isPlay ? <Play size={10} /> : <DownloadCloud size={10} />}
-                      {isPlay ? 'Play' : 'Download'}
-                    </span>
-                  </td>
-                  <td className="p-3 sm:p-4 truncate" style={{ maxWidth: 200 }}>
-                    <span className="text-sm font-medium" style={{ color: 'var(--text)' }}>{a.userName}</span>
-                    <br /><span className="text-[10px] sm:text-xs" style={{ color: 'var(--text-dim)' }}>{a.userEmail}</span>
-                  </td>
-                  <td className="p-3 sm:p-4 text-xs sm:text-sm truncate" style={{ maxWidth: 200, color: 'var(--text-muted)' }}>{a.trackTitle}</td>
-                  <td className="p-3 sm:p-4 text-xs sm:text-sm truncate text-gold/90 font-medium" style={{ maxWidth: 160 }}>{a.artistName || 'Beyond Legacy'}</td>
-                  {isSuperAdmin && (
-                    <td className="p-3 sm:p-4 text-right">
-                      <button onClick={() => deleteOne(a._id, `${isPlay?'Play':'Download'} • ${a.trackTitle} by ${a.artistName||'Beyond Legacy'} • ${a.userName} (${a.userEmail}) • ${dateStr} ${timeStr}`)}
-                        className="p-2 inline-flex items-center justify-center rounded-sm transition-opacity hover:bg-red-500/10 opacity-70 hover:opacity-100" style={{ color: 'var(--semantic-danger)' }} title="Delete">
-                        <X size={13} />
-                      </button>
-                    </td>
-                  )}
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      {pagination.totalPages > 1 && <Pagination page={page} pageNumbers={pageNumbers} goToPage={goToPage} totalPages={pagination.totalPages} loading={loading} />}
-
-      <p className="text-xs mt-5 text-center" style={{ color: 'var(--text-dim)' }}>
-        💡 Only signed-in Google users are tracked. Guest streams remain private. Duplicate plays within 5 minutes are deduplicated.
-      </p>
-    </div>
-  )
-}
-
-/* =========================================================================
    ADMINS MANAGER (super admin only) — click-to-edit, paginated (5 per page)
    ========================================================================= */
 const ADMIN_PAGE_SIZE = 5
 
 const ADMIN_PERM_ROWS = [
   { key: 'artists',       label: '🎨 Artists',        desc: 'Add, edit & delete artists/groups' },
-  { key: 'music',         label: '🎵 Music',          desc: 'Upload, edit & delete tracks' },
   { key: 'donations',     label: '📊 Gifts',          desc: 'View and export fan gift reports' },
-  { key: 'analytics',     label: '📈 Analytics',      desc: 'View Plays & Downloads (listener data)' },
   { key: 'announcements', label: '📢 Announcements',  desc: 'Create & schedule pop-up greetings' },
 ]
 
@@ -3102,7 +2088,7 @@ function AdminsManager() {
   const [email, setEmail] = useState('')
   const [name, setName] = useState('')
   const [newRole, setNewRole] = useState('admin') // 'admin' | 'super' (co-owner)
-  const [newPerms, setNewPerms] = useState({ music: false, artists: true, donations: false, analytics: false, announcements: false })
+  const [newPerms, setNewPerms] = useState({ artists: true, donations: false, announcements: false })
   const [adding, setAdding] = useState(false)
 
   // List state
@@ -3115,7 +2101,7 @@ function AdminsManager() {
 
   // Edit modal
   const [editing, setEditing] = useState(null) // admin object being edited
-  const [editPerms, setEditPerms] = useState({ music: false, artists: true, donations: false, analytics: false })
+  const [editPerms, setEditPerms] = useState({ artists: true, donations: false, announcements: false })
   const [editName, setEditName] = useState('')
   const [editRole, setEditRole] = useState('admin')
   const [savingEdit, setSavingEdit] = useState(false)
@@ -3166,7 +2152,7 @@ function AdminsManager() {
           email: email.trim(),
           name: name.trim(),
           role: newRole,
-          permissions: newRole === 'super' ? { music: true, artists: true, donations: true, analytics: true } : newPerms,
+          permissions: newRole === 'super' ? { artists: true, donations: true, announcements: true } : newPerms,
         }),
       })
       const data = await res.json().catch(() => ({}))
@@ -3174,7 +2160,7 @@ function AdminsManager() {
         toast.success(`${email} added as ${newRole === 'super' ? 'Co-Owner' : 'Admin'}`)
         setEmail(''); setName('')
         setNewRole('admin')
-        setNewPerms({ music: false, artists: true, donations: false, analytics: false })
+        setNewPerms({ artists: true, donations: false, announcements: false })
         setPage(1)
         loadAdmins(1)
       } else toast.error(data.error || 'Failed to add admin')
@@ -3188,10 +2174,8 @@ function AdminsManager() {
     setEditName(a.name || '')
     setEditRole(a.role === 'super' && !a.isPrimaryOwner ? 'super' : 'admin')
     setEditPerms({
-      music:         !!a.permissions?.music,
       artists:       a.permissions?.artists !== false,
       donations:     !!a.permissions?.donations,
-      analytics:     !!a.permissions?.analytics,
       announcements: !!a.permissions?.announcements,
     })
   }
@@ -3250,7 +2234,7 @@ function AdminsManager() {
     setDeleting(false)
   }
 
-  // Pagination page number builder (same as Donations/Activity)
+  // Pagination page number builder (same as Donations)
   const pageNumbers = useMemo(() => {
     const total = pagination.totalPages || 1, cur = page
     const pages = new Set([1, total, cur, cur-1, cur+1, cur-2, cur+2])
@@ -3270,7 +2254,6 @@ function AdminsManager() {
         <p className="font-semibold mb-1">Owner Controls</p>
         <p style={{ opacity: 0.85 }}>
           Click any admin card to edit their display name and permissions. Use <strong>Remove Admin</strong> to revoke access.
-          The <strong>Analytics</strong> permission controls who can see Plays & Downloads.
           Deleting records and managing admins always stay owner-only.
         </p>
       </Callout>
@@ -3315,7 +2298,7 @@ function AdminsManager() {
             </div>
             <p className="text-[11px] mt-2.5 leading-relaxed" style={{ color: 'var(--text-dim)' }}>
               {newRole === 'super'
-                ? <>Co-Owners have <strong>full access</strong> to Artists, Music, Gifts & Analytics (including deleting records). They <em>cannot</em> manage other admins.</>
+                ? <>Co-Owners have <strong>full access</strong> to Artists, Gifts & Announcements (including deleting records). They <em>cannot</em> manage other admins.</>
                 : <>Admins only see what you grant them below. Start with Artists access enabled by default.</>}
             </p>
           </div>
@@ -3345,7 +2328,7 @@ function AdminsManager() {
 
           <button
             type="submit"
-            disabled={adding || (newRole === 'admin' && !newPerms.music && !newPerms.artists && !newPerms.donations && !newPerms.analytics && !newPerms.announcements)}
+            disabled={adding || (newRole === 'admin' && !newPerms.artists && !newPerms.donations && !newPerms.announcements)}
             className="btn-gold w-full disabled:opacity-60"
           >
             {adding
@@ -3383,9 +2366,7 @@ function AdminsManager() {
                   ? ADMIN_PERM_ROWS.map(r => ({ key: r.key, label: r.label }))
                   : [
                       ...(p.artists !== false ? [{ key: 'artists', label: '🎨 Artists' }] : []),
-                      ...(p.music ? [{ key: 'music', label: '🎵 Music' }] : []),
                       ...(p.donations ? [{ key: 'donations', label: '📊 Gifts' }] : []),
-                      ...(p.analytics ? [{ key: 'analytics', label: '📈 Analytics' }] : []),
                       ...(p.announcements ? [{ key: 'announcements', label: '📢 Announcements' }] : []),
                     ]
                 const locked = isPrimary
@@ -3517,7 +2498,7 @@ function AdminsManager() {
                 </div>
                 <p className="text-[11px] mt-2.5 leading-relaxed" style={{ color: 'var(--text-dim)' }}>
                   {editRole === 'super'
-                    ? <>Co-Owners have <strong>full access</strong> to Artists, Music, Gifts & Analytics. Only you (the Owner) can add/remove/promote admins.</>
+                    ? <>Co-Owners have <strong>full access</strong> to Artists, Gifts & Announcements. Only you (the Owner) can add/remove/promote admins.</>
                     : <>Admins only see the sections you enable below.</>}
                 </p>
               </div>
